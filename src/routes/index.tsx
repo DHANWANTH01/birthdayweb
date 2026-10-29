@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { FRIEND_NAME } from "@/content/birthday";
 import { Welcome, LittleNote, Scrapbook, Timeline, StickyNotes } from "@/components/birthday/sections-a";
-import { SecretSurprise, LetterEnvelope, FinalScene, MusicControl } from "@/components/birthday/sections-b";
+import { LittleSurprises, SecretSurprise, LetterEnvelope, FinalScene, MusicControl } from "@/components/birthday/sections-b";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,11 +28,12 @@ function Index() {
     <main>
       <Welcome onOpen={open} />
       {opened && (
-        <div className="animate-in fade-in duration-1000">
+        <div className="animate-page-open">
           <LittleNote />
           <Scrapbook />
           <Timeline />
           <StickyNotes />
+          <LittleSurprises />
           <SecretSurprise />
           <LetterEnvelope />
           <FinalScene />

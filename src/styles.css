@@ -37,6 +37,7 @@
   --color-ivory: var(--ivory);
   --color-mint: var(--mint);
   --color-peach: var(--peach);
+  --color-gold: var(--gold);
   --font-display: "Playfair Display", Georgia, serif;
   --font-hand: "Caveat", cursive;
   --font-sans: "DM Sans", system-ui, sans-serif;
@@ -53,6 +54,7 @@
   --paper: oklch(1 0 0);
   --mint: oklch(0.93 0.04 165);
   --peach: oklch(0.9 0.05 50);
+  --gold: oklch(0.76 0.1 80);
 
   --background: var(--ivory);
   --foreground: var(--berry);
@@ -166,6 +168,9 @@
 @keyframes burst { 0% { transform: translate(0,0) scale(.4); opacity: 1;} 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0;} }
 @keyframes flicker { 0%,100% { transform: scaleY(1) rotate(-2deg);} 50% { transform: scaleY(1.12) rotate(2deg);} }
 @keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0); } 100% { transform: translateY(110vh) rotate(720deg);} }
+@keyframes petal-drift { 0% { transform: translate(0,-10vh) rotate(0); opacity: 0;} 10% { opacity: .7;} 100% { transform: translate(18vw,110vh) rotate(300deg); opacity: 0;} }
+@keyframes page-open { from { opacity: 0; transform: perspective(1400px) rotateX(8deg) translateY(40px); transform-origin: 50% 0;} to { opacity: 1; transform: none;} }
+@keyframes heart-rise { 0% { transform: translateY(0) scale(.6); opacity: 0;} 15% { opacity: 1;} 100% { transform: translateY(-80vh) scale(1.1); opacity: 0;} }
 @keyframes sway { 0%,100% { transform: rotate(-3deg);} 50% { transform: rotate(3deg);} }
 
 @utility animate-float-up { animation: float-up linear infinite; }
@@ -174,6 +179,9 @@
 @utility animate-burst { animation: burst .9s ease-out forwards; }
 @utility animate-flicker { animation: flicker 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
 @utility animate-confetti { animation: confetti-fall linear forwards; }
+@utility animate-petal { animation: petal-drift linear infinite; }
+@utility animate-page-open { animation: page-open 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@utility animate-heart-rise { animation: heart-rise ease-out forwards; }
 @utility animate-sway { animation: sway 5s ease-in-out infinite; }
 
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }

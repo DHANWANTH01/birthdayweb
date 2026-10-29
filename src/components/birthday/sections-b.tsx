@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { surprise, letter, finale, MUSIC_SRC } from "@/content/birthday";
-import { Bow, Butterfly, FloatingParticles, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
+import { surprise, letter, finale, littleSurprises, MUSIC_SRC } from "@/content/birthday";
+import { Bow, Butterfly, FloatingParticles, HeartShower, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
 
 /* ───────── Cake ───────── */
 const CONFETTI_COLORS = ["bg-blush", "bg-rose", "bg-butter", "bg-lavender", "bg-mint", "bg-peach"];
@@ -134,7 +134,7 @@ export function LetterEnvelope() {
           <Flower className="absolute -right-5 -top-5 h-12 w-12 text-blush" />
           <p className="font-hand text-3xl text-rose">{letter.greeting}</p>
           {letter.paragraphs.map((p, i) => (
-            <p key={i} className="animate-rise mt-6 font-display text-lg leading-[2.1rem] text-berry/90" style={{ animationDelay: `${0.3 + i * 0.35}s` }}>{p}</p>
+            <p key={i} className={`animate-rise mt-6 font-display text-lg leading-[2.1rem] ${p.startsWith("[") ? "rounded-sm border border-dashed border-gold bg-butter/40 px-3 italic text-berry/60" : "text-berry/90"}`} style={{ animationDelay: `${0.3 + i * 0.35}s` }}>{p}</p>
           ))}
           <p className="animate-rise mt-10 text-berry/70" style={{ animationDelay: "2.2s" }}>{letter.signoff}</p>
           <p className="animate-rise font-hand text-4xl text-rose" style={{ animationDelay: "2.5s" }}>{letter.signature}</p>
@@ -147,6 +147,7 @@ export function LetterEnvelope() {
 
 /* ───────── Finale ───────── */
 export function FinalScene() {
+  const [hearts, setHearts] = useState(0);
   return (
     <section className="bg-sunset relative overflow-hidden px-6 py-32 text-center">
       <FloatingParticles />
@@ -165,7 +166,12 @@ export function FinalScene() {
       </Reveal>
       <Reveal delay={600}>
         <p className="mt-12 font-hand text-4xl text-butter md:text-5xl">{finale.last}</p>
-        <button className="btn-soft mt-12" onClick={() => document.getElementById("world")?.scrollIntoView({ behavior: "smooth" })}>
+        <div className="mt-12">
+          <button className="btn-glow" onClick={() => setHearts((h) => h + 1)}>{finale.heartsButton}</button>
+          {hearts > 0 && <p key={hearts} role="status" className="animate-rise mx-auto mt-6 max-w-md font-display text-2xl italic text-paper">{finale.heartsMessage}</p>}
+        </div>
+        {hearts > 0 && <HeartShower key={hearts} />}
+        <button className="btn-soft mt-10" onClick={() => document.getElementById("world")?.scrollIntoView({ behavior: "smooth" })}>
           Back to our memories ↑
         </button>
       </Reveal>
@@ -173,24 +179,71 @@ export function FinalScene() {
   );
 }
 
+/* ───────── Little surprises ───────── */
+export function LittleSurprises() {
+  const [envOpen, setEnvOpen] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <section className="bg-muted/60 px-6 py-28">
+      <SectionTitle eyebrow="tap to peek ♡" title="A few little surprises" />
+      <div className="mx-auto grid max-w-4xl items-start gap-16 md:grid-cols-2">
+        <Reveal className="mx-auto mt-16 w-full max-w-xs -rotate-2 md:mt-20">
+          <button onClick={() => setEnvOpen((o) => !o)} aria-expanded={envOpen} aria-label={envOpen ? "Close the tiny note" : "Open the tiny note"}
+            className="relative block aspect-[4/3] w-full [perspective:900px] focus-visible:outline-2 focus-visible:outline-rose">
+            <span className={`bg-paper shadow-paper absolute inset-x-4 top-3 flex h-[88%] items-center justify-center rounded-sm p-5 text-center font-hand text-2xl leading-snug text-berry transition-transform duration-700 ${envOpen ? "-translate-y-[38%]" : ""}`}>{littleSurprises.envelopeNote}</span>
+            <span className="absolute inset-0 z-10 rounded-md bg-blush shadow-lift" style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }} />
+            <span className="absolute inset-x-0 top-0 h-[58%] origin-top bg-rose/80 transition-transform duration-500"
+              style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: envOpen ? "rotateX(180deg)" : "none", zIndex: envOpen ? 0 : 20 }} />
+            <span className="absolute bottom-3 left-4 z-30 font-hand text-xl text-berry">{envOpen ? "tap to close" : littleSurprises.envelopeLabel}</span>
+          </button>
+        </Reveal>
+        <Reveal delay={150} className="mx-auto w-full max-w-xs rotate-2">
+          <button onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} aria-label={flipped ? littleSurprises.cardBack : "Flip the memory card"}
+            className="relative block aspect-[4/5] w-full [perspective:1000px] focus-visible:outline-2 focus-visible:outline-rose">
+            <span className="tape -top-3 left-1/2 z-10 -translate-x-1/2" />
+            <span className={`relative block h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
+              <span className="polaroid absolute inset-0 flex flex-col [backface-visibility:hidden]">
+                <img src={littleSurprises.cardPhoto} alt="" loading="lazy" className="min-h-0 w-full flex-1 object-cover" />
+                <span className="mt-2 text-center font-hand text-xl text-berry">{littleSurprises.cardFront} ↻</span>
+              </span>
+              <span className="stationery shadow-paper absolute inset-0 flex items-center justify-center p-8 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <span className="font-hand text-2xl leading-snug text-berry">{littleSurprises.cardBack}</span>
+                <Sparkle className="absolute right-4 top-4 h-5 w-5 text-gold" />
+              </span>
+            </span>
+          </button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── Music ───────── */
 export function MusicControl() {
   const audio = useRef<HTMLAudioElement>(null);
+  const [available, setAvailable] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    // Only show the button if a real audio file has been added.
+    fetch(MUSIC_SRC, { method: "HEAD" })
+      .then((r) => setAvailable(r.ok && (r.headers.get("content-type") ?? "").startsWith("audio")))
+      .catch(() => setAvailable(false));
+  }, []);
+  if (!available) return null;
   const toggle = async () => {
     const a = audio.current;
     if (!a) return;
-    if (playing) { a.pause(); setPlaying(false); return; }
-    try { await a.play(); setPlaying(true); setMissing(false); } catch { setMissing(true); }
+    if (!a.paused) { a.pause(); return; }
+    try { await a.play(); } catch { setPlaying(false); }
   };
   return (
     <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
-      {missing && <span className="rounded-full bg-paper px-3 py-1 font-hand text-lg text-berry shadow-paper">add a song to /music ♪</span>}
+      {playing && <span className="hidden rounded-full bg-paper px-3 py-1 font-hand text-lg text-berry shadow-paper sm:inline">now playing ♪</span>}
       <button
         onClick={toggle}
         aria-label={playing ? "Pause music" : "Play music"}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-paper text-berry shadow-lift transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-rose"
+        aria-pressed={playing}
+        className={`relative flex h-12 w-12 items-center justify-center rounded-full bg-paper text-berry shadow-lift transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-rose ${playing ? "ring-2 ring-rose ring-offset-2 ring-offset-background" : ""}`}
       >
         {playing ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
@@ -198,7 +251,7 @@ export function MusicControl() {
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="currentColor" strokeWidth="2" fill="none" /><circle cx="7" cy="18" r="2.5" /><circle cx="17" cy="16" r="2.5" /></svg>
         )}
       </button>
-      <audio ref={audio} src={MUSIC_SRC} loop preload="none" onError={() => playing && setMissing(true)} />
+      <audio ref={audio} src={MUSIC_SRC} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
     </div>
   );
 }
