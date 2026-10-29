@@ -187,10 +187,10 @@ export function LittleSurprises() {
     <section className="bg-muted/60 px-6 py-28">
       <SectionTitle eyebrow="tap to peek ♡" title="A few little surprises" />
       <div className="mx-auto grid max-w-4xl items-start gap-16 md:grid-cols-2">
-        <Reveal className="mx-auto w-full max-w-xs -rotate-2">
+        <Reveal className="mx-auto mt-16 w-full max-w-xs -rotate-2 md:mt-20">
           <button onClick={() => setEnvOpen((o) => !o)} aria-expanded={envOpen} aria-label={envOpen ? "Close the tiny note" : "Open the tiny note"}
             className="relative block aspect-[4/3] w-full [perspective:900px] focus-visible:outline-2 focus-visible:outline-rose">
-            <span className={`bg-paper shadow-paper absolute inset-x-4 top-3 flex h-[88%] items-center justify-center rounded-sm p-5 text-center font-hand text-2xl leading-snug text-berry transition-transform duration-700 ${envOpen ? "-translate-y-[55%]" : ""}`}>{littleSurprises.envelopeNote}</span>
+            <span className={`bg-paper shadow-paper absolute inset-x-4 top-3 flex h-[88%] items-center justify-center rounded-sm p-5 text-center font-hand text-2xl leading-snug text-berry transition-transform duration-700 ${envOpen ? "-translate-y-[38%]" : ""}`}>{littleSurprises.envelopeNote}</span>
             <span className="absolute inset-0 z-10 rounded-md bg-blush shadow-lift" style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }} />
             <span className="absolute inset-x-0 top-0 h-[58%] origin-top bg-rose/80 transition-transform duration-500"
               style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: envOpen ? "rotateX(180deg)" : "none", zIndex: envOpen ? 0 : 20 }} />

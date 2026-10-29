@@ -122,7 +122,7 @@ export function SectionTitle({ eyebrow, title }: { eyebrow: string; title: strin
   );
 }
 
-const PETALS = Array.from({ length: 9 }, (_, i) => ({ left: (i * 13 + 3) % 90, size: 10 + (i % 3) * 4, duration: 16 + (i % 4) * 4, delay: i * 2.1 }));
+const PETALS = Array.from({ length: 9 }, (_, i) => ({ left: (i * 13 + 3) % 90, size: 10 + (i % 3) * 4, duration: 16 + (i % 4) * 4, delay: -i * 2.1 }));
 /** Soft blush petals drifting diagonally — kept sparse so they never distract from reading. */
 export function Petals() {
   return (
