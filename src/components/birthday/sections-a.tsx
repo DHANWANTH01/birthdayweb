@@ -114,7 +114,7 @@ export function Scrapbook() {
       <SectionTitle eyebrow="pinned with love" title="Our little universe" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12 md:gap-8">
         {gallery.map((g, i) => (
-          <Reveal key={i} delay={(i % 3) * 120} className={LAYOUT[i % LAYOUT.length]}>
+          <Reveal key={i} delay={(i % 3) * 120} className={LAYOUT[i % LAYOUT.length] ?? ""}>
             <button
               onClick={() => setOpen(i)}
               className="polaroid group relative block w-full text-left hover:-translate-y-2 hover:rotate-[inherit] hover:shadow-lift focus-visible:outline-2 focus-visible:outline-rose"
