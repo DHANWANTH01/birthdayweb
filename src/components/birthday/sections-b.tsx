@@ -147,6 +147,7 @@ export function LetterEnvelope() {
 
 /* ───────── Finale ───────── */
 export function FinalScene() {
+  const [hearts, setHearts] = useState(0);
   return (
     <section className="bg-sunset relative overflow-hidden px-6 py-32 text-center">
       <FloatingParticles />
@@ -165,7 +166,12 @@ export function FinalScene() {
       </Reveal>
       <Reveal delay={600}>
         <p className="mt-12 font-hand text-4xl text-butter md:text-5xl">{finale.last}</p>
-        <button className="btn-soft mt-12" onClick={() => document.getElementById("world")?.scrollIntoView({ behavior: "smooth" })}>
+        <div className="mt-12">
+          <button className="btn-glow" onClick={() => setHearts((h) => h + 1)}>{finale.heartsButton}</button>
+          {hearts > 0 && <p key={hearts} role="status" className="animate-rise mx-auto mt-6 max-w-md font-display text-2xl italic text-paper">{finale.heartsMessage}</p>}
+        </div>
+        {hearts > 0 && <HeartShower key={hearts} />}
+        <button className="btn-soft mt-10" onClick={() => document.getElementById("world")?.scrollIntoView({ behavior: "smooth" })}>
           Back to our memories ↑
         </button>
       </Reveal>
