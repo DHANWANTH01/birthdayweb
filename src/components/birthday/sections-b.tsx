@@ -123,7 +123,7 @@ export function LetterEnvelope() {
                 <Heart className="h-5 w-5 text-blush" />
               </span>
             )}
-            <Bow className="absolute -bottom-6 -right-6 z-30 w-20 rotate-12 text-rose" />
+            <Bow className="pointer-events-none absolute -bottom-6 -right-6 z-30 w-20 rotate-12 text-rose" />
             <p className="absolute bottom-4 left-6 z-30 -rotate-3 font-hand text-2xl text-berry">{letter.envelopeNote}</p>
           </div>
           <button className="btn-glow mt-14" onClick={open} disabled={stage !== "closed"}>{letter.button}</button>

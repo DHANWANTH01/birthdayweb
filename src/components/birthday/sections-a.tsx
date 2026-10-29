@@ -9,7 +9,7 @@ export function Welcome({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="bg-dawn relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
       <FloatingParticles />
-      {[["top-[12%] left-[8%]", 0], ["top-[20%] right-[12%]", 1], ["bottom-[18%] left-[18%]", 2], ["bottom-[25%] right-[6%]", 0.5]].map(([pos, d], i) => (
+      {[["top-[12%] left-[8%]", 0], ["top-[20%] right-[12%]", 1], ["bottom-[18%] left-[18%]", 2], ["bottom-[25%] right-[6%]", 0.5]].map(([pos], i) => (
         <Sparkle key={i} className={`animate-twinkle absolute ${pos} h-4 w-4 text-rose/60`} />
       ))}
 
@@ -133,8 +133,8 @@ export function Scrapbook() {
       {open !== null && (
         <div role="dialog" aria-modal="true" aria-label="Photo viewer" className="fixed inset-0 z-50 flex items-center justify-center bg-berry/80 p-4 backdrop-blur-sm animate-in fade-in" onClick={close}>
           <figure key={open} className="polaroid max-h-[90vh] max-w-3xl animate-in zoom-in-95 fade-in duration-300" onClick={(e) => e.stopPropagation()}>
-            <img src={gallery[open].src} alt={gallery[open].alt} className="max-h-[70vh] w-auto object-contain" />
-            <figcaption className="mt-3 text-center font-hand text-2xl text-berry">{gallery[open].caption}</figcaption>
+            <img src={gallery[open]!.src} alt={gallery[open]!.alt} className="max-h-[70vh] w-auto object-contain" />
+            <figcaption className="mt-3 text-center font-hand text-2xl text-berry">{gallery[open]!.caption}</figcaption>
           </figure>
           <button autoFocus onClick={close} className="btn-soft absolute right-4 top-4" aria-label="Close photo">✕ close</button>
           <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="btn-soft absolute left-3 top-1/2 -translate-y-1/2" aria-label="Previous photo">←</button>
