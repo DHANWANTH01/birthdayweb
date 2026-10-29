@@ -10,6 +10,7 @@ import m3 from "@/assets/memory-3.jpg";
 import m4 from "@/assets/memory-4.jpg";
 
 export const FRIEND_NAME = "Bestie";
+/** ♪ Put your song at public/music/our-song.mp3. The music button only appears once that file exists. */
 export const MUSIC_SRC = "/music/our-song.mp3";
 
 export const photos = { m1, m2, m3, m4 };
@@ -71,6 +72,7 @@ export const letter = {
     "I hope this new year of your life brings you the kind of happiness that stays, the kind of laughter that makes your stomach hurt, and the kind of memories you'll smile about years from now.",
     "Thank you for being part of my world and for all the little moments that make our friendship what it is.",
     "You deserve so many beautiful things, and I hope this year brings you closer to every one of them.",
+    "[✎ Write one real memory here — the moment you think of first when you think of her.]",
     "No matter how busy life gets, I hope we always find new things to laugh about and new memories to look back on.",
     "Happy Birthday, you wonderful human. Never forget how special you are. ♡",
   ],
@@ -78,9 +80,20 @@ export const letter = {
   signature: "Your favourite person.",
 };
 
+/** Little surprises: a mini envelope and a flip card. Lines in [brackets] are placeholders for you. */
+export const littleSurprises = {
+  envelopeLabel: "a tiny note ✉",
+  envelopeNote: "You're stuck with me for another year. Sorry, not sorry ♡",
+  cardFront: "a memory I'll never forget",
+  cardBack: "[✎ write a one-line memory only the two of you would understand]",
+  cardPhoto: m4,
+};
+
 export const finale = {
   photo: m3,
   heading: "Happy Birthday, once again ♡",
   text: "Here's to more laughter, more adventures, more ridiculous conversations, and a thousand more little memories together.",
   last: "I'm really glad you're in my world.",
+  heartsButton: "one more thing ♡",
+  heartsMessage: `Happy Birthday, ${FRIEND_NAME}. You are so loved.`,
 };

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { FRIEND_NAME, intro, note, gallery, timeline, notes, photos } from "@/content/birthday";
-import { Bow, Burst, Butterfly, FloatingParticles, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
+import { Bow, Burst, Butterfly, FloatingParticles, Petals, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
 
 /* ───────── Opening ───────── */
 export function Welcome({ onOpen }: { onOpen: () => void }) {
@@ -9,6 +9,7 @@ export function Welcome({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="bg-dawn relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
       <FloatingParticles />
+      <Petals />
       {[["top-[12%] left-[8%]", 0], ["top-[20%] right-[12%]", 1], ["bottom-[18%] left-[18%]", 2], ["bottom-[25%] right-[6%]", 0.5]].map(([pos], i) => (
         <Sparkle key={i} className={`animate-twinkle absolute ${pos} h-4 w-4 text-rose/60`} />
       ))}
@@ -31,10 +32,15 @@ export function Welcome({ onOpen }: { onOpen: () => void }) {
       <Butterfly className="absolute left-[28%] top-[18%] h-7 w-9 text-lavender animate-sway" />
 
       <div className="relative z-10 max-w-2xl text-center">
+        <div className="animate-rise mb-8 flex justify-center gap-3 md:hidden" style={{ animationDelay: "0.1s" }} aria-hidden="true">
+          <img src={photos.m1} alt="" className="polaroid !pb-5 w-24 -rotate-6 object-cover aspect-[4/5]" />
+          <img src={photos.m3} alt="" className="polaroid !pb-5 mt-4 w-24 rotate-3 object-cover aspect-[4/5]" />
+        </div>
         <p className="animate-rise font-hand text-2xl text-rose md:text-3xl" style={{ animationDelay: "0.2s" }}>{intro.whisper}</p>
         <h1 className="animate-rise mt-6 font-display text-6xl leading-[0.95] text-berry md:text-8xl" style={{ animationDelay: "0.9s" }}>
           <span className="block italic font-normal">Happy Birthday,</span>
           <span className="block font-semibold">{FRIEND_NAME}!</span>
+          <Sparkle className="animate-twinkle mx-auto mt-3 h-5 w-5 text-gold" />
         </h1>
         <p className="animate-rise mx-auto mt-8 max-w-md text-lg text-berry/80" style={{ animationDelay: "1.4s" }}>{intro.subtitle}</p>
         <div className="animate-rise mt-10" style={{ animationDelay: "2s" }}>

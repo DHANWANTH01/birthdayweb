@@ -121,3 +121,30 @@ export function SectionTitle({ eyebrow, title }: { eyebrow: string; title: strin
     </div>
   );
 }
+
+const PETALS = Array.from({ length: 9 }, (_, i) => ({ left: (i * 13 + 3) % 90, size: 10 + (i % 3) * 4, duration: 16 + (i % 4) * 4, delay: i * 2.1 }));
+/** Soft blush petals drifting diagonally — kept sparse so they never distract from reading. */
+export function Petals() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {PETALS.map((p, i) => (
+        <span key={i} className={`animate-petal absolute top-0 block rounded-[60%_0_60%_0] ${i % 2 ? "bg-blush/80" : "bg-rose/30"}`}
+          style={{ left: `${p.left}%`, width: p.size, height: p.size * 0.8, animationDuration: `${p.duration}s`, animationDelay: `${p.delay}s` }} />
+      ))}
+    </div>
+  );
+}
+
+/** A one-off shower of hearts rising from the bottom of the screen. */
+export function HeartShower({ count = 28 }: { count?: number }) {
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[55] overflow-hidden" aria-hidden="true">
+      {Array.from({ length: count }).map((_, i) => (
+        <span key={i} className={`animate-heart-rise absolute bottom-0 ${["text-rose", "text-blush", "text-gold", "text-paper"][i % 4]}`}
+          style={{ left: `${(i * 29) % 96}%`, animationDuration: `${3 + (i % 5) * 0.6}s`, animationDelay: `${(i % 9) * 0.15}s` }}>
+          <Heart className={i % 3 ? "h-5 w-5" : "h-8 w-8"} />
+        </span>
+      ))}
+    </div>
+  );
+}
