@@ -1,0 +1,123 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => { if (e?.isIntersecting) { setVisible(true); io.disconnect(); } },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`reveal ${visible ? "is-visible" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+export function Heart({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z" />
+    </svg>
+  );
+}
+
+export function Sparkle({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M12 0c.6 6 2.4 9.6 12 12-9.6 2.4-11.4 6-12 12-.6-6-2.4-9.6-12-12C9.6 9.6 11.4 6 12 0z" />
+    </svg>
+  );
+}
+
+export function Flower({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+      {[0, 72, 144, 216, 288].map((r) => (
+        <ellipse key={r} cx="20" cy="10" rx="6" ry="9" fill="currentColor" opacity="0.85" transform={`rotate(${r} 20 20)`} />
+      ))}
+      <circle cx="20" cy="20" r="4.5" className="fill-butter" />
+    </svg>
+  );
+}
+
+export function Bow({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 50" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+      <path d="M40 22 C28 4, 6 6, 10 22 C14 36, 30 30, 40 22Z" className="fill-blush" />
+      <path d="M40 22 C52 4, 74 6, 70 22 C66 36, 50 30, 40 22Z" className="fill-blush" />
+      <path d="M38 24 C34 34, 28 42, 22 48 M42 24 C46 34, 52 42, 58 48" />
+      <circle cx="40" cy="22" r="4" className="fill-rose" />
+    </svg>
+  );
+}
+
+export function Butterfly({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 30" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M20 15 C12 0, 0 4, 4 14 C0 22, 12 28, 20 16Z" opacity=".8" />
+      <path d="M20 15 C28 0, 40 4, 36 14 C40 22, 28 28, 20 16Z" opacity=".8" />
+      <rect x="19.3" y="8" width="1.4" height="14" rx=".7" className="fill-berry" />
+    </svg>
+  );
+}
+
+const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
+  left: (i * 53) % 100,
+  size: 8 + ((i * 7) % 12),
+  duration: 14 + ((i * 5) % 12),
+  delay: -((i * 3.3) % 20),
+  kind: i % 3,
+}));
+
+export function FloatingParticles() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {PARTICLES.map((p, i) => (
+        <span
+          key={i}
+          className="animate-float-up absolute bottom-[-40px] text-rose/50"
+          style={{ left: `${p.left}%`, width: p.size, height: p.size, animationDuration: `${p.duration}s`, animationDelay: `${p.delay}s` }}
+        >
+          {p.kind === 0 ? <Heart className="h-full w-full" /> : p.kind === 1 ? <Sparkle className="h-full w-full text-butter" /> : <span className="block h-1.5 w-1.5 rounded-full bg-paper" />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function Burst({ x, y, onDone }: { x: number; y: number; onDone: () => void }) {
+  useEffect(() => { const t = setTimeout(onDone, 1000); return () => clearTimeout(t); }, [onDone]);
+  return (
+    <div className="pointer-events-none fixed z-50" style={{ left: x, top: y }} aria-hidden="true">
+      {Array.from({ length: 14 }).map((_, i) => {
+        const a = (i / 14) * Math.PI * 2;
+        const d = 60 + (i % 3) * 30;
+        return (
+          <span
+            key={i}
+            className={`animate-burst absolute ${i % 2 ? "text-rose" : "text-butter"}`}
+            style={{ ["--dx" as string]: `${Math.cos(a) * d}px`, ["--dy" as string]: `${Math.sin(a) * d}px` }}
+          >
+            {i % 2 ? <Heart className="h-4 w-4" /> : <Sparkle className="h-4 w-4" />}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="mb-14 text-center">
+      <p className="font-hand text-2xl text-rose">{eyebrow}</p>
+      <h2 className="mt-2 font-display text-4xl italic text-berry md:text-6xl">{title}</h2>
+    </div>
+  );
+}
