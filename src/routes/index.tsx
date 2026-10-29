@@ -1,24 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { FRIEND_NAME } from "@/content/birthday";
+import { Welcome, LittleNote, Scrapbook, Timeline, StickyNotes } from "@/components/birthday/sections-a";
+import { SecretSurprise, LetterEnvelope, FinalScene, MusicControl } from "@/components/birthday/sections-b";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `A Little World Made Just for You ♡ — Happy Birthday, ${FRIEND_NAME}` },
+      { name: "description", content: "A handmade digital birthday scrapbook full of memories, notes, a wish and a letter." },
+      { property: "og:title", content: "A Little World Made Just for You ♡" },
+      { property: "og:description", content: "Someone made something for you. Open your little birthday world." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [opened, setOpened] = useState(false);
+  const open = () => {
+    setOpened(true);
+    setTimeout(() => document.getElementById("world")?.scrollIntoView({ behavior: "smooth" }), 60);
+  };
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Welcome onOpen={open} />
+      {opened && (
+        <div className="animate-in fade-in duration-1000">
+          <LittleNote />
+          <Scrapbook />
+          <Timeline />
+          <StickyNotes />
+          <SecretSurprise />
+          <LetterEnvelope />
+          <FinalScene />
+        </div>
+      )}
+      <MusicControl />
+    </main>
   );
 }
