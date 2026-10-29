@@ -116,7 +116,7 @@ export function Scrapbook() {
   }, [open, step]);
 
   return (
-    <section className="relative bg-muted/60 px-6 py-28">
+    <section className="relative overflow-x-clip bg-muted/60 px-6 py-28">
       <SectionTitle eyebrow="pinned with love" title="Our little universe" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12 md:gap-8">
         {gallery.map((g, i) => (
