@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { FRIEND_NAME, intro, note, gallery, timeline, notes, photos } from "@/content/birthday";
-import { Bow, Burst, Butterfly, FloatingParticles, Petals, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
+import { Bow, Burst, Butterfly, FloatingParticles, Petals, Flower, Heart, Reveal, SectionTitle, Sparkle, StarDoodle, WaxSeal } from "./decor";
 
 /* ───────── Opening ───────── */
 export function Welcome({ onOpen }: { onOpen: () => void }) {
@@ -30,6 +30,8 @@ export function Welcome({ onOpen }: { onOpen: () => void }) {
       </figure>
       <Flower className="absolute bottom-[12%] left-[10%] h-10 w-10 text-blush animate-sway" />
       <Butterfly className="absolute left-[28%] top-[18%] h-7 w-9 text-lavender animate-sway" />
+      <StarDoodle className="absolute right-[22%] top-[30%] hidden w-14 text-rose/40 md:block" />
+      <StarDoodle className="absolute bottom-[30%] left-[20%] hidden w-10 text-gold/60 lg:block" />
 
       <div className="relative z-10 max-w-2xl text-center">
         <div className="animate-rise mb-8 flex justify-center gap-3 md:hidden" style={{ animationDelay: "0.1s" }} aria-hidden="true">
@@ -39,8 +41,14 @@ export function Welcome({ onOpen }: { onOpen: () => void }) {
         <p className="animate-rise font-hand text-2xl text-rose md:text-3xl" style={{ animationDelay: "0.2s" }}>{intro.whisper}</p>
         <h1 className="animate-rise mt-6 font-display text-6xl leading-[0.95] text-berry md:text-8xl" style={{ animationDelay: "0.9s" }}>
           <span className="block italic font-normal">Happy Birthday,</span>
-          <span className="block font-semibold">{FRIEND_NAME}!</span>
-          <Sparkle className="animate-twinkle mx-auto mt-3 h-5 w-5 text-gold" />
+          <span className="relative inline-block font-semibold">
+            {FRIEND_NAME}!
+            <svg viewBox="0 0 220 14" className="absolute -bottom-2 left-0 w-full text-gold" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 9 C40 3, 90 12, 130 7 S200 4, 216 8" opacity="0.9" />
+              <path d="M30 12 C70 8, 140 13, 190 10" opacity="0.45" strokeWidth="2" />
+            </svg>
+          </span>
+          <Sparkle className="animate-twinkle mx-auto mt-5 h-5 w-5 text-gold" />
         </h1>
         <p className="animate-rise mx-auto mt-8 max-w-md text-lg text-berry/80" style={{ animationDelay: "1.4s" }}>{intro.subtitle}</p>
         <div className="animate-rise mt-10" style={{ animationDelay: "2s" }}>
@@ -73,7 +81,8 @@ export function LittleNote() {
             <p className="font-hand text-2xl text-rose">a little note for you</p>
             <h2 className="mt-2 font-display text-4xl italic text-berry md:text-5xl">{note.heading}</h2>
             <p className="mt-6 text-lg leading-[2.1rem] text-berry/85">{note.body}</p>
-            <Heart className="absolute bottom-6 right-8 h-6 w-6 text-blush" />
+            <WaxSeal className="absolute -bottom-4 -right-4 h-14 w-14 rotate-12" />
+            <Flower className="pressed-flower absolute -left-5 -top-5 h-12 w-12 -rotate-12 text-blush" />
           </div>
         </Reveal>
         <Reveal delay={200} className="relative mx-auto w-full max-w-sm">
@@ -116,7 +125,7 @@ export function Scrapbook() {
   }, [open, step]);
 
   return (
-    <section className="relative overflow-x-clip bg-muted/60 px-6 py-28">
+    <section className="torn-top torn-bottom relative overflow-x-clip bg-muted/60 px-6 pb-32 pt-36">
       <SectionTitle eyebrow="pinned with love" title="Our little universe" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12 md:gap-8">
         {gallery.map((g, i) => (
