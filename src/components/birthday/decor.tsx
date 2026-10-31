@@ -135,6 +135,43 @@ export function Petals() {
   );
 }
 
+/** A wax seal with a heart, for envelopes and notes. */
+export function WaxSeal({ className = "" }: { className?: string }) {
+  return (
+    <span className={`wax-seal flex items-center justify-center rounded-full ${className}`} aria-hidden="true">
+      <Heart className="h-[45%] w-[45%] text-blush" />
+    </span>
+  );
+}
+
+/** A dashed "cut here" divider with scissors and a tiny heart — separates scrapbook chapters. */
+export function ScissorsDivider() {
+  return (
+    <div className="relative mx-auto flex max-w-3xl items-center gap-4 px-6" aria-hidden="true">
+      <span className="h-px flex-1 border-t-2 border-dashed border-rose/30" />
+      <svg viewBox="0 0 24 24" className="h-5 w-5 -rotate-90 text-rose/50" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="6" cy="6" r="2.5" /><circle cx="6" cy="18" r="2.5" />
+        <path d="M8.2 7.8 20 19M8.2 16.2 20 5" />
+      </svg>
+      <Heart className="h-3.5 w-3.5 text-rose/40" />
+      <span className="h-px flex-1 border-t-2 border-dashed border-rose/30" />
+    </div>
+  );
+}
+
+/** A small cluster of hand-drawn stars. */
+export function StarDoodle({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <path d="M12 4v10M7 9h10" />
+      <path d="M40 14v8M36 18h8" />
+      <path d="M26 26v6M23 29h6" />
+      <circle cx="52" cy="8" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="32" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 /** A one-off shower of hearts rising from the bottom of the screen. */
 export function HeartShower({ count = 28 }: { count?: number }) {
   return (

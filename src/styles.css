@@ -130,6 +130,29 @@
   clip-path: polygon(0 3%, 6% 0, 12% 2.5%, 20% 0.5%, 28% 3%, 36% 0, 45% 2%, 53% 0.5%, 62% 3%, 70% 0, 79% 2.5%, 87% 0.5%, 94% 2.5%, 100% 0, 100% 100%, 0 100%);
 }
 
+@utility torn-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 94% 100%, 87% 97.5%, 79% 100%, 70% 97%, 62% 100%, 53% 97.5%, 45% 100%, 36% 97%, 28% 100%, 20% 97.5%, 12% 100%, 6% 97.5%, 0 100%);
+}
+
+@utility wax-seal {
+  background: radial-gradient(circle at 35% 30%, oklch(0.72 0.12 357), var(--rose) 55%, oklch(0.5 0.1 357));
+  box-shadow: inset 0 2px 3px oklch(1 0 0 / 0.35), inset 0 -3px 5px oklch(0.3 0.06 355 / 0.4), 0 3px 8px oklch(0.38 0.08 355 / 0.35);
+}
+
+@utility pressed-flower {
+  filter: saturate(0.85) sepia(0.08);
+  opacity: 0.9;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@utility animate-eq {
+  animation: eq-bounce 0.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
 @utility btn-glow {
   display: inline-flex; align-items: center; gap: 0.5rem;
   border-radius: 999px;
