@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { surprise, letter, finale, littleSurprises, MUSIC_SRC } from "@/content/birthday";
-import { Bow, Butterfly, FloatingParticles, HeartShower, Flower, Heart, Reveal, SectionTitle, Sparkle } from "./decor";
+import { Bow, Butterfly, FloatingParticles, HeartShower, Flower, Heart, Reveal, SectionTitle, Sparkle, StarDoodle, WaxSeal } from "./decor";
 
 /* ───────── Cake ───────── */
 const CONFETTI_COLORS = ["bg-blush", "bg-rose", "bg-butter", "bg-lavender", "bg-mint", "bg-peach"];
@@ -119,9 +119,7 @@ export function LetterEnvelope() {
               style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: stage === "opening" ? "rotateX(180deg)" : "none", zIndex: stage === "opening" ? 0 : 20 }}
             />
             {stage === "closed" && (
-              <span className="absolute left-1/2 top-[52%] z-30 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-berry shadow-paper">
-                <Heart className="h-5 w-5 text-blush" />
-              </span>
+              <WaxSeal className="absolute left-1/2 top-[52%] z-30 h-14 w-14 -translate-x-1/2 -translate-y-1/2" />
             )}
             <Bow className="pointer-events-none absolute -bottom-6 -right-6 z-30 w-20 rotate-12 text-rose" />
             <p className="absolute bottom-4 left-6 z-30 -rotate-3 font-hand text-2xl text-berry">{letter.envelopeNote}</p>
@@ -131,7 +129,9 @@ export function LetterEnvelope() {
       ) : (
         <div ref={letterRef} tabIndex={-1} className="stationery shadow-lift relative mx-auto max-w-2xl rounded-sm p-8 outline-none md:p-16 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <span className="tape -top-3 left-1/2 -translate-x-1/2" />
-          <Flower className="absolute -right-5 -top-5 h-12 w-12 text-blush" />
+          <Flower className="pressed-flower absolute -right-5 -top-5 h-12 w-12 rotate-12 text-blush" />
+          <Flower className="pressed-flower absolute -bottom-6 -left-5 h-10 w-10 -rotate-45 text-lavender" />
+          <StarDoodle className="absolute -left-8 top-16 hidden w-12 text-gold/50 md:block" />
           <p className="font-hand text-3xl text-rose">{letter.greeting}</p>
           {letter.paragraphs.map((p, i) => (
             <p key={i} className={`animate-rise mt-6 font-display text-lg leading-[2.1rem] ${p.startsWith("[") ? "rounded-sm border border-dashed border-gold bg-butter/40 px-3 italic text-berry/60" : "text-berry/90"}`} style={{ animationDelay: `${0.3 + i * 0.35}s` }}>{p}</p>
@@ -184,7 +184,7 @@ export function LittleSurprises() {
   const [envOpen, setEnvOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
   return (
-    <section className="bg-muted/60 px-6 py-28">
+    <section className="torn-top torn-bottom bg-muted/60 px-6 pb-32 pt-36">
       <SectionTitle eyebrow="tap to peek ♡" title="A few little surprises" />
       <div className="mx-auto grid max-w-4xl items-start gap-16 md:grid-cols-2">
         <Reveal className="mx-auto mt-16 w-full max-w-xs -rotate-2 md:mt-20">
@@ -237,18 +237,27 @@ export function MusicControl() {
     try { await a.play(); } catch { setPlaying(false); }
   };
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
-      {playing && <span className="hidden rounded-full bg-paper px-3 py-1 font-hand text-lg text-berry shadow-paper sm:inline">now playing ♪</span>}
+    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-paper/95 py-2 pl-4 pr-2 shadow-lift backdrop-blur-sm">
+      <div className="flex items-end gap-[3px]" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <span
+            key={i}
+            className={`block w-[3px] rounded-full bg-rose ${playing ? "animate-eq" : "scale-y-[0.3]"} origin-bottom`}
+            style={{ height: 14, animationDelay: `${i * 0.15}s`, animationDuration: `${0.7 + i * 0.12}s` }}
+          />
+        ))}
+      </div>
+      <span className="hidden font-hand text-lg leading-none text-berry sm:inline">{playing ? "our song ♪" : "play our song"}</span>
       <button
         onClick={toggle}
         aria-label={playing ? "Pause music" : "Play music"}
         aria-pressed={playing}
-        className={`relative flex h-12 w-12 items-center justify-center rounded-full bg-paper text-berry shadow-lift transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-rose ${playing ? "ring-2 ring-rose ring-offset-2 ring-offset-background" : ""}`}
+        className={`relative flex h-11 w-11 items-center justify-center rounded-full bg-berry text-ivory shadow-paper transition hover:scale-105 hover:bg-rose focus-visible:outline-2 focus-visible:outline-rose ${playing ? "ring-2 ring-rose ring-offset-2 ring-offset-background" : ""}`}
       >
         {playing ? (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
         ) : (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="currentColor" strokeWidth="2" fill="none" /><circle cx="7" cy="18" r="2.5" /><circle cx="17" cy="16" r="2.5" /></svg>
+          <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
         )}
       </button>
       <audio ref={audio} src={MUSIC_SRC} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
