@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FRIEND_NAME } from "@/content/birthday";
 import { Welcome, LittleNote, Scrapbook, Timeline, StickyNotes } from "@/components/birthday/sections-a";
 import { LittleSurprises, SecretSurprise, LetterEnvelope, FinalScene, MusicControl } from "@/components/birthday/sections-b";
+import { ScissorsDivider } from "@/components/birthday/decor";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,8 +33,10 @@ function Index() {
           <LittleNote />
           <Scrapbook />
           <Timeline />
+          <ScissorsDivider />
           <StickyNotes />
           <LittleSurprises />
+          <ScissorsDivider />
           <SecretSurprise />
           <LetterEnvelope />
           <FinalScene />
