@@ -147,7 +147,7 @@ export function WaxSeal({ className = "" }: { className?: string }) {
 /** A dashed "cut here" divider with scissors and a tiny heart — separates scrapbook chapters. */
 export function ScissorsDivider() {
   return (
-    <div className="relative mx-auto flex max-w-3xl items-center gap-4 px-6" aria-hidden="true">
+    <div className="relative mx-auto flex max-w-3xl items-center gap-4 px-6 py-4" aria-hidden="true">
       <span className="h-px flex-1 border-t-2 border-dashed border-rose/30" />
       <svg viewBox="0 0 24 24" className="h-5 w-5 -rotate-90 text-rose/50" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
         <circle cx="6" cy="6" r="2.5" /><circle cx="6" cy="18" r="2.5" />
