@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { birthdayContent } from "@/data/birthdayContent";
+import { checkSessionFn, logoutServerFn } from "@/lib/auth";
+import { SitePasswordScreen } from "@/components/birthday/SitePasswordScreen";
 import {
   Welcome,
   LittleNote,
@@ -24,6 +26,14 @@ import {
 } from "@/components/birthday/OpeningExperience";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    try {
+      const session = await checkSessionFn();
+      return { authenticated: Boolean(session?.authenticated) };
+    } catch {
+      return { authenticated: false };
+    }
+  },
   head: () => ({
     meta: [
       {
@@ -46,11 +56,24 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const router = useRouter();
+  const { authenticated } = Route.useLoaderData();
+  const [isAuthed, setIsAuthed] = useState(authenticated);
   const [openingStage, setOpeningStage] = useState<OpeningStage>("pin");
   const [celebrated, setCelebrated] = useState(false);
   const [showChocolateHamper, setShowChocolateHamper] = useState(false);
   const [showIntroCake, setShowIntroCake] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    setIsAuthed(authenticated);
+  }, [authenticated]);
+
+  const handleLogout = async () => {
+    await logoutServerFn();
+    setIsAuthed(false);
+    router.invalidate();
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,6 +100,18 @@ function Index() {
       document.getElementById("world")?.scrollIntoView({ behavior: "smooth" });
     }, 100);
   };
+
+  // 1. Password Screen Gatekeeper: visitors must unlock the secret password first
+  if (!isAuthed) {
+    return (
+      <SitePasswordScreen
+        onSuccess={() => {
+          setIsAuthed(true);
+          router.invalidate();
+        }}
+      />
+    );
+  }
 
   return (
     <>
@@ -153,9 +188,18 @@ function Index() {
         {/* 10. Background Music (safe without 404s) */}
         <MusicControl />
 
-        {/* Floating helper to replay the opening surprise anytime (only shown after scrolling into chapters) */}
+        {/* Floating helpers: Lock website and Replay the opening surprise */}
         {hasScrolled && (
-          <div className="fixed bottom-5 right-5 z-40">
+          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+            <button
+              onClick={handleLogout}
+              aria-label="Lock birthday website"
+              title="Lock website"
+              className="group flex items-center gap-1.5 bg-[#45121F]/90 hover:bg-[#45121F] text-[#FFF9F2] text-xs sm:text-sm font-display italic px-3.5 py-2 rounded-full border border-[#FFD700]/40 shadow-[0_4px_16px_rgba(69,18,31,0.35)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 active:scale-95"
+            >
+              <span>🔒</span>
+              <span>Lock</span>
+            </button>
             <button
               onClick={() => setOpeningStage("pin")}
               aria-label="Replay opening surprise"

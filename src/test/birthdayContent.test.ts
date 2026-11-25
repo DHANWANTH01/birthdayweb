@@ -62,7 +62,7 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
   });
 
   it("H. Scrapbook should contain gallery memory cards", () => {
-    expect(birthdayContent.scrapbook.memories.length).toBe(6);
+    expect(birthdayContent.scrapbook.memories.length).toBe(7);
     expect(birthdayContent.scrapbook.addMemoriesCardLabel).toBe("Add More Memories ♡");
   });
 
