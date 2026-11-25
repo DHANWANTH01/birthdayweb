@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { birthdayContent } from "@/data/birthdayContent";
 
 interface ALittleMoreLoveExperienceProps {
@@ -34,12 +34,27 @@ export function ALittleMoreLoveExperience({
   const [letterOpened, setLetterOpened] = useState<boolean>(false);
   const [galleryIndex, setGalleryIndex] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [forgiveChoice, setForgiveChoice] = useState<"yes" | "no" | null>(null);
+  const [playingSongId, setPlayingSongId] = useState<string | null>(null);
+  const [songProgress, setSongProgress] = useState<
+    Record<string, { current: number; duration: number }>
+  >({});
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Touch swipe support for gallery
   const touchStartXRef = useRef<number | null>(null);
 
   const content = birthdayContent.aLittleMoreLove;
   const photos = content.gallery?.photos || [];
+
+  const stopAudio = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    setPlayingSongId(null);
+  }, []);
 
   // Reset or lock body scroll when opened
   useEffect(() => {
@@ -50,11 +65,21 @@ export function ALittleMoreLoveExperience({
       setCurrentScreen(1);
       setLetterOpened(false);
       setGalleryIndex(0);
+      setForgiveChoice(null);
+      stopAudio();
     }
     return () => {
       document.body.style.overflow = "";
+      stopAudio();
     };
-  }, [isOpen]);
+  }, [isOpen, stopAudio]);
+
+  // Stop audio if screen changes away from 8
+  useEffect(() => {
+    if (currentScreen !== 8) {
+      stopAudio();
+    }
+  }, [currentScreen, stopAudio]);
 
   // Handle keyboard escape
   useEffect(() => {
@@ -85,12 +110,84 @@ export function ALittleMoreLoveExperience({
   };
 
   const restartExperience = () => {
+    stopAudio();
     setLetterOpened(false);
     setGalleryIndex(0);
+    setForgiveChoice(null);
     goToNextScreen(1);
   };
 
-  const totalScreens = 7;
+  const togglePlaySong = (songId: string, songSrc: string) => {
+    if (playingSongId === songId && audioRef.current) {
+      audioRef.current.pause();
+      setPlayingSongId(null);
+      return;
+    }
+
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+
+    const audio = new Audio(songSrc);
+    audio.preload = "metadata";
+    audioRef.current = audio;
+    setPlayingSongId(songId);
+
+    audio.onloadedmetadata = () => {
+      setSongProgress((prev) => ({
+        ...prev,
+        [songId]: {
+          current: audio.currentTime,
+          duration: audio.duration || 0,
+        },
+      }));
+    };
+
+    audio.ontimeupdate = () => {
+      setSongProgress((prev) => ({
+        ...prev,
+        [songId]: {
+          current: audio.currentTime,
+          duration: audio.duration || 0,
+        },
+      }));
+    };
+
+    audio.onended = () => {
+      setPlayingSongId(null);
+      setSongProgress((prev) => ({
+        ...prev,
+        [songId]: {
+          current: 0,
+          duration: audio.duration || 0,
+        },
+      }));
+    };
+
+    audio.play().catch((err) => {
+      console.warn("Audio playback error:", err);
+      setPlayingSongId(null);
+    });
+  };
+
+  const handleSeek = (songId: string, fraction: number) => {
+    if (playingSongId === songId && audioRef.current) {
+      const duration = audioRef.current.duration || 0;
+      if (duration > 0) {
+        audioRef.current.currentTime = fraction * duration;
+      }
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    if (isNaN(seconds) || seconds < 0) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+  };
+
+  const totalScreens = 8;
 
   return (
     <div
@@ -108,9 +205,8 @@ export function ALittleMoreLoveExperience({
 
       {/* Main Experience Card */}
       <div
-        className={`relative z-10 w-full max-w-lg sm:max-w-xl mx-auto my-auto rounded-3xl bg-gradient-to-b from-[#FFFDFE] via-[#FAF4F8] to-[#F5ECF3] shadow-[0_20px_60px_-15px_rgba(74,21,33,0.35)] border border-white/60 overflow-hidden flex flex-col transition-all duration-300 ${
-          isAnimating ? "opacity-60 scale-[0.98]" : "opacity-100 scale-100"
-        }`}
+        className={`relative z-10 w-full max-w-lg sm:max-w-xl mx-auto my-auto rounded-3xl bg-gradient-to-b from-[#FFFDFE] via-[#FAF4F8] to-[#F5ECF3] shadow-[0_20px_60px_-15px_rgba(74,21,33,0.35)] border border-white/60 overflow-hidden flex flex-col transition-all duration-300 ${isAnimating ? "opacity-60 scale-[0.98]" : "opacity-100 scale-100"
+          }`}
       >
         {/* Ambient Floating Hearts & Sparkles Background in Modal */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
@@ -150,13 +246,12 @@ export function ALittleMoreLoveExperience({
               {Array.from({ length: totalScreens }).map((_, idx) => (
                 <div
                   key={idx}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx + 1 === currentScreen
-                      ? "w-5 bg-[#7E2D4A]"
-                      : idx + 1 < currentScreen
+                  className={`h-1.5 rounded-full transition-all duration-300 ${idx + 1 === currentScreen
+                    ? "w-5 bg-[#7E2D4A]"
+                    : idx + 1 < currentScreen
                       ? "w-2 bg-[#DDA4B3]"
                       : "w-1.5 bg-[#E8CBD4]"
-                  }`}
+                    }`}
                 />
               ))}
             </div>
@@ -488,11 +583,10 @@ export function ALittleMoreLoveExperience({
                         key={pIdx}
                         type="button"
                         onClick={() => setGalleryIndex(pIdx)}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                          pIdx === Math.min(galleryIndex, photos.length - 1)
-                            ? "w-5 bg-[#7E2D4A]"
-                            : "w-2 bg-[#DDA4B3]"
-                        }`}
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${pIdx === Math.min(galleryIndex, photos.length - 1)
+                          ? "w-5 bg-[#7E2D4A]"
+                          : "w-2 bg-[#DDA4B3]"
+                          }`}
                         aria-label={`View photo ${pIdx + 1}`}
                       />
                     ))}
@@ -565,10 +659,199 @@ export function ALittleMoreLoveExperience({
 
                 <button
                   type="button"
+                  onClick={() => goToNextScreen(8)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                >
+                  <span>{content.finalScreen.nextButtonText || "Next →"}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ─────────────────────────────────────────────────────────────
+              SCREEN 8: ONE LAST CHANCE ❤️ (Final Chapter of A Little More Love)
+             ───────────────────────────────────────────────────────────── */}
+          {currentScreen === 8 && (
+            <div className="flex flex-col items-center justify-center w-full animate-fade-in max-w-lg mx-auto">
+              {/* Cute Teddy Bear Emoji */}
+              <div className="text-4xl sm:text-5xl mb-2 select-none animate-float drop-shadow-xs">
+                🧸
+              </div>
+
+              {/* Screen Title */}
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#3A1423] tracking-tight drop-shadow-xs mb-3">
+                {content.screen8?.heading || "One Last Chance ❤️"}
+              </h2>
+
+              {/* Main Emotional Message Card */}
+              <div className="w-full bg-white/80 border border-[#F0D5DA] rounded-2xl p-5 sm:p-6 shadow-[0_8px_25px_rgba(74,21,33,0.12)] mb-4 text-center">
+                <p className="font-hand text-lg sm:text-xl text-[#6E1C32] leading-relaxed font-medium">
+                  {content.screen8?.message ||
+                    "One last chance, please... Will you forgive me and be happy like before?"}
+                </p>
+                <p className="font-sans font-bold text-xl sm:text-2xl text-[#7E2D4A] mt-3">
+                  {content.screen8?.loveSignOff || "Love u ❤️"}
+                </p>
+              </div>
+
+              {/* YES and NO Buttons */}
+              <div className="flex items-center justify-center gap-3 w-full mb-3">
+                <button
+                  type="button"
+                  onClick={() => setForgiveChoice("yes")}
+                  className={`inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-base font-semibold transition-all duration-200 cursor-pointer ${forgiveChoice === "yes"
+                    ? "bg-[#7E2D4A] text-white shadow-md ring-2 ring-[#7E2D4A]/50 scale-105"
+                    : "bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white shadow-md hover:scale-105 active:scale-95"
+                    }`}
+                >
+                  <span>{content.screen8?.yesButtonText || "YES ❤️"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setForgiveChoice("no")}
+                  className={`inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-base font-semibold transition-all duration-200 cursor-pointer ${forgiveChoice === "no"
+                    ? "bg-[#DDA4B3] text-[#4A1423] shadow-md ring-2 ring-[#7E2D4A]/40 scale-105"
+                    : "bg-white hover:bg-[#FFF5F7] border border-[#E5B5C1] text-[#7A1E34] shadow-xs hover:scale-105 active:scale-95"
+                    }`}
+                >
+                  <span>{content.screen8?.noButtonText || "NO 🥺"}</span>
+                </button>
+              </div>
+
+              {/* Response Feedback for YES / NO */}
+              {forgiveChoice === "yes" && (
+                <div className="w-full bg-[#FFF5F7] border border-[#F2C2CF] rounded-2xl p-4 sm:p-5 shadow-xs mb-4 text-center animate-fade-in">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#7A1E34] mb-1">
+                    {content.screen8?.yesHeading || "You clicked YES! ❤️"}
+                  </h3>
+                  <p className="font-hand text-base sm:text-lg text-[#5E182A] font-medium leading-relaxed">
+                    {content.screen8?.yesMessage ||
+                      "Please tell me on Snapchat that you clicked YES."}
+                  </p>
+                </div>
+              )}
+
+              {forgiveChoice === "no" && (
+                <div className="w-full bg-white/85 border border-[#EAC8D2] rounded-2xl p-4 sm:p-5 shadow-xs mb-4 text-center animate-fade-in">
+                  <p className="font-hand text-base sm:text-lg text-[#6E1C32] font-medium leading-relaxed">
+                    {content.screen8?.noMessage ||
+                      "I'll always cherish our memories. ❤️"}
+                  </p>
+                </div>
+              )}
+
+              {/* Section Divider */}
+              <div className="w-full border-t border-[#F0DDE4]/80 my-4" />
+
+              {/* Favourite Song Memories Section */}
+              <div className="w-full">
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#3A1423] tracking-tight mb-3 text-center">
+                  {content.screen8?.songsSectionTitle ||
+                    "Our Favourite Song Memories 🎵"}
+                </h3>
+
+                <div className="w-full flex flex-col gap-2.5 mb-6">
+                  {(
+                    content.screen8?.songs || [
+                      { id: "song-1", title: "Yaaradiyo", src: "/audio/yaaradiyo.mp3" },
+                      { id: "song-2", title: "Marudaani", src: "/audio/marudaani.mp3" },
+                      {
+                        id: "song-3",
+                        title: "Thaaramae Thaaramae",
+                        src: "/audio/thaaramae-thaaramae.mp3",
+                      },
+                      {
+                        id: "song-4",
+                        title: "Kannaana Kanne",
+                        src: "/audio/kannaana-kanne.mp3",
+                      },
+                    ]
+                  ).map((song, index) => {
+                    const isPlaying = playingSongId === song.id;
+                    const progress = songProgress[song.id] || { current: 0, duration: 0 };
+                    const progressPercent =
+                      progress.duration > 0
+                        ? (progress.current / progress.duration) * 100
+                        : 0;
+
+                    return (
+                      <div
+                        key={song.id}
+                        className={`w-full rounded-2xl border transition-all duration-200 p-3 sm:p-3.5 ${isPlaying
+                          ? "bg-[#FFF8FA] border-[#DDA4B3] shadow-sm"
+                          : "bg-white/80 hover:bg-white border-[#F0DDE4] shadow-2xs"
+                          }`}
+                      >
+                        <div className="flex items-center justify-between gap-3 mb-2">
+                          <div className="flex items-center gap-2.5 text-left truncate">
+                            <span className="w-6 h-6 rounded-full bg-[#FAF0F3] text-[#7A1E34] text-xs font-bold flex items-center justify-center shrink-0">
+                              {index + 1}
+                            </span>
+                            <span className="font-sans font-semibold text-sm sm:text-base text-[#3A1423] truncate">
+                              {song.title}
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => togglePlaySong(song.id, song.src)}
+                            aria-label={isPlaying ? `Pause ${song.title}` : `Play ${song.title}`}
+                            className="w-8 h-8 rounded-full bg-[#7E2D4A] hover:bg-[#5E182A] text-white flex items-center justify-center text-xs shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer shrink-0"
+                          >
+                            {isPlaying ? "⏸" : "▶"}
+                          </button>
+                        </div>
+
+                        {/* Interactive Progress Bar & Timers */}
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] sm:text-xs text-[#8E435E] w-8 text-right">
+                            {formatTime(progress.current)}
+                          </span>
+
+                          <div
+                            onClick={(e) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              const fraction = Math.max(
+                                0,
+                                Math.min(1, (e.clientX - rect.left) / rect.width)
+                              );
+                              handleSeek(song.id, fraction);
+                            }}
+                            className="relative flex-1 h-2 bg-[#F3D5DE] rounded-full overflow-hidden cursor-pointer group"
+                          >
+                            <div
+                              className="h-full bg-gradient-to-r from-[#7E2D4A] to-[#A33B5F] rounded-full transition-all duration-100"
+                              style={{ width: `${progressPercent}%` }}
+                            />
+                          </div>
+
+                          <span className="font-mono text-[10px] sm:text-xs text-[#8E435E] w-8">
+                            {formatTime(progress.duration)}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bottom Actions: Replay & Close */}
+              <div className="flex flex-col sm:flex-row items-center gap-3 w-full justify-center">
+                <button
+                  type="button"
+                  onClick={restartExperience}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-[#FFF5F7] border border-[#E5B5C1] text-[#7A1E34] text-sm font-semibold shadow-xs hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                  <span>{content.screen8?.replayButtonText || "Replay Experience ↺"}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={onClose}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                 >
-                  <span>{content.finalScreen.closeButtonText}</span>
+                  <span>{content.screen8?.closeButtonText || "Return to Scrapbook ♡"}</span>
                 </button>
               </div>
             </div>

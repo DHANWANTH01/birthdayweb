@@ -552,7 +552,7 @@ export const birthdayContent = {
   // SECTION 14: FINALE & SEND BIRTHDAY LOVE
   // ===========================================================================
   finale: {
-    heading: "Happy Birthday Once Again ♡",
+    heading: "Happy Birthday Once Again kaavanya 🌎♾️ ♡",
     subtitleClosed: "A special surprise gift box awaits you. Tap to open! 🎁",
     subtitleOpened: "All our treasured memories, unlocked from your birthday gift box! ♡",
     dogTagText: "Always by your side 🐾♡",
@@ -663,23 +663,23 @@ export const birthdayContent = {
       // How to add photos: place your image in public/images/birthday-memories/ and list below
       photos: [
         {
-          image: "memory-1.jpg",
+          image: "images/birthday-memories/69741.jpg",
           caption: "Special Moments We Cherish ♡",
         },
         {
-          image: "memory-2.jpg",
+          image: "images/placeholders/69770.jpg",
           caption: "Forever Friends Through Everything ♡",
         },
         {
-          image: "memory-3.jpg",
+          image: "images/placeholders/69881.jpg",
           caption: "Smiles That Light Up Every Day ✨",
         },
         {
-          image: "memory-4.jpg",
+          image: "images/placeholders/69769.jpg",
           caption: "Sunset Memories & Endless Laughs 🌅",
         },
         {
-          image: "memory-5.jpg",
+          image: "images/placeholders/69755.jpg",
           caption: "Every Little Adventure Together 🐾",
         },
       ],
@@ -690,6 +690,45 @@ export const birthdayContent = {
       heading: "Once Again, Happy Birthday Kaavanya! 🎂💗",
       message:
         "Wishing you a lifetime of happiness. I'll always be here with you, cheering for you and wishing the best for you. I'll always wait for another chance to make you smile and keep you happy. You deserve all the happiness in the world. Miss u so much 🥺 ❤️",
+      replayButtonText: "Replay Experience ↺",
+      nextButtonText: "Next →",
+      closeButtonText: "Return to Scrapbook ♡",
+    },
+
+    // Screen 8: One Last Chance ❤️
+    screen8: {
+      heading: "One Last Chance ❤️",
+      message:
+        "One last chance, please... Will you forgive me and be happy like before?",
+      loveSignOff: "Love u ❤️",
+      yesButtonText: "YES ❤️",
+      noButtonText: "NO 🥺",
+      yesHeading: "You clicked YES! ❤️",
+      yesMessage: "Please tell me on Snapchat that you clicked YES.",
+      noMessage: "I'll always cherish our memories. ❤️",
+      songsSectionTitle: "Our Favourite Song Memories 🎵",
+      songs: [
+        {
+          id: "song-1",
+          title: "Yaaradiyo",
+          src: "/audio/yaaradiyo.mp3",
+        },
+        {
+          id: "song-2",
+          title: "Marudaani",
+          src: "/audio/marudaani.mp3",
+        },
+        {
+          id: "song-3",
+          title: "Thaaramae Thaaramae",
+          src: "/audio/thaaramae-thaaramae.mp3",
+        },
+        {
+          id: "song-4",
+          title: "Kannaana Kanne",
+          src: "/audio/kannaana-kanne.mp3",
+        },
+      ],
       replayButtonText: "Replay Experience ↺",
       closeButtonText: "Return to Scrapbook ♡",
     },
@@ -728,6 +767,7 @@ birthdayContent.screen4 = birthdayContent.aLittleMoreLove.screen4;
 birthdayContent.letter = birthdayContent.aLittleMoreLove.letter;
 birthdayContent.gallery = birthdayContent.aLittleMoreLove.gallery;
 birthdayContent.finalScreen = birthdayContent.aLittleMoreLove.finalScreen;
+birthdayContent.screen8 = birthdayContent.aLittleMoreLove.screen8;
 
 // Aliases for backwards compatibility with previous components
 export const {
@@ -772,5 +812,6 @@ export const screen4 = birthdayContent.aLittleMoreLove.screen4;
 export const letter = birthdayContent.aLittleMoreLove.letter;
 export const gallery = birthdayContent.aLittleMoreLove.gallery;
 export const finalScreen = birthdayContent.aLittleMoreLove.finalScreen;
+export const screen8 = birthdayContent.aLittleMoreLove.screen8;
 
 export default birthdayContent;

@@ -107,4 +107,27 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
     expect(birthdayContent.aLittleMoreLove.gallery.photos.length).toBe(5);
     expect(birthdayContent.aLittleMoreLove.finalScreen.heading).toContain("Happy Birthday");
   });
+
+  it("O. Screen 8 One Last Chance should have message, YES/NO responses, and 4 audio songs configured", () => {
+    expect(birthdayContent.aLittleMoreLove.screen8?.heading).toBe("One Last Chance ❤️");
+    expect(birthdayContent.aLittleMoreLove.screen8?.message).toBe(
+      "One last chance, please... Will you forgive me and be happy like before?"
+    );
+    expect(birthdayContent.aLittleMoreLove.screen8?.loveSignOff).toBe("Love u ❤️");
+    expect(birthdayContent.aLittleMoreLove.screen8?.yesHeading).toBe("You clicked YES! ❤️");
+    expect(birthdayContent.aLittleMoreLove.screen8?.yesMessage).toBe(
+      "Please tell me on Snapchat that you clicked YES."
+    );
+    expect(birthdayContent.aLittleMoreLove.screen8?.noMessage).toBe(
+      "I'll always cherish our memories. ❤️"
+    );
+    expect(birthdayContent.aLittleMoreLove.screen8?.songsSectionTitle).toBe(
+      "Our Favourite Song Memories 🎵"
+    );
+    expect(birthdayContent.aLittleMoreLove.screen8?.songs.length).toBe(4);
+    expect(birthdayContent.aLittleMoreLove.screen8?.songs[0]?.title).toBe("Yaaradiyo");
+    expect(birthdayContent.aLittleMoreLove.screen8?.songs[1]?.title).toBe("Marudaani");
+    expect(birthdayContent.aLittleMoreLove.screen8?.songs[2]?.title).toBe("Thaaramae Thaaramae");
+    expect(birthdayContent.aLittleMoreLove.screen8?.songs[3]?.title).toBe("Kannaana Kanne");
+  });
 });

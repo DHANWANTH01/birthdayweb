@@ -332,6 +332,25 @@ export interface BirthdayContent {
       message: string;
       replayButtonText: string;
       closeButtonText: string;
+      nextButtonText?: string;
+    };
+    screen8?: {
+      heading: string;
+      message: string;
+      loveSignOff: string;
+      yesButtonText: string;
+      noButtonText: string;
+      yesHeading: string;
+      yesMessage: string;
+      noMessage: string;
+      songsSectionTitle: string;
+      songs: {
+        id: string;
+        title: string;
+        src: string;
+      }[];
+      replayButtonText: string;
+      closeButtonText: string;
     };
   };
 
