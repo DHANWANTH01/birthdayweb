@@ -147,13 +147,13 @@ export const birthdayContent = {
     // Upper-Left and Upper-Right Tilted Friendship Polaroids
     polaroids: {
       left: {
-        image: "public/images/placeholders/69736.jpg",
+        image: "images/placeholders/69736.jpg",
         caption: "golden hour with you ♡",
         alt: "Two friends smiling together at golden hour",
         washiTape: "pink",
       },
       right: {
-        image: "public/images/placeholders/69741.jpg",
+        image: "images/placeholders/69741.jpg",
         caption: "our favourite story ↗",
         alt: "Two friends walking hand in hand by the ocean at sunset",
         washiTape: "orange",
@@ -245,7 +245,7 @@ export const birthdayContent = {
     heading: "To My Favourite Human ♡",
     body: "happy bdy kaavs cheers to 20 You're one of my most special and fav person in this world - u are one the who listens to my chaos share things with me the one i get more comfortable i will stand with u at every situtation and prommise i will never leave u alone at the harder time so grateful for your friendship live a happy and wonderful life cheers to 20 ♡",
     messagePlaceholder: "Add your personal message here — write a heartfelt note to open the scrapbook!",
-    photo: "public/images/placeholders/69755.jpg",
+    photo: "images/placeholders/69755.jpg",
     photoCaption: "My Person ♡",
     footerBanner: "forever one of my favourites ↗ ♡",
   },
