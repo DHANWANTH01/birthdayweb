@@ -2,6 +2,7 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
+    "src/**/*.js",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js"
@@ -12,6 +13,7 @@
     "module": "ESNext",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "vitest/globals"],
+    "allowJs": true,
 
     "moduleResolution": "Bundler",
     "allowImportingTsExtensions": true,

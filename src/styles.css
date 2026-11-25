@@ -8,7 +8,7 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,190 +28,642 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  
+  /* Scrapbook Palette */
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
   --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
   --color-rose: var(--rose);
-  --color-berry: var(--berry);
+  --color-rose-deep: var(--rose-deep);
   --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
   --color-butter: var(--butter);
   --color-paper: var(--paper);
-  --color-ivory: var(--ivory);
-  --color-mint: var(--mint);
-  --color-peach: var(--peach);
+  --color-sepia: var(--sepia);
+  --color-sepia-muted: var(--sepia-muted);
   --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-burgundy: var(--burgundy);
+
   --font-display: "Playfair Display", Georgia, serif;
-  --font-hand: "Caveat", cursive;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
   --radius: 0.5rem;
-  --ivory: oklch(0.985 0.012 60);
-  --blush: oklch(0.87 0.055 355);
-  --rose: oklch(0.65 0.11 357);
-  --berry: oklch(0.38 0.08 355);
-  --lavender: oklch(0.91 0.035 300);
-  --butter: oklch(0.93 0.06 90);
-  --paper: oklch(1 0 0);
-  --mint: oklch(0.93 0.04 165);
-  --peach: oklch(0.9 0.05 50);
-  --gold: oklch(0.76 0.1 80);
 
-  --background: var(--ivory);
-  --foreground: var(--berry);
+  /* Sophisticated Editorial Scrapbook Palette */
+  --ivory: #FFF7F3;
+  --cream: #FFF8F2;
+  --paper: #FFFFFF;
+  --blush: #FCE9E9;
+  --blush-soft: #FFF7F3;
+  --rose: #F4C5D0;
+  --rose-deep: #E9A7B8;
+  --lavender: #E4DDEB;
+  --lavender-soft: #F2EEF7;
+  --peach: #F9E8E1;
+  --peach-soft: #FFF8F2;
+  --butter: #F7E8C8;
+  --sepia: #3D2D27;
+  --sepia-muted: #7A665F;
+  --gold: #D6B16D;
+  --gold-muted: #E2C792;
+  --burgundy: #642536;
+  --burgundy-hover: #4D1A27;
+
+  --background: #FCE9E9;
+  --foreground: var(--sepia);
   --card: var(--paper);
-  --card-foreground: var(--berry);
+  --card-foreground: var(--sepia);
   --popover: var(--paper);
-  --popover-foreground: var(--berry);
+  --popover-foreground: var(--sepia);
   --primary: var(--rose);
-  --primary-foreground: var(--paper);
+  --primary-foreground: #FFFFFF;
   --secondary: var(--blush);
-  --secondary-foreground: var(--berry);
-  --muted: oklch(0.95 0.02 40);
-  --muted-foreground: oklch(0.5 0.06 355);
+  --secondary-foreground: var(--sepia);
+  --muted: #F8D1CC;
+  --muted-foreground: var(--sepia-muted);
   --accent: var(--lavender);
-  --accent-foreground: var(--berry);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: var(--paper);
-  --border: oklch(0.88 0.03 355);
-  --input: oklch(0.88 0.03 355);
+  --accent-foreground: var(--sepia);
+  --destructive: #B84743;
+  --destructive-foreground: #FFFFFF;
+  --border: #E8DED8;
+  --input: #E8DED8;
   --ring: var(--rose);
 
-  --shadow-paper: 0 1px 2px oklch(0.38 0.08 355 / 0.08), 0 12px 28px -10px oklch(0.38 0.08 355 / 0.28);
-  --shadow-lift: 0 2px 4px oklch(0.38 0.08 355 / 0.1), 0 28px 50px -16px oklch(0.38 0.08 355 / 0.4);
-  --glow-rose: 0 0 0 0 oklch(0.65 0.11 357 / 0.5), 0 10px 40px -8px oklch(0.65 0.11 357 / 0.6);
-  --gradient-dawn: radial-gradient(ellipse at 20% 10%, oklch(0.91 0.035 300 / 0.7), transparent 55%),
-    radial-gradient(ellipse at 85% 30%, oklch(0.87 0.055 355 / 0.7), transparent 55%),
-    radial-gradient(ellipse at 50% 100%, oklch(0.93 0.06 90 / 0.6), transparent 60%), var(--ivory);
-  --gradient-sunset: linear-gradient(180deg, oklch(0.9 0.05 50) 0%, oklch(0.84 0.07 20) 45%, oklch(0.6 0.1 350) 100%);
+  /* Scrapbook Shadows */
+  --shadow-paper: 0 2px 4px rgba(61, 45, 39, 0.05), 0 10px 24px -6px rgba(61, 45, 39, 0.12);
+  --shadow-polaroid: 0 4px 6px -1px rgba(61, 45, 39, 0.08), 0 16px 32px -8px rgba(61, 45, 39, 0.16);
+  --shadow-lift: 0 8px 16px -2px rgba(61, 45, 39, 0.1), 0 24px 44px -8px rgba(61, 45, 39, 0.22);
+  --shadow-envelope: 0 12px 36px -10px rgba(61, 45, 39, 0.25);
+
+  /* Delicate Dreamy Gradients */
+  --gradient-dawn: radial-gradient(ellipse at 15% 15%, rgba(228, 221, 235, 0.65), transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(244, 213, 207, 0.65), transparent 55%),
+    radial-gradient(ellipse at 50% 90%, rgba(250, 220, 203, 0.5), transparent 60%),
+    #F8D1CC;
+
+  --gradient-dusk: radial-gradient(ellipse at 25% 10%, rgba(244, 213, 207, 0.4), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(228, 221, 235, 0.45), transparent 60%),
+    linear-gradient(180deg, #F8D1CC 0%, #F5C6BF 100%);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; overflow-x: clip; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8D1CC !important;
+    color-scheme: light !important;
+    overflow-x: hidden;
+    min-height: 100%;
+    width: 100%;
+  }
   body {
-    background-color: var(--color-background);
+    background-color: #F8D1CC !important;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
-  }
-  body::after {
-    content: "";
-    position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.07;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
   }
 }
 
-@utility bg-dawn { background: var(--gradient-dawn); }
-@utility bg-sunset { background: var(--gradient-sunset); }
-@utility shadow-paper { box-shadow: var(--shadow-paper); }
-@utility shadow-lift { box-shadow: var(--shadow-lift); }
+/* Scrapbook Utilities */
+@utility bg-dawn {
+  background: var(--gradient-dawn);
+}
 
-@utility polaroid {
-  background: var(--paper);
-  padding: 0.7rem 0.7rem 2.6rem;
+@utility bg-dusk {
+  background: var(--gradient-dusk);
+}
+
+@utility shadow-paper {
   box-shadow: var(--shadow-paper);
-  transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s;
 }
 
+@utility shadow-polaroid {
+  box-shadow: var(--shadow-polaroid);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility shadow-envelope {
+  box-shadow: var(--shadow-envelope);
+}
+
+/* Realistic Polaroid */
+@utility polaroid {
+  background: #FFFFFF;
+  padding: 0.75rem 0.75rem 2.8rem;
+  border-radius: 2px;
+  box-shadow: var(--shadow-polaroid);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  border: 1px solid rgba(61, 45, 39, 0.06);
+}
+
+/* Washi Tape Variants with Semi-transparency & Fiber Texture */
 @utility tape {
   position: absolute;
-  width: 5.5rem; height: 1.6rem;
-  background: oklch(0.93 0.06 90 / 0.75);
-  box-shadow: 0 1px 2px oklch(0.38 0.08 355 / 0.15);
-  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+  height: 1.65rem;
+  width: 5.5rem;
+  background-color: rgba(247, 232, 200, 0.85);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(197, 159, 89, 0.15) 4px,
+    rgba(197, 159, 89, 0.15) 8px
+  );
+  box-shadow: 0 1px 3px rgba(61, 45, 39, 0.12);
+  clip-path: polygon(2% 0%, 98% 3%, 100% 97%, 97% 100%, 2% 96%, 0% 50%);
+  pointer-events: none;
+  z-index: 10;
 }
 
+@utility tape-blush {
+  background-color: rgba(244, 213, 207, 0.85);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(196, 122, 126, 0.2) 5px,
+    rgba(196, 122, 126, 0.2) 10px
+  );
+}
+
+@utility tape-lavender {
+  background-color: rgba(228, 221, 235, 0.85);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    rgba(158, 83, 87, 0.1) 4px,
+    rgba(158, 83, 87, 0.1) 8px
+  );
+}
+
+@utility tape-peach {
+  background-color: rgba(250, 220, 203, 0.88);
+}
+
+/* Vintage Lined Stationery */
 @utility stationery {
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(transparent 0 2.1rem, oklch(0.88 0.03 355 / 0.5) 2.1rem 2.15rem);
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 2.1rem,
+    rgba(196, 122, 126, 0.2) 2.1rem,
+    rgba(196, 122, 126, 0.2) 2.15rem
+  );
+  box-shadow: var(--shadow-paper);
+  border: 1px solid rgba(196, 122, 126, 0.15);
+}
+
+/* Torn Paper Edge Effects */
+@utility torn-notebook {
+  clip-path: polygon(
+    0% 0.5%, 4% 0%, 9% 0.6%, 15% 0.1%, 21% 0.7%, 28% 0.2%, 35% 0.8%, 42% 0.1%, 49% 0.6%, 56% 0.2%, 63% 0.7%, 70% 0.1%, 77% 0.6%, 84% 0.2%, 91% 0.8%, 97% 0.2%, 100% 0.6%,
+    99.6% 6%, 100% 12%, 99.4% 18%, 99.8% 25%, 99.3% 32%, 100% 39%, 99.5% 46%, 99.8% 53%, 99.2% 60%, 99.7% 67%, 99.3% 74%, 100% 81%, 99.5% 88%, 99.8% 94%, 99.4% 98%,
+    98% 99.4%, 93% 97.8%, 88% 99.6%, 82% 97.4%, 76% 99.2%, 70% 97.6%, 64% 99.8%, 58% 97.2%, 52% 99.4%, 46% 97.5%, 40% 99.6%, 34% 97.3%, 28% 99.5%, 22% 97.7%, 16% 99.8%, 10% 97.5%, 5% 99.4%, 0% 98.2%,
+    0.3% 85%, 0% 70%, 0.4% 55%, 0% 40%, 0.3% 25%, 0% 10%
+  );
+}
+
+@utility bg-blush-paper {
+  background-color: #FDF2F4;
+  background-image: 
+    radial-gradient(ellipse 75% 65% at 50% 40%, rgba(255, 250, 248, 0.98) 0%, rgba(253, 238, 242, 0.94) 45%, rgba(248, 222, 230, 0.9) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='paperNoise'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23paperNoise)'/></svg>");
 }
 
 @utility torn-top {
-  clip-path: polygon(0 3%, 6% 0, 12% 2.5%, 20% 0.5%, 28% 3%, 36% 0, 45% 2%, 53% 0.5%, 62% 3%, 70% 0, 79% 2.5%, 87% 0.5%, 94% 2.5%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0% 2.5%,
+    5% 0%,
+    11% 2.8%,
+    19% 0.5%,
+    27% 3%,
+    35% 0.2%,
+    44% 2.2%,
+    52% 0.4%,
+    61% 3.2%,
+    69% 0%,
+    78% 2.6%,
+    86% 0.5%,
+    93% 2.8%,
+    100% 0%,
+    100% 100%,
+    0% 100%
+  );
 }
 
 @utility torn-bottom {
-  clip-path: polygon(0 0, 100% 0, 100% 97%, 94% 100%, 87% 97.5%, 79% 100%, 70% 97%, 62% 100%, 53% 97.5%, 45% 100%, 36% 97%, 28% 100%, 20% 97.5%, 12% 100%, 6% 97.5%, 0 100%);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 97.5%,
+    94% 100%,
+    87% 97.2%,
+    79% 99.8%,
+    71% 97%,
+    63% 100%,
+    54% 97.5%,
+    46% 100%,
+    37% 97%,
+    29% 99.8%,
+    21% 97.5%,
+    13% 100%,
+    6% 97.2%,
+    0% 100%
+  );
 }
 
+/* Wax Seal with 3D Depth */
 @utility wax-seal {
-  background: radial-gradient(circle at 35% 30%, oklch(0.72 0.12 357), var(--rose) 55%, oklch(0.5 0.1 357));
-  box-shadow: inset 0 2px 3px oklch(1 0 0 / 0.35), inset 0 -3px 5px oklch(0.3 0.06 355 / 0.4), 0 3px 8px oklch(0.38 0.08 355 / 0.35);
+  background: radial-gradient(circle at 35% 30%, #D48488, var(--rose) 55%, var(--rose-deep));
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), inset 0 -3px 5px rgba(61, 45, 39, 0.4),
+    0 4px 10px rgba(61, 45, 39, 0.25);
+  border: 1px solid rgba(158, 83, 87, 0.3);
 }
 
-@utility pressed-flower {
-  filter: saturate(0.85) sepia(0.08);
-  opacity: 0.9;
-}
-
-@keyframes eq-bounce {
-  0%, 100% { transform: scaleY(0.3); }
-  50% { transform: scaleY(1); }
-}
-@utility animate-eq {
-  animation: eq-bounce 0.9s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-
-@utility btn-glow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  border-radius: 999px;
-  padding: 1rem 2rem;
-  background: var(--berry);
-  color: var(--ivory);
+/* Deep Burgundy Main Action Button */
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  padding: 0.85rem 2.5rem;
+  background-color: #45121F !important;
+  color: #FFFFFF !important;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.1rem;
-  box-shadow: var(--glow-rose);
-  transition: transform .3s, background .3s, box-shadow .3s;
-  &:hover { transform: translateY(-2px) scale(1.02); background: var(--rose); }
-  &:active { transform: scale(0.97); }
-  &:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  border: 1.2px solid rgba(255, 225, 180, 0.45) !important;
+  box-shadow:
+    0 4px 14px rgba(69, 18, 31, 0.35),
+    0 0 10px rgba(255, 205, 160, 0.22),
+    inset 0 1px 1px rgba(255, 245, 238, 0.25) !important;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-burgundy:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-color: #340C16 !important;
+  box-shadow:
+    0 6px 20px rgba(69, 18, 31, 0.45),
+    0 0 15px rgba(255, 205, 160, 0.32),
+    inset 0 1px 1px rgba(255, 245, 238, 0.35) !important;
+  border-color: rgba(255, 235, 200, 0.75) !important;
+}
+.btn-burgundy:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-burgundy:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
 }
 
-@utility btn-soft {
-  display: inline-flex; align-items: center; gap: .4rem;
-  border-radius: 999px; padding: .6rem 1.3rem;
-  border: 1px solid var(--rose);
-  color: var(--berry);
-  font-family: var(--font-hand); font-size: 1.35rem;
-  background: oklch(1 0 0 / 0.6);
-  transition: background .3s, transform .3s;
-  &:hover { background: var(--blush); transform: translateY(-1px); }
-  &:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+/* Soft Pink Knitted Blanket Texture for Dog mat */
+@utility knitted-blanket {
+  background-color: #F8DBD5;
+  background-image: 
+    radial-gradient(#E8B8B0 18%, transparent 20%),
+    radial-gradient(#E8B8B0 18%, transparent 20%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  border: 2px dashed rgba(196, 122, 126, 0.4);
+  box-shadow: 0 8px 22px rgba(61, 45, 39, 0.12);
 }
 
-@keyframes float-up {
-  0% { transform: translateY(0) rotate(0); opacity: 0; }
-  10% { opacity: .8; }
-  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+/* Glowing Heart Silhouette (~30% reduced glow, soft natural illumination) */
+@utility glow-heart {
+  filter: drop-shadow(0 0 4px rgba(255, 214, 170, 0.38)) drop-shadow(0 0 8px rgba(235, 130, 155, 0.22));
 }
-@keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8);} 50% { opacity: 1; transform: scale(1.1);} }
-@keyframes rise-in { from { opacity: 0; transform: translateY(24px); filter: blur(6px);} to { opacity: 1; transform: none; filter: none;} }
-@keyframes burst { 0% { transform: translate(0,0) scale(.4); opacity: 1;} 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0;} }
-@keyframes flicker { 0%,100% { transform: scaleY(1) rotate(-2deg);} 50% { transform: scaleY(1.12) rotate(2deg);} }
-@keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0); } 100% { transform: translateY(110vh) rotate(720deg);} }
-@keyframes petal-drift { 0% { transform: translate(0,-10vh) rotate(0); opacity: 0;} 10% { opacity: .7;} 100% { transform: translate(18vw,110vh) rotate(300deg); opacity: 0;} }
-@keyframes page-open { from { opacity: 0; transform: perspective(1400px) rotateX(8deg) translateY(40px); transform-origin: 50% 0;} to { opacity: 1; transform: none;} }
-@keyframes heart-rise { 0% { transform: translateY(0) scale(.6); opacity: 0;} 15% { opacity: 1;} 100% { transform: translateY(-80vh) scale(1.1); opacity: 0;} }
-@keyframes sway { 0%,100% { transform: rotate(-3deg);} 50% { transform: rotate(3deg);} }
 
-@utility animate-float-up { animation: float-up linear infinite; }
-@utility animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
-@utility animate-rise { animation: rise-in 1.1s cubic-bezier(.2,.8,.2,1) both; }
-@utility animate-burst { animation: burst .9s ease-out forwards; }
-@utility animate-flicker { animation: flicker 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
-@utility animate-confetti { animation: confetti-fall linear forwards; }
-@utility animate-petal { animation: petal-drift linear infinite; }
-@utility animate-page-open { animation: page-open 1.2s cubic-bezier(.2,.8,.2,1) both; }
-@utility animate-heart-rise { animation: heart-rise ease-out forwards; }
-@utility animate-sway { animation: sway 5s ease-in-out infinite; }
+@utility text-burgundy {
+  color: var(--burgundy);
+}
 
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Checkered Gingham Washi Tape Patterns */
+@utility washi-gingham-pink {
+  background-color: rgba(255, 250, 248, 0.92);
+  background-image:
+    linear-gradient(90deg, rgba(226, 98, 128, 0.36) 50%, transparent 50%),
+    linear-gradient(rgba(226, 98, 128, 0.36) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+
+@utility washi-gingham-gold {
+  background-color: rgba(255, 252, 244, 0.92);
+  background-image:
+    linear-gradient(90deg, rgba(214, 158, 58, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(214, 158, 58, 0.42) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+
+@utility washi-gingham-orange {
+  background-color: rgba(255, 250, 240, 0.94);
+  background-image:
+    linear-gradient(90deg, rgba(230, 138, 42, 0.44) 50%, transparent 50%),
+    linear-gradient(rgba(230, 138, 42, 0.44) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+
+/* Warm Blush-Pink & Rose-Pink Romantic Scrapbook Background (Target Design Match) */
+@utility bg-dreamy-reference {
+  background-color: #F8B4C2;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 45%, #FFF0F2 0%, #FEE0E5 32%, #FBCDD6 68%, #F7A8B8 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='paperNoise'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0.03 0'/></filter><rect width='100%' height='100%' filter='url(%23paperNoise)'/></svg>");
+}
+
+@media (min-width: 1024px) {
+  .mobile-preview-only {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .desktop-layout-only {
+    display: none !important;
+  }
+}
+
+/* Buttons */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.95rem 2.25rem;
+  background-color: var(--sepia);
+  color: #FAF7F2;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(61, 45, 39, 0.2);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--rose-deep);
+    box-shadow: 0 8px 24px rgba(158, 83, 87, 0.3);
+  }
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.65rem 1.45rem;
+  border: 1px solid rgba(196, 122, 126, 0.5);
+  color: var(--sepia);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  transition: all 0.25s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--blush-soft);
+    border-color: var(--rose);
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+  }
+}
+
+/* Animations */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes twinkle-soft {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes rise-soft {
+  from {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confetti-drift {
+  0% { transform: translateY(-5vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
+@keyframes seal-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+
+@utility animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@utility animate-twinkle {
+  animation: twinkle-soft 3.5s ease-in-out infinite;
+}
+
+@utility animate-rise {
+  animation: rise-soft 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@utility animate-confetti {
+  animation: confetti-drift linear forwards;
+}
+
+/* Birthday Opening Experience Animations */
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-9px); }
+  40%, 80% { transform: translateX(9px); }
+}
+
+.animate-pin-shake {
+  animation: pin-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes heart-glow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8))
+            drop-shadow(0 0 35px rgba(255, 51, 102, 0.5))
+            drop-shadow(0 0 60px rgba(255, 105, 180, 0.3));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 25px rgba(255, 105, 180, 0.95))
+            drop-shadow(0 0 55px rgba(255, 51, 102, 0.75))
+            drop-shadow(0 0 90px rgba(255, 105, 180, 0.5));
+  }
+}
+
+.animate-heart-pulse {
+  animation: heart-glow-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes arrow-nudge {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(12px, 10px);
+  }
+}
+
+.animate-arrow-nudge {
+  animation: arrow-nudge 1.3s ease-in-out infinite;
+}
+
+/* Fairy, Candle Smoke & Gift Box Animations */
+@keyframes fairy-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.animate-fairy-float {
+  animation: fairy-float 3.5s ease-in-out infinite;
+}
+
+@keyframes wing-flutter-left {
+  0%, 100% {
+    transform: rotateY(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotateY(55deg) scaleX(0.65);
+  }
+}
+
+.animate-wing-left {
+  animation: wing-flutter-left 0.35s ease-in-out infinite;
+  transform-origin: right center;
+}
+
+@keyframes wing-flutter-right {
+  0%, 100% {
+    transform: rotateY(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotateY(-55deg) scaleX(0.65);
+  }
+}
+
+.animate-wing-right {
+  animation: wing-flutter-right 0.35s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes wand-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 15px rgba(255, 105, 180, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 1)) drop-shadow(0 0 28px rgba(255, 215, 0, 0.95));
+  }
+}
+
+.animate-wand-glow {
+  animation: wand-glow 2s ease-in-out infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(1) translateX(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-20px) scale(1.4) translateX(4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(2.2) translateX(-4px);
+  }
+}
+
+.animate-smoke {
+  animation: smoke-rise 2s ease-out infinite;
+}
+
+@keyframes giftbox-lid-lift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-65px) rotate(-14deg);
+  }
+}
+
+.animate-lid-open {
+  animation: giftbox-lid-lift 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reveal { opacity: 1; transform: none; }
-  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
