@@ -53,7 +53,7 @@ export function SitePasswordScreen({ onSuccess }: SitePasswordScreenProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#FFF5F7] via-[#FCE9E9] to-[#F8DDE5] px-4 select-none">
+    <div className="fixed inset-0 z-[100] flex min-h-screen w-full items-center justify-center overflow-hidden bg-editorial-pin px-4 select-none">
       {/* Floating background ambient hearts & sparkles */}
       <FloatingHearts count={16} />
 

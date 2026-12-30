@@ -1,8 +1,8 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { birthdayContent } from "@/data/birthdayContent";
-import { checkSessionFn, logoutServerFn } from "@/lib/auth";
-import { SitePasswordScreen } from "@/components/birthday/SitePasswordScreen";
+import { SharedDataProvider } from "@/lib/use-shared-data";
+import { SharedMessagesBoard } from "@/components/birthday/SharedMessagesBoard";
 import {
   Welcome,
   LittleNote,
@@ -26,14 +26,6 @@ import {
 } from "@/components/birthday/OpeningExperience";
 
 export const Route = createFileRoute("/")({
-  loader: async () => {
-    try {
-      const session = await checkSessionFn();
-      return { authenticated: Boolean(session?.authenticated) };
-    } catch {
-      return { authenticated: false };
-    }
-  },
   head: () => ({
     meta: [
       {
@@ -56,23 +48,15 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const router = useRouter();
-  const { authenticated } = Route.useLoaderData();
-  const [isAuthed, setIsAuthed] = useState(authenticated);
   const [openingStage, setOpeningStage] = useState<OpeningStage>("pin");
   const [celebrated, setCelebrated] = useState(false);
   const [showChocolateHamper, setShowChocolateHamper] = useState(false);
   const [showIntroCake, setShowIntroCake] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
-  useEffect(() => {
-    setIsAuthed(authenticated);
-  }, [authenticated]);
-
-  const handleLogout = async () => {
-    await logoutServerFn();
-    setIsAuthed(false);
-    router.invalidate();
+  const handleLock = () => {
+    setOpeningStage("pin");
+    window.scrollTo({ top: 0 });
   };
 
   useEffect(() => {
@@ -101,38 +85,24 @@ function Index() {
     }, 100);
   };
 
-  // 1. Password Screen Gatekeeper: visitors must unlock the secret password first
-  if (!isAuthed) {
-    return (
-      <SitePasswordScreen
-        onSuccess={() => {
-          setIsAuthed(true);
-          router.invalidate();
-        }}
-      />
-    );
-  }
-
   return (
-    <>
-      {/* 4-Stage Opening Experience: PIN (1126) -> Heart & Arrow -> MP4 Video -> Landing Page */}
-      {openingStage !== "revealed" && (
+    <SharedDataProvider>
+      {/* PIN Screen (1126) -> Immediately Opens Main Landing Page */}
+      {openingStage !== "revealed" ? (
         <OpeningExperience
           stage={openingStage}
           onStageChange={setOpeningStage}
           onComplete={() => setOpeningStage("revealed")}
         />
-      )}
-
-      {/* Existing Landing Page and Scrapbook Sections - 100% Preserved */}
+      ) : (
+      /* Existing Landing Page and Scrapbook Sections - 100% Preserved */
       <main
-        className={`relative min-h-screen w-full overflow-x-hidden bg-[#FCE9E9] text-foreground selection:bg-rose/20 selection:text-sepia transition-opacity duration-700 ${openingStage === "revealed" ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
+        className="relative min-h-screen w-full overflow-x-hidden bg-[#FFF8F1] pt-16 text-[#4A2832] selection:bg-[#E8C4C5]/60 selection:text-[#4A2832]"
       >
         {/* Sticky Navigation Bar matching Reference Image 1 */}
         <ScrapbookNavbar />
 
-        {/* 1. Hero Opening - The First Screen */}
+        {/* 1. Hero Opening - The First Screen (inside revealed keepsake) */}
         <Welcome onOpen={handleOpen} />
 
         {/* Celebration flourish when opened via button */}
@@ -162,6 +132,11 @@ function Index() {
 
         <ScrapbookPageDivider />
 
+        {/* 3.5 Shared Birthday Wishes & Messages Guestbook */}
+        <SharedMessagesBoard />
+
+        <ScrapbookPageDivider />
+
         {/* 4. Chapters of Our Friendship (Chapters 1–5) */}
         <Timeline />
 
@@ -188,30 +163,22 @@ function Index() {
         {/* 10. Background Music (safe without 404s) */}
         <MusicControl />
 
-        {/* Floating helpers: Lock website and Replay the opening surprise */}
+        {/* Floating helper: Lock website */}
         {hasScrolled && (
           <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
             <button
-              onClick={handleLogout}
+              onClick={handleLock}
               aria-label="Lock birthday website"
               title="Lock website"
-              className="group flex items-center gap-1.5 bg-[#45121F]/90 hover:bg-[#45121F] text-[#FFF9F2] text-xs sm:text-sm font-display italic px-3.5 py-2 rounded-full border border-[#FFD700]/40 shadow-[0_4px_16px_rgba(69,18,31,0.35)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 active:scale-95"
+              className="group flex items-center gap-1.5 bg-white/92 hover:bg-[#F3E4E6] text-[#4F2331] text-xs sm:text-sm font-sans font-medium px-3.5 py-2 rounded-full border border-[#DFCEC9] shadow-[0_6px_18px_rgba(47,32,36,0.12)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 active:scale-95"
             >
               <span>🔒</span>
               <span>Lock</span>
             </button>
-            <button
-              onClick={() => setOpeningStage("pin")}
-              aria-label="Replay opening surprise"
-              className="group flex items-center gap-2 bg-[#45121F]/90 hover:bg-[#45121F] text-[#FFF9F2] text-xs sm:text-sm font-display italic px-4 py-2 rounded-full border border-[#FFD700]/40 shadow-[0_4px_16px_rgba(69,18,31,0.35)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 active:scale-95"
-            >
-              <span className="text-sm">✨</span>
-              <span>Replay Intro</span>
-              <span className="text-xs opacity-75 group-hover:rotate-180 transition-transform duration-500">↻</span>
-            </button>
           </div>
         )}
       </main>
-    </>
+      )}
+    </SharedDataProvider>
   );
 }

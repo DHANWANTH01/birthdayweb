@@ -251,7 +251,7 @@ export function ChocolateHamper({
               </div>
 
               {/* Hamper Basket Body */}
-              <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#FFF5F8] via-[#FFEBF1] to-[#FCE4EC] border-2 border-[#F8BBD0] p-4 sm:p-5 shadow-[0_16px_45px_rgba(74,18,31,0.4)]">
+              <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#FFF8F1] via-[#F6E6DF] to-[#F3DDE3] border-2 border-[#B66D83]/50 p-4 sm:p-5 shadow-[0_18px_48px_rgba(12,3,8,0.52)]">
                 
                 {/* Golden Hamper Rim Trim */}
                 <div className="absolute -top-1.5 inset-x-4 h-3 bg-gradient-to-r from-[#D4AF37] via-[#FFF3B0] to-[#AA7C11] rounded-full shadow-xs" />

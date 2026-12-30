@@ -456,7 +456,7 @@ export function FloatingHearts({ count = 12 }: { count?: number }) {
   );
 }
 
-/** Subtle Section Header with Scrapbook Framing */
+/** Subtle Editorial Section Header (Maison Rose Light System) */
 export function SectionTitle({
   eyebrow,
   title,
@@ -467,17 +467,19 @@ export function SectionTitle({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-16 text-center">
-      <div className="inline-flex items-center gap-2">
-        <span className="h-px w-6 bg-rose/40" />
-        <p className="font-hand text-2xl text-rose tracking-wide">{eyebrow}</p>
-        <span className="h-px w-6 bg-rose/40" />
+    <div className="mb-12 sm:mb-14 text-center">
+      <div className="inline-flex items-center gap-3">
+        <span className="h-px w-8 bg-[#C9A97E]/75" />
+        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#8E5B66]">
+          {eyebrow}
+        </p>
+        <span className="h-px w-8 bg-[#C9A97E]/75" />
       </div>
-      <h2 className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl italic text-sepia">
+      <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-[52px] italic font-medium text-[#2F2024] leading-tight tracking-tight">
         {title}
       </h2>
       {subtitle && (
-        <p className="mx-auto mt-3 max-w-lg font-sans text-sm sm:text-base text-sepia-muted/90">
+        <p className="mx-auto mt-3 max-w-xl font-sans text-sm sm:text-base text-[#654F54] leading-relaxed">
           {subtitle}
         </p>
       )}
@@ -485,20 +487,16 @@ export function SectionTitle({
   );
 }
 
-/** Elegant Scrapbook Page Line Separation between chapters */
+/** Delicate Editorial Section Divider */
 export function ScrapbookPageDivider({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative mx-auto my-5 sm:my-7 flex max-w-4xl items-center justify-center gap-3 px-6 select-none pointer-events-none ${className}`}
+      className={`relative mx-auto py-3 sm:py-5 flex w-full max-w-5xl items-center justify-center gap-4 px-6 select-none pointer-events-none ${className}`}
       aria-hidden="true"
     >
-      <span className="h-px flex-1 border-t-2 border-dashed border-[#E9A7B8]/50" />
-      <div className="flex items-center gap-2 text-[#642536]/80 bg-[#FFF7F3]/90 px-3 py-1 rounded-full border border-[#E9A7B8]/40 shadow-2xs">
-        <span className="text-[#D6B16D] text-xs">✦</span>
-        <span className="font-hand text-sm sm:text-base text-[#642536] tracking-widest">♡</span>
-        <span className="text-[#D6B16D] text-xs">✦</span>
-      </div>
-      <span className="h-px flex-1 border-t-2 border-dashed border-[#E9A7B8]/50" />
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#DFCEC9] to-[#C9A97E]/50" />
+      <span className="text-[#C9A97E] text-xs tracking-[0.4em]">✦</span>
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#DFCEC9] to-[#C9A97E]/50" />
     </div>
   );
 }
@@ -510,22 +508,11 @@ export function ScissorsDivider() {
       className="relative mx-auto my-5 sm:my-7 flex max-w-3xl items-center gap-4 px-6 select-none"
       aria-hidden="true"
     >
-      <span className="h-px flex-1 border-t-2 border-dashed border-[#E9A7B8]/40" />
-      <div className="flex items-center gap-1.5 text-[#642536]/60 bg-[#FFF7F3]/80 px-2.5 py-0.5 rounded-full border border-[#E9A7B8]/30">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4 -rotate-90 stroke-current fill-none"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        >
-          <circle cx="6" cy="6" r="2.5" />
-          <circle cx="6" cy="18" r="2.5" />
-          <path d="M8.2 7.8 20 19M8.2 16.2 20 5" />
-        </svg>
-        <span className="font-hand text-sm text-[#642536]/80">cut here</span>
-        <Heart className="h-3 w-3 text-[#E9A7B8]" />
-      </div>
-      <span className="h-px flex-1 border-t-2 border-dashed border-[#E9A7B8]/40" />
+      <span className="h-px flex-1 border-t border-dashed border-[#DFCEC9]" />
+      <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-[#8E5B66] bg-white px-3 py-0.5 rounded-full border border-[#E5D7CF]">
+        keepsake
+      </span>
+      <span className="h-px flex-1 border-t border-dashed border-[#DFCEC9]" />
     </div>
   );
 }
@@ -542,28 +529,23 @@ export function PhotoPlaceholder({
 }) {
   return (
     <div
-      className={`relative flex w-full flex-col items-center justify-center rounded-xs border border-dashed border-rose/30 bg-cream/70 p-4 text-center select-none ${aspect}`}
+      className={`relative flex w-full flex-col items-center justify-center rounded-xs border border-dashed border-[#B87B89]/45 bg-[#FBF6F0] p-4 text-center select-none ${aspect}`}
     >
-      <div className="absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-rose/40" />
-      <div className="absolute top-2 right-2 h-3 w-3 border-t-2 border-r-2 border-rose/40" />
-      <div className="absolute bottom-2 left-2 h-3 w-2 border-b-2 border-l-2 border-rose/40" />
-      <div className="absolute bottom-2 right-2 h-3 w-2 border-b-2 border-r-2 border-rose/40" />
-
       <svg
         viewBox="0 0 24 24"
-        className="h-8 w-8 text-rose/50 mb-2 stroke-current fill-none"
-        strokeWidth="1.5"
+        className="h-7 w-7 text-[#B87B89] mb-2 stroke-current fill-none"
+        strokeWidth="1.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
         <circle cx="12" cy="13" r="4" />
       </svg>
-      <p className="font-hand text-lg text-rose font-semibold tracking-wide">
+      <p className="font-hand text-lg text-[#6B283A] font-medium tracking-wide">
         {label}
       </p>
       {hint && (
-        <p className="mt-1 font-sans text-[11px] uppercase tracking-wider text-sepia-muted/60">
+        <p className="mt-1 font-sans text-[11px] uppercase tracking-wider text-[#6E555B]">
           {hint}
         </p>
       )}
@@ -891,24 +873,43 @@ export function CentralDoubleHeartFrame({ className = "" }: { className?: string
       aria-hidden="true"
     >
       <defs>
-        {/* Soft Rose-Pink & Dusty-Rose Gradient for Elegant Thin Heart Border */}
+        {/* Elegant Rose-Pink & Dusty-Rose Gradient */}
         <linearGradient id="symHeartRosePink" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E88298" />
-          <stop offset="30%" stopColor="#D9637E" />
-          <stop offset="70%" stopColor="#E0728C" />
-          <stop offset="100%" stopColor="#C94F6E" />
+          <stop offset="0%" stopColor="#E6809A" />
+          <stop offset="35%" stopColor="#CE5373" />
+          <stop offset="70%" stopColor="#DE6D8A" />
+          <stop offset="100%" stopColor="#B84363" />
         </linearGradient>
 
         <linearGradient id="innerSymHeartRose" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFF2F5" />
-          <stop offset="35%" stopColor="#FBC3CE" />
-          <stop offset="75%" stopColor="#F497AC" />
-          <stop offset="100%" stopColor="#E88298" />
+          <stop offset="0%" stopColor="#FFF5F7" />
+          <stop offset="40%" stopColor="#F8BDCA" />
+          <stop offset="80%" stopColor="#EFA0B4" />
+          <stop offset="100%" stopColor="#DF7C95" />
         </linearGradient>
 
-        {/* Very subtle glow directly along the heart outline (no spreading outer haze) */}
-        <filter id="subtleLineGlow" x="-10%" y="-10%" width="120%" height="120%">
-          <feDropShadow dx="0" dy="0" stdDeviation="1.5" floodColor="#E88298" floodOpacity="0.4" />
+        {/* Subtle Shimmer Gradient */}
+        <linearGradient id="heartShimmerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="45%" stopColor="#FFF7DE" stopOpacity="0.95" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="1" />
+          <stop offset="100%" stopColor="#FFDCE6" stopOpacity="0" />
+        </linearGradient>
+
+        {/* Soft Translucent Interior Blush */}
+        <radialGradient id="heartFillGlow" cx="50%" cy="44%" r="55%">
+          <stop offset="0%" stopColor="#FFF9FB" stopOpacity="0.72" />
+          <stop offset="65%" stopColor="#FFEBF0" stopOpacity="0.48" />
+          <stop offset="100%" stopColor="#FAD6E0" stopOpacity="0.28" />
+        </radialGradient>
+
+        {/* Soft Pink Outline Glow */}
+        <filter id="subtleLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
 
         {/* Pink Satin Ribbon Bow Gradients & Depth Shadow */}
@@ -924,71 +925,65 @@ export function CentralDoubleHeartFrame({ className = "" }: { className?: string
         </filter>
       </defs>
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. ELEGANT THIN DOUBLE-LINE HEART BORDER (Soft Rose-Pink / Dusty-Rose)
-          - Clean, thin, delicate lines without bulky outer glow or haze
-          - Soft blush-pink inside fill
-         ───────────────────────────────────────────────────────────── */}
       {/* Soft translucent blush-pink fill inside heart */}
       <path
         d="M 320 500 C 190 430, 45 330, 40 215 C 35 110, 145 45, 245 58 C 285 64, 310 102, 320 134 C 330 102, 355 64, 395 58 C 495 45, 605 110, 600 215 C 595 330, 450 430, 320 500 Z"
-        fill="#FFF3F6"
-        fillOpacity="0.32"
+        fill="url(#heartFillGlow)"
       />
 
-      {/* Outer clean, thin heart outline */}
+      {/* Outer elegant outlined heart with soft pink glow */}
       <path
         d="M 320 500 C 190 430, 45 330, 40 215 C 35 110, 145 45, 245 58 C 285 64, 310 102, 320 134 C 330 102, 355 64, 395 58 C 495 45, 605 110, 600 215 C 595 330, 450 430, 320 500 Z"
         stroke="url(#symHeartRosePink)"
-        strokeWidth="2.4"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
         filter="url(#subtleLineGlow)"
       />
 
-      {/* Inner thin parallel heart wire (~14px inset) */}
+      {/* Inner parallel delicate heart wire */}
       <path
         d="M 320 482 C 198 416, 62 320, 58 215 C 54 120, 152 60, 245 72 C 282 78, 310 110, 320 144 C 330 110, 358 78, 395 72 C 488 60, 586 120, 582 215 C 578 320, 442 416, 320 482 Z"
         stroke="url(#innerSymHeartRose)"
-        strokeWidth="1.3"
+        strokeWidth="1.25"
         strokeLinecap="round"
         strokeLinejoin="round"
-        opacity="0.9"
+        opacity="0.85"
       />
 
-      {/* Symmetrical Champagne-Gold Highlights on upper curves */}
+      {/* Subtle golden glow accents along upper curves */}
       <path
-        d="M 245 58 C 285 64, 310 102, 320 134 C 330 102, 355 64, 395 58"
-        stroke="#FFD700"
-        strokeWidth="2"
+        d="M 185 62 C 208 55, 228 56, 245 58 C 285 64, 310 102, 320 134 C 330 102, 355 64, 395 58 C 412 56, 432 55, 455 62"
+        stroke="#E4C178"
+        strokeWidth="1.8"
         strokeLinecap="round"
-        opacity="0.9"
+        opacity="0.85"
       />
 
-      {/* Symmetrical Sparkling Stars along the top lobes (Reference Image Match) */}
-      {/* Left lobe star */}
-      <g className="animate-twinkle" style={{ animationDelay: "0.3s" }}>
-        <path d="M 245 48 Q 245 58 255 58 Q 245 58 245 68 Q 245 58 235 58 Q 245 58 245 48 Z" fill="#FFF7F3" />
-        <circle cx="245" cy="58" r="1.8" fill="#FFD700" />
-      </g>
-      {/* Right lobe star (symmetrical) */}
-      <g className="animate-twinkle" style={{ animationDelay: "1.1s" }}>
-        <path d="M 395 48 Q 395 58 405 58 Q 395 58 395 68 Q 395 58 385 58 Q 395 58 395 48 Z" fill="#FFF7F3" />
-        <circle cx="395" cy="58" r="1.8" fill="#FFD700" />
-      </g>
+      {/* Occasional smooth light shimmer sweeping along the outer edge */}
+      <path
+        d="M 320 500 C 190 430, 45 330, 40 215 C 35 110, 145 45, 245 58 C 285 64, 310 102, 320 134 C 330 102, 355 64, 395 58 C 495 45, 605 110, 600 215 C 595 330, 450 430, 320 500 Z"
+        stroke="url(#heartShimmerGrad)"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="animate-heart-shimmer"
+      />
 
-      {/* Symmetrical Light Beads around heart wire */}
-      <circle cx="160" cy="98" r="2.2" fill="#FFD700" className="animate-twinkle" style={{ animationDelay: "0.8s" }} />
-      <circle cx="480" cy="98" r="2.2" fill="#FFD700" className="animate-twinkle" style={{ animationDelay: "1.6s" }} />
-      <circle cx="80" cy="200" r="2" fill="#FF69B4" className="animate-twinkle" style={{ animationDelay: "1.4s" }} />
-      <circle cx="560" cy="200" r="2" fill="#FF69B4" className="animate-twinkle" style={{ animationDelay: "0.6s" }} />
-      <circle cx="120" cy="300" r="2" fill="#FFD700" className="animate-twinkle" style={{ animationDelay: "1.2s" }} />
-      <circle cx="520" cy="300" r="2" fill="#FFD700" className="animate-twinkle" style={{ animationDelay: "0.4s" }} />
+      {/* Symmetrical delicate lobe highlights */}
+      <g className="animate-twinkle" style={{ animationDelay: "0.4s" }}>
+        <path d="M 245 49 Q 245 58 254 58 Q 245 58 245 67 Q 245 58 236 58 Q 245 58 245 49 Z" fill="#FFFDF9" />
+        <circle cx="245" cy="58" r="1.6" fill="#E4C178" />
+      </g>
+      <g className="animate-twinkle" style={{ animationDelay: "2.1s" }}>
+        <path d="M 395 49 Q 395 58 404 58 Q 395 58 395 67 Q 395 58 386 58 Q 395 58 395 49 Z" fill="#FFFDF9" />
+        <circle cx="395" cy="58" r="1.6" fill="#E4C178" />
+      </g>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. SYMMETRICAL PINK SATIN RIBBON BOW AT EXACT BOTTOM TIP
+          3. SYMMETRICAL PINK SATIN RIBBON BOW ATTACHED AT HEART TIP
          ───────────────────────────────────────────────────────────── */}
-      <g transform="translate(320, 502) scale(1.28)" filter="url(#bowDepthShadow)">
+      <g transform="translate(320, 499) scale(1.18)" filter="url(#bowDepthShadow)">
         {/* Left Ribbon Tail (Flowing wavy swallowtail from reference) */}
         <path
           d="M -6 6 C -20 20, -50 25, -92 40 L -78 30 C -55 18, -30 14, -12 6 Z"
@@ -3133,35 +3128,37 @@ export function FlyingBatDoodles({ className = "" }: { className?: string }) {
   );
 }
 
-/** Sticky Navigation Bar that smoothly appears when scrolling past the hero */
+/** Sticky Navigation Bar matching finalized deep-plum & champagne reference */
 export function ScrapbookNavbar({
   activeSection = "home",
 }: {
   activeSection?: string;
 }) {
   const [currentSection, setCurrentSection] = useState("Home");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      if (scrollY < 350) {
+      if (scrollY < 260) {
         setCurrentSection("Home");
         return;
       }
       const sections = [
-        { label: "Favourite Human", id: "world" },
-        { label: "Our Scrapbook", id: "scrapbook" },
+        { label: "Memories", id: "world" },
+        { label: "Gallery", id: "scrapbook" },
+        { label: "Messages", id: "messages" },
         { label: "Chapters", id: "chapters" },
-        { label: "Reasons to Cherish", id: "reasons" },
-        { label: "Birthday Letter", id: "letter" },
-        { label: "Make a Wish", id: "surprise" },
-        { label: "Surprise Box ♡", id: "finale" },
+        { label: "Reasons", id: "reasons" },
+        { label: "Secret Letter", id: "letter" },
+        { label: "Surprise", id: "surprise" },
+        { label: "Surprise", id: "finale" },
       ];
       for (let i = sections.length - 1; i >= 0; i--) {
         const item = sections[i];
         if (!item) continue;
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop - 140 <= scrollY) {
+        if (el && el.getBoundingClientRect().top <= 180) {
           setCurrentSection(item.label);
           return;
         }
@@ -3174,17 +3171,18 @@ export function ScrapbookNavbar({
 
   const navItems = [
     { label: "Home", href: "#welcome" },
-    { label: birthdayContent.website.navigation.favHuman, href: "#world" },
-    { label: birthdayContent.website.navigation.scrapbook, href: "#scrapbook" },
-    { label: birthdayContent.website.navigation.chapters, href: "#chapters" },
-    { label: birthdayContent.website.navigation.reasons, href: "#reasons" },
-    { label: birthdayContent.website.navigation.letter, href: "#letter" },
-    { label: birthdayContent.website.navigation.surprise, href: "#surprise" },
-    { label: "Surprise Box ♡", href: "#finale" },
+    { label: "Memories", href: "#world" },
+    { label: "Gallery", href: "#scrapbook" },
+    { label: "Messages", href: "#messages" },
+    { label: "Chapters", href: "#chapters" },
+    { label: "Reasons", href: "#reasons" },
+    { label: "Secret Letter", href: "#letter" },
+    { label: "Surprise", href: "#surprise" },
   ];
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
     e.preventDefault();
+    setMobileOpen(false);
     const id = href.replace("#", "");
     const el = document.getElementById(id);
     if (el) {
@@ -3193,23 +3191,27 @@ export function ScrapbookNavbar({
   };
 
   return (
-    <header
-      className="sticky top-0 inset-x-0 z-50 w-full bg-[#FFF7F3]/95 backdrop-blur-md border-b border-[#E9A7B8]/50 py-2 sm:py-2.5 px-4 sm:px-8 shadow-[0_2px_12px_rgba(100,37,54,0.06)] select-none transition-all duration-300"
-    >
-      <div className="mx-auto flex max-w-[1520px] items-center justify-between">
-        {/* Brand */}
+    <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#FFF8F1]/92 backdrop-blur-md border-b border-[#642D3D]/18 shadow-[0_4px_20px_rgba(100,45,61,0.08)] select-none">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        {/* Left: Monogram + Maya's Birthday */}
         <a
           href="#welcome"
           onClick={(e) => handleClick(e, "#welcome")}
-          className="font-hand font-bold text-lg sm:text-2xl text-[#642536] tracking-wide hover:opacity-80 transition-opacity flex items-center gap-1.5"
+          className="group flex items-center gap-2.5 shrink-0 whitespace-nowrap transition-opacity hover:opacity-85"
         >
-          <span>♡</span>
-          <span>For My Bestie</span>
-          <span>♡</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#642D3D] text-[#FFF8F1] font-display italic text-sm font-medium border border-[#C6A36A]/60 shadow-[0_2px_8px_rgba(100,45,61,0.22)] transition-transform duration-300 group-hover:scale-105">
+            {birthdayContent.home.recipientName.charAt(0)}
+          </span>
+          <span className="font-display italic text-[19px] sm:text-[21px] font-medium tracking-tight text-[#642D3D]">
+            {birthdayContent.home.recipientName}&apos;s Birthday
+          </span>
         </a>
 
-        {/* Links */}
-        <nav className="flex items-center gap-1.5 sm:gap-3 md:gap-4 lg:gap-5 overflow-x-auto no-scrollbar py-0.5">
+        {/* Center Desktop Links */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden xl:flex items-center gap-1"
+        >
           {navItems.map((item) => {
             const isActive = currentSection === item.label;
             return (
@@ -3217,10 +3219,10 @@ export function ScrapbookNavbar({
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleClick(e, item.href)}
-                className={`font-sans text-xs sm:text-sm font-semibold tracking-wide transition-all whitespace-nowrap px-3 sm:px-4 py-1.5 rounded-full ${
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-[13.5px] font-medium tracking-wide transition-all duration-200 ${
                   isActive
-                    ? "bg-[#642536] text-[#FFF9F2] shadow-xs hover:bg-[#4D1A27]"
-                    : "text-[#642536] hover:text-[#642536] hover:bg-[#FCE9E9] active:scale-95"
+                    ? "bg-[#642D3D] text-[#FFF8F1] shadow-[0_3px_12px_rgba(100,45,61,0.26)]"
+                    : "text-[#80645D] hover:text-[#642D3D] hover:bg-[#E8C4C5]/45"
                 }`}
               >
                 {item.label}
@@ -3229,11 +3231,67 @@ export function ScrapbookNavbar({
           })}
         </nav>
 
-        {/* Right Heart */}
-        <span className="hidden sm:inline-block text-[#E9A7B8] text-lg font-bold">
-          ♡
-        </span>
+        {/* Right: Surprise Box Heart Shortcut + Mobile Hamburger */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href="#finale"
+            onClick={(e) => handleClick(e, "#finale")}
+            aria-label="Jump to Final Surprise"
+            title="Final Surprise"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#642D3D]/45 bg-[#FFF8F1] text-[#642D3D] transition-all hover:scale-105 hover:bg-[#642D3D] hover:text-[#FFF8F1]"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+              <path d="M12 20.5s-7-4.5-9.2-8.8C1 8.1 3.3 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.7 0 6 3.6 4.2 7.2C19 16 12 20.5 12 20.5z" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex xl:hidden h-9 w-9 items-center justify-center rounded-full border border-[#642D3D]/40 bg-[#FFF8F1] text-[#642D3D] transition hover:bg-[#E8C4C5]/50 cursor-pointer"
+          >
+            {mobileOpen ? (
+              <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current" strokeWidth="2" fill="none" strokeLinecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current" strokeWidth="2" fill="none" strokeLinecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Responsive Hamburger Menu Drawer (Mobile / Tablet / Small Laptop) */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="xl:hidden border-t border-[#C6A36A]/35 bg-[#FFF8F1]/98 px-4 py-3.5 shadow-lg"
+        >
+          <div className="mx-auto grid max-w-xl grid-cols-2 sm:grid-cols-4 gap-2">
+            {navItems.map((item) => {
+              const isActive = currentSection === item.label;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleClick(e, item.href)}
+                  className={`rounded-full px-3 py-2 text-center font-sans text-xs sm:text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#642D3D] text-[#FFF8F1]"
+                      : "bg-white text-[#642D3D] border border-[#E8C4C5] hover:bg-[#E8C4C5]/40"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

@@ -3,10 +3,10 @@ import { birthdayContent } from "@/data/birthdayContent";
 
 describe("Central Birthday Content System - Complete Website Audit & Integrity", () => {
   it("A. Website-wide content should be properly configured", () => {
-    expect(birthdayContent.website.browserTitle).toContain("Kaavanya");
+    expect(birthdayContent.website.browserTitle).toContain("Maya");
     expect(birthdayContent.website.metaDescription).toBeDefined();
-    expect(birthdayContent.website.ogTitle).toContain("Kaavanya");
-    expect(birthdayContent.website.headerBadge).toContain("KAAVANYA");
+    expect(birthdayContent.website.ogTitle).toContain("Maya");
+    expect(birthdayContent.website.headerBadge).toContain("MAYA");
     expect(birthdayContent.website.navigation.welcome).toBe("Welcome");
     expect(birthdayContent.website.notFound.code).toBe("404");
     expect(birthdayContent.website.errorPage.title).toBe("This page didn't load");
@@ -22,25 +22,21 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
     expect(birthdayContent.entrance.keypadClearText).toBe("Clear");
   });
 
-  it("C. Opening heart and video experience should have valid paths and labels", () => {
-    expect(birthdayContent.openingHeartAndVideo.glowingHeartHeading).toContain("surprise");
-    expect(birthdayContent.openingHeartAndVideo.videoSrc).toBe("/videos/birthday-surprise.mp4");
-    expect(birthdayContent.openingHeartAndVideo.arrowHelperBadge).toBe("Tap here! 💖");
-    expect(birthdayContent.openingHeartAndVideo.soundOnLabel).toBe("Sound On");
-    expect(birthdayContent.openingHeartAndVideo.soundOffLabel).toContain("Sound Off");
-    expect(birthdayContent.openingHeartAndVideo.cinematicMessage).toMatch(/Kaav(s|anya)/);
+  it("C. Opening video and intro should be removed", () => {
+    expect(birthdayContent.openingHeartAndVideo.videoSrc).toBe("");
+    expect(birthdayContent.openingHeartAndVideo.cinematicMessage).toBe("");
   });
 
-  it("D. Home landing page should have correct celebrant name, heading lines and dog info", () => {
-    expect(birthdayContent.home.recipientName).toBe("Kaavanya");
+  it("D. Home landing page should have fictional celebrant name, heading lines and dog info", () => {
+    expect(birthdayContent.home.recipientName).toBe("Maya");
     expect(birthdayContent.home.headingLine1).toBe("Happiest Birthday,");
-    expect(birthdayContent.home.headingRecipient).toBe("Kaavanya!");
-    expect(birthdayContent.home.headingEmojis).toBe("🌍 ♾️");
-    expect(birthdayContent.home.germanShepherd.name).toBe("Johny");
-    expect(birthdayContent.home.germanShepherd.collarTagText).toBe("Johny");
+    expect(birthdayContent.home.headingRecipient).toBe("Maya!");
+    expect(birthdayContent.home.headingEmojis).toBe("");
+    expect(birthdayContent.home.germanShepherd.name).toBe("Buddy");
+    expect(birthdayContent.home.germanShepherd.collarTagText).toBe("Buddy");
     expect(birthdayContent.home.polaroids.left.caption).toBe("golden hour with you ♡");
     expect(birthdayContent.home.polaroids.right.caption).toBe("our favourite story ↗");
-    expect(birthdayContent.home.ctaButtonText).toBe("Open Your Surprise ✨ →");
+    expect(birthdayContent.home.ctaButtonText).toBe("Open Your Surprise →");
   });
 
   it("E. Chocolate hamper should contain 6 hand-selected chocolates", () => {
@@ -58,7 +54,7 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
 
   it("G. Chapter zero should have note and photo caption", () => {
     expect(birthdayContent.chapterZero.heading).toBe("To My Favourite Human ♡");
-    expect(birthdayContent.chapterZero.photoCaption).toBe("My Person ♡");
+    expect(birthdayContent.chapterZero.photoCaption).toBe("Best Vibes ♡");
   });
 
   it("H. Scrapbook should contain gallery memory cards", () => {
@@ -80,9 +76,9 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
 
   it("K. Secret letter should have correct PIN 0226 and letter content", () => {
     expect(birthdayContent.secretLetter.pin).toBe("0226");
-    expect(birthdayContent.secretLetter.greeting).toBe("My Dearest Bestie, ♡");
+    expect(birthdayContent.secretLetter.greeting).toBe("Dear Maya, ♡");
     expect(birthdayContent.secretLetter.paragraphs.length).toBeGreaterThan(0);
-    expect(birthdayContent.secretLetter.polaroid.caption).toBe("My Person ♡");
+    expect(birthdayContent.secretLetter.polaroid.caption).toBe("Sunny Days ♡");
   });
 
   it("L. Secret surprise should have fairy message and grand gift modal", () => {
@@ -116,7 +112,7 @@ describe("Central Birthday Content System - Complete Website Audit & Integrity",
     expect(birthdayContent.aLittleMoreLove.screen8?.loveSignOff).toBe("Love u ❤️");
     expect(birthdayContent.aLittleMoreLove.screen8?.yesHeading).toBe("You clicked YES! ❤️");
     expect(birthdayContent.aLittleMoreLove.screen8?.yesMessage).toBe(
-      "Please tell me on Snapchat that you clicked YES."
+      "Send a happy message to let me know you clicked YES! ♡"
     );
     expect(birthdayContent.aLittleMoreLove.screen8?.noMessage).toBe(
       "I'll always cherish our memories. ❤️"

@@ -194,7 +194,7 @@ export function ALittleMoreLoveExperience({
       role="dialog"
       aria-modal="true"
       aria-label="A Little More Love"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto bg-black/60 backdrop-blur-md transition-all duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto bg-[#2F2024]/70 backdrop-blur-md transition-all duration-300"
     >
       {/* Click outside backdrop */}
       <div
@@ -205,7 +205,7 @@ export function ALittleMoreLoveExperience({
 
       {/* Main Experience Card */}
       <div
-        className={`relative z-10 w-full max-w-lg sm:max-w-xl mx-auto my-auto rounded-3xl bg-gradient-to-b from-[#FFFDFE] via-[#FAF4F8] to-[#F5ECF3] shadow-[0_20px_60px_-15px_rgba(74,21,33,0.35)] border border-white/60 overflow-hidden flex flex-col transition-all duration-300 ${isAnimating ? "opacity-60 scale-[0.98]" : "opacity-100 scale-100"
+        className={`relative z-10 w-full max-w-lg sm:max-w-xl mx-auto my-auto rounded-3xl bg-gradient-to-b from-[#FFF6EE] via-[#FAECE5] to-[#F7E1E4] shadow-[0_28px_72px_-12px_rgba(10,2,6,0.72)] border border-[#F6D5B8]/65 overflow-hidden flex flex-col transition-all duration-300 ${isAnimating ? "opacity-60 scale-[0.98]" : "opacity-100 scale-100"
           }`}
       >
         {/* Ambient Floating Hearts & Sparkles Background in Modal */}
@@ -296,7 +296,7 @@ export function ALittleMoreLoveExperience({
               <button
                 type="button"
                 onClick={() => goToNextScreen(2)}
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base sm:text-lg font-medium shadow-[0_8px_20px_rgba(67,35,87,0.35)] hover:shadow-[0_10px_25px_rgba(67,35,87,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base sm:text-lg font-medium shadow-[0_8px_20px_rgba(43,16,27,0.4)] hover:shadow-[0_10px_25px_rgba(43,16,27,0.52)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span>{content.screen1.buttonText}</span>
               </button>
@@ -330,7 +330,7 @@ export function ALittleMoreLoveExperience({
               <button
                 type="button"
                 onClick={() => goToNextScreen(3)}
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span>{content.screen2.buttonText}</span>
               </button>
@@ -364,7 +364,7 @@ export function ALittleMoreLoveExperience({
               <button
                 type="button"
                 onClick={() => goToNextScreen(4)}
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span>{content.screen3.buttonText}</span>
               </button>
@@ -398,7 +398,7 @@ export function ALittleMoreLoveExperience({
               <button
                 type="button"
                 onClick={() => goToNextScreen(5)}
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span>{content.screen4.buttonText}</span>
               </button>
@@ -469,7 +469,7 @@ export function ALittleMoreLoveExperience({
                   <button
                     type="button"
                     onClick={() => goToNextScreen(6)}
-                    className="mt-3 group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                    className="mt-3 group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                   >
                     <span>{content.letter.buttonText}</span>
                   </button>
@@ -619,7 +619,7 @@ export function ALittleMoreLoveExperience({
               <button
                 type="button"
                 onClick={() => goToNextScreen(7)}
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
               >
                 <span>{content.gallery.buttonText}</span>
               </button>
@@ -660,7 +660,7 @@ export function ALittleMoreLoveExperience({
                 <button
                   type="button"
                   onClick={() => goToNextScreen(8)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                 >
                   <span>{content.finalScreen.nextButtonText || "Next →"}</span>
                 </button>
@@ -701,7 +701,7 @@ export function ALittleMoreLoveExperience({
                   onClick={() => setForgiveChoice("yes")}
                   className={`inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-base font-semibold transition-all duration-200 cursor-pointer ${forgiveChoice === "yes"
                     ? "bg-[#7E2D4A] text-white shadow-md ring-2 ring-[#7E2D4A]/50 scale-105"
-                    : "bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white shadow-md hover:scale-105 active:scale-95"
+                    : "bg-[#6B283A] hover:bg-[#531E2C] text-white shadow-md hover:scale-105 active:scale-95"
                     }`}
                 >
                   <span>{content.screen8?.yesButtonText || "YES ❤️"}</span>
@@ -727,7 +727,7 @@ export function ALittleMoreLoveExperience({
                   </h3>
                   <p className="font-hand text-base sm:text-lg text-[#5E182A] font-medium leading-relaxed">
                     {content.screen8?.yesMessage ||
-                      "Please tell me on Snapchat that you clicked YES."}
+                      "Send a happy message to let me know you clicked YES! ♡"}
                   </p>
                 </div>
               )}
@@ -849,7 +849,7 @@ export function ALittleMoreLoveExperience({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#4E3166] via-[#432357] to-[#391B4D] hover:from-[#5C3B78] hover:to-[#452960] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#6B283A] hover:bg-[#531E2C] text-white text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                 >
                   <span>{content.screen8?.closeButtonText || "Return to Scrapbook ♡"}</span>
                 </button>

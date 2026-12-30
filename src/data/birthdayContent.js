@@ -22,13 +22,13 @@ export const birthdayContent = {
   // ===========================================================================
   website: {
     // Browser tab title
-    browserTitle: "A Scrapbook Made Just for You ♡ — Happy Birthday, Kaavanya",
+    browserTitle: "A Scrapbook Made Just for You ♡ — Happy Birthday, Maya",
     // Meta description for search engines and sharing cards
-    metaDescription: "A handcrafted digital birthday scrapbook full of cherished memories, heartfelt notes, a wish, and a letter.",
-    ogTitle: "Happy Birthday, Kaavanya! ♡",
-    ogDescription: "A little handmade digital world created just for your special day.",
+    metaDescription: "A handcrafted digital birthday scrapbook full of cherished fictional memories, heartfelt notes, a wish, and a letter.",
+    ogTitle: "Happy Birthday, Maya! ♡",
+    ogDescription: "A little handmade digital world created just for a fictional birthday celebration.",
     // Header banner text shown in top navigation bar
-    headerBadge: "✿ A DIGITAL SCRAPBOOK FOR KAAVANYA ✿",
+    headerBadge: "✿ A DIGITAL SCRAPBOOK FOR MAYA ✿",
     // Navigation bar links
     navigation: {
       welcome: "Welcome",
@@ -70,54 +70,49 @@ export const birthdayContent = {
   },
 
   // ===========================================================================
-  // SECTION 3: BIRTHDAY VIDEO & OPENING EXPERIENCE (Stages 2 & 3)
+  // SECTION 3: OPENING VIDEO & INTRO (REMOVED — direct PIN -> Main Site flow)
   // ===========================================================================
   openingHeartAndVideo: {
-    // Stage 2: Central Glowing Heart
-    glowingHeartHeading: "A little surprise is waiting for you... ♡",
-    glowingHeartSubtitle: "Click the heart or arrow to reveal ✨",
-    arrowHelperBadge: "Tap here! 💖",
-
-    // Stage 3: Fullscreen Birthday Video Player
-    videoSrc: "/videos/birthday-surprise.mp4",
+    glowingHeartHeading: "",
+    glowingHeartSubtitle: "",
+    arrowHelperBadge: "",
+    videoSrc: "",
     soundOnLabel: "Sound On",
-    soundOffLabel: "Sound Off (Tap to Unmute)",
+    soundOffLabel: "Sound Off",
     replayButtonText: "Replay",
     continueButtonText: "Continue to Scrapbook ♡ →",
-    errorHeading: "Could not load the birthday video",
-    errorSubtitle: "Don't worry, your entire birthday scrapbook is waiting for you!",
+    errorHeading: "",
+    errorSubtitle: "",
     errorButtonText: "Enter Scrapbook ✨ →",
-
-    // Stage 3.5: Cinematic Transition Message
-    cinematicMessage: "And now… a little world made just for you, Kaavs ♡",
+    cinematicMessage: "",
   },
 
   // ===========================================================================
   // SECTION 4: MAIN LANDING / HERO PAGE
   // ===========================================================================
   home: {
-    // Celebrant name
-    recipientName: "Kaavanya",
+    // Celebrant name (fictional dummy)
+    recipientName: "Maya",
 
     // Central Heart Main Birthday Greeting
     headingLine1: "Happiest Birthday,",
-    headingRecipient: "Kaavanya!",
-    headingEmojis: "🌍 ♾️",
+    headingRecipient: "Maya!",
+    headingEmojis: "",
 
     // Upper Whisper Message
-    introWhisper: "pst… someone made something for you ♡",
+    introWhisper: "pst… someone made something fun for you ♡",
 
     // Scrapbook subtitle
-    description: "A handmade digital scrapbook filled with memories, little notes, warm wishes, and a certain furry best friend.",
+    description: "A handmade digital scrapbook filled with sunny memories, little notes, warm wishes, and a cheerful furry best friend.",
 
     // Dedicated sweet closing line under heart
-    dedicatedMessage: "Made with love, just for you, Kaavanya ♡",
+    dedicatedMessage: "Made with smiles, just for you, Maya ♡",
 
     // Main Call to Action Button
-    ctaButtonText: "Open Your Surprise ✨ →",
+    ctaButtonText: "Open Your Surprise →",
 
     // Footer note under button
-    footerMessage: "made with lots of love ♡",
+    footerMessage: "made with lots of smiles ♡",
 
     // Special Edition Stamp (Top-Right)
     stamp: {
@@ -125,10 +120,10 @@ export const birthdayContent = {
       subtitle: "EST. MEMORIES",
     },
 
-    // Johny the German Shepherd (Bottom-Left)
+    // Buddy the German Shepherd (Bottom-Left, fictional)
     germanShepherd: {
-      name: "Johny",
-      collarTagText: "Johny",
+      name: "Buddy",
+      collarTagText: "Buddy",
       image: "/images/placeholders/german-shepherd-clean.png",
       alt: "German Shepherd sitting on a soft pink knitted blanket holding a heart cushion with a small crown above its head",
       badge: "Honorary Bestie 🐾",
@@ -147,13 +142,13 @@ export const birthdayContent = {
     // Upper-Left and Upper-Right Tilted Friendship Polaroids
     polaroids: {
       left: {
-        image: "images/placeholders/69736.jpg",
+        image: "/images/placeholders/memory-1.jpg",
         caption: "golden hour with you ♡",
         alt: "Two friends smiling together at golden hour",
         washiTape: "pink",
       },
       right: {
-        image: "images/placeholders/69741.jpg",
+        image: "/images/placeholders/memory-3.jpg",
         caption: "our favourite story ↗",
         alt: "Two friends walking hand in hand by the ocean at sunset",
         washiTape: "orange",
@@ -230,10 +225,10 @@ export const birthdayContent = {
   // ===========================================================================
   introCake: {
     badge: "The Birthday Centerpiece",
-    litHeading: "Make a wish, Kaavanya! ♡",
+    litHeading: "Make a wish, Maya! ♡",
     litSubtitle: "Take a deep breath, make your birthday wish, and blow the candles!",
     blownHeading: "May all your wishes come true! ♡",
-    blownSubtitle: "All your candles are blown with infinite love and magic ✨",
+    blownSubtitle: "All your candles are blown with infinite joy and magic ✨",
     blowButtonText: "Blow Candles 🎂",
   },
 
@@ -243,10 +238,10 @@ export const birthdayContent = {
   chapterZero: {
     eyebrow: "chapter zero : a little note ♡",
     heading: "To My Favourite Human ♡",
-    body: "happy bdy kaavs 💝🫂 cheers to 20 You're one of my most special and fav person in my life - the one the who listens to my chaos made me feel special share things with me the one and you are the one i get more comfortable with i will stand with u at every situtations and prommise i will never leave u alone at the harder time so grateful for your friendship live a happy and wonderful life cheers to 20 ♡ stay blessed live long and have a happy life ahead be safe tc will always be with u 💝😊🦮👻",
+    body: "Happy birthday, Maya! Cheers to another wonderful year ahead. Here is to sunny weekend adventures, cozy coffee runs, endless laughs over silly stories, and every bright new milestone waiting around the corner. Wishing you calm mornings, big dreams, and days filled with warmth and good company. ♡",
     messagePlaceholder: "Add your personal message here — write a heartfelt note to open the scrapbook!",
-    photo: "images/placeholders/69737.jpg",
-    photoCaption: "My Person ♡",
+    photo: "/images/placeholders/dummy-birthday-dusk.jpg",
+    photoCaption: "Best Vibes ♡",
     footerBanner: "forever one of my favourites ↗ ♡",
   },
 
@@ -264,7 +259,7 @@ export const birthdayContent = {
     memories: [
       {
         id: "g1",
-        src: "/images/placeholders/69738.jpg",
+        src: "/images/placeholders/memory-1.jpg",
         alt: "Two friends having fun adventures at sunset",
         caption: "1 ♡",
         orientation: "portrait",
@@ -274,7 +269,7 @@ export const birthdayContent = {
       },
       {
         id: "g2",
-        src: "/images/placeholders/69739.jpg",
+        src: "/images/placeholders/memory-2.jpg",
         alt: "Cafe dates with delicious drinks and treats",
         caption: "2 ♡",
         orientation: "portrait",
@@ -283,7 +278,7 @@ export const birthdayContent = {
       },
       {
         id: "g3",
-        src: "/images/placeholders/69741.jpg",
+        src: "/images/placeholders/memory-3.jpg",
         alt: "Beautiful sunset landscape sky",
         caption: "3 ♡",
         orientation: "portrait",
@@ -293,8 +288,8 @@ export const birthdayContent = {
       },
       {
         id: "g4",
-        src: "/images/placeholders/69749.jpg",
-        alt: "Delicious food trail with pizza and snacks",
+        src: "/images/placeholders/memory-4.jpg",
+        alt: "Cozy birthday celebration room with fairy lights and balloons",
         caption: "4 ♡",
         orientation: "portrait",
         washiTape: "pink",
@@ -302,7 +297,8 @@ export const birthdayContent = {
       },
       {
         id: "g5",
-        src: "/images/placeholders/69770.jpg",
+        src: "/images/placeholders/dummy-birthday-dusk.jpg",
+        alt: "Warm fairy lights, balloons, and birthday cupcake at dusk",
         caption: "5 ♡",
         orientation: "portrait",
         washiTape: "gold",
@@ -311,7 +307,8 @@ export const birthdayContent = {
       },
       {
         id: "g6",
-        src: "/images/placeholders/69881.jpg",
+        src: "/images/placeholders/dummy-beach-sparklers.jpg",
+        alt: "Friends holding sparklers on the beach at twilight",
         caption: "6 ♡",
         orientation: "portrait",
         washiTape: "gold",
@@ -319,7 +316,7 @@ export const birthdayContent = {
         note: "unforgettable evenings ♡",
       },
       {
-        id: "g6",
+        id: "g7",
         src: null, // Custom placeholder (+) card
         alt: "Add More Memories",
         caption: "Add More Memories ♡",
@@ -342,40 +339,40 @@ export const birthdayContent = {
       {
         chapter: "Chapter I",
         title: "How It All Began",
-        text: "the first day i spoke to u is oct 20 2024 on the canteen with u r frnd dhanisha u wore at a grey chudi i remember those and first day i say u is sep 11 at our clas in a black dress very cute one still cant forgot those",
-        photo: "/images/placeholders/69778.jpg",
+        text: "It all started on a rainy Tuesday afternoon at the neighborhood bakery. Alex and Maya reached for the very last blueberry muffin at the same time, laughed about it over two cups of hot cocoa, and instantly became great friends.",
+        photo: "/images/placeholders/memory-2.jpg",
         dateBadge: "The Beginning",
         note: "who would have guessed? ♡",
       },
       {
         chapter: "Chapter II",
         title: "The Day We Couldn't Stop Laughing",
-        text: "halloween bommai , the days at the colleges are very good and memorable and made us happy at some times i regret for joining this college but found a good person like u , had a very good memories with u at college and kind and good hearted person with some ego issues .",
-        photo: "/images/placeholders/69746.jpg",
+        text: "During a spontaneous weekend picnic with Sam and Riya, a playful breeze swept the entire blanket into a tulip patch. Between chasing napkins and taking goofy photos, everyone laughed until sunset.",
+        photo: "/images/placeholders/memory-4.jpg",
         dateBadge: "Pure Joy",
         note: "still laughing about this",
       },
       {
         chapter: "Chapter III",
-        title: "college ",
-        text: "the campus we have roamed will have the memories of us and the benches where we shared our thoughts which made us laugh and fun at time",
-        photo: "/images/placeholders/69772.jpg",
+        title: "Coastal Sunset Drive",
+        text: "Windows down, favorite playlist humming softly, and the sky turning shades of peach and rose. We pulled over by the shore just to watch the waves and talk about future adventures.",
+        photo: "/images/placeholders/memory-3.jpg",
         dateBadge: "On The Road",
         note: "repeat soon please!",
       },
       {
         chapter: "Chapter IV",
-        title: "The Silent Support Talks",
-        text: "you have made me feel very special and listened to my chaos thoughts at many times gave me support at many times please reduce ur ego and anger which will make u good.",
-        photo: "/images/placeholders/69735.jpg",
+        title: "Quiet Coffee Mornings",
+        text: "Some of the best days need no big plans at all — just fresh pastries, warm light streaming through the cafe window, and easy conversations that make every week feel lighter.",
+        photo: "/images/placeholders/dummy-birthday-dusk.jpg",
         dateBadge: "Always There",
         note: "thank you for everything",
       },
       {
         chapter: "Chapter V",
         title: "All the Chapters Still Ahead",
-        text: "still many years to go and i want to be with u all the times and be a good wellwisher to u and help at all times never felt greedy abt ur success always happy for ur wins.",
-        photo: "/images/placeholders/69770.jpg",
+        text: "Here is to new cities, starry nights, surprise cakes, and many more ordinary days turned unforgettable. May every chapter ahead bring happiness, curiosity, and plenty of smiles.",
+        photo: "/images/placeholders/dummy-beach-sparklers.jpg",
         dateBadge: "Forever & Always",
         note: "to be continued… ✨",
       },
@@ -402,8 +399,8 @@ export const birthdayContent = {
         title: "Your Laugh ♡",
         type: "heart",
         badge: "Pure Sunshine ☀️",
-        frontText: "Your smile made me feel happy at many times and me feel good to see u happy.",
-        backText: "Your laugh is completely like a goddess or a angel which is too cute and fallen for tht  ♡",
+        frontText: "The way a single giggle from you turns even the cloudiest afternoon into something bright.",
+        backText: "Your energy lights up every room you walk into, and everyone leaves smiling a little wider. ♡",
         rotation: "-rotate-1",
         washi: "pink",
       },
@@ -412,8 +409,8 @@ export const birthdayContent = {
         title: "Your Kindness ♡",
         type: "spiral",
         badge: "Golden Heart ✨",
-        frontText: "The way you care, understand at many times and being a good friend to me ",
-        backText: "u r a very kind person but ur ego made u sometimes act harsh if u reduce it u will shine",
+        frontText: "You always notice the small things — checking in, listening patiently, and making people feel welcome.",
+        backText: "Thoughtful friends like you are rare, and the world is definitely gentler with you in it. ♡",
         rotation: "rotate-1",
         washi: "gold",
       },
@@ -422,18 +419,18 @@ export const birthdayContent = {
         title: "Our Inside Jokes ♡",
         type: "envelope",
         badge: "Classified Laughs 🤫",
-        frontText: "The silly things speaches thoughts gossips and many more ",
-        backText: "Half our conversations make zero sense to anyone else, and that's exactly why they are my absolute favorite. ♡",
+        frontText: "From baking disasters to overly dramatic movie critiques, there is never a dull moment.",
+        backText: "Half our running jokes make zero sense to anyone else, and that's what makes them priceless. ♡",
         rotation: "-rotate-1",
         washi: "pink",
       },
       {
         id: 3,
-        title: "johhny ♡",
+        title: "Buddy the Pup ♡",
         type: "dog",
-        badge: "Best Dog Mom 🐾",
-        frontText: "The extra love, patience and care you show to your thambi  is so special to me even though i have not seen him i like him so much.",
-        backText: "Our furry best friend couldn't possibly ask for a better human. 🐾♡",
+        badge: "Best Dog Buddy 🐾",
+        frontText: "Always ready with wagging tails, muddy paw prints, and unlimited golden-hour park walks.",
+        backText: "Our cheerful furry sidekick couldn't ask for a kinder or more fun adventure partner. 🐾♡",
         rotation: "rotate-1",
         washi: "peach",
       },
@@ -442,8 +439,8 @@ export const birthdayContent = {
         title: "The Ordinary Days ♡",
         type: "latte",
         badge: "Cosy Moments ☕",
-        frontText: "Even the simplest days with you feel special and the evening time i will walk till the gate with u felt so special even a few minutes .",
-        backText: "Some of my favorite memories are just sitting together talking abt things randomly are very special ♡",
+        frontText: "Iced coffees, sunset strolls, and browsing bookstores for hours with no agenda at all.",
+        backText: "Some of the happiest memories are the quiet everyday hangouts that pass way too quickly. ♡",
         rotation: "-rotate-1",
         washi: "gold",
       },
@@ -452,8 +449,8 @@ export const birthdayContent = {
         title: "All the Little Things ♡",
         type: "cloud",
         badge: "Irreplaceable 🌸",
-        frontText: "all  the little things are very special u dont know abt tht please leave ur ego aside and talk to me like old one pls ♡",
-        backText: "you are irreplacable person in my life . Thank you for being my favorite person! ♡",
+        frontText: "Your playlist recommendations, handwritten doodles, and genuine excitement for everyone's wins.",
+        backText: "Here is to celebrating every quirk, hobby, and bright dream that makes you uniquely wonderful! ♡",
         rotation: "rotate-1",
         washi: "pink",
       },
@@ -486,34 +483,23 @@ export const birthdayContent = {
     unlockButtonText: "Unlock Letter ✉ →",
     reLockTestButtonText: "🔒 Lock Letter Again (Test PIN 0226)",
 
-    // Unlocked Letter Content
-    greeting: "My Dearest Bestie, ♡",
+    // Unlocked Letter Content (100% fictional placeholder text)
+    greeting: "Dear Maya, ♡",
     paragraphs: [
-      "Happiest birthday kaavanya ( kaavs halloween bommai torture wellwisher and more💌💝🌎) i have a lot to say but dont know how to express tht ✨",
-      "i have many frnds but you are the special one for me i cannot loss u at any cost u are not only a person to me u mean a lot u dont know abt, ",
-      "how much i love u and like u i cannot express in words more than infinity ivlo days la neraya time happy a feel panirukan unkuda  ",
-      "na neraya mistakes panirukan nu nenakeren but athu na ethume venumne panla una happy a vechukanu matu tha nenachan i dont want to lose u ",
-      "it turned to anger and issues misunderstanding within us i let my ego for u namma ukantu pesna ellame solve airum ",
-      "one last chance please i will never be the person like before who u dint like starting la enna unaku pudikum ipovum pudikum💌💝🌎",
-      "i know u stil have feelings for me but u think tht fights a lot and commitments oru commitment um venam nee iruka mariye irunga❤️💕",
-      "i really cried for u alot and epovume unakaga tha first pray panuvan epovume i need u happy at all times ipovum neenga ithu padipingala therla🫂💖💗",
-      "opposite side la iruka person oda feelings parunga true a tha iruntahn ne win panna very happy oru naaal kuda selfish a aprm greedy a iruka matan unkita ne neraya times hurt paniruka thts ok ",
-      "ne kovathula panuva i know u very well neraya time understand panama poi sonnanu nenaipinga but unmaiya tha solirukan at many times u dint know tht aprm na venune antha game app sollala i really dont know i felt a lot fr tht ellaru kitayu asked call pani but neenga ethuvume theriyaama pesninga prvla leave it",
-      "epovum unna lose pana kudathu ne poiruva nu than sanda pota all humans will fight and fix we are the same too without any fights misunderstanding =s there wont be anyone in this world please let u ssolve and be happy ",
-      "once again happy bdy ngaaa lovveee u a lot and miss u so much unta intha word solli 6 months achu ipovum sollalama therla but solanum nu thonuchu ❤️💕💖💗💌💝🌎🫂♾️",
-      "epovume happy a irunga kaavs be blessed with a lot of love and blessing always be kind and reduce ur anger once again happy bdy cheers to 20 kaavs 🫂🌎 "
-
-
+      "Happy birthday to one of the brightest souls around! This little scrapbook page is a placeholder letter filled with warm fictional wishes and good cheer.",
+      "From spontaneous cafe stops with Sam and Riya to sunset beach walks with Buddy racing ahead on the sand, every chapter here celebrates joy, laughter, and genuine friendship.",
+      "May this new year bring fresh inspiration, exciting journeys, cozy evenings with good music, and plenty of reasons to smile every single day.",
+      "Replace this text anytime in src/data/birthdayContent.js with your own heartfelt birthday note whenever you are ready to personalize it! ♡",
     ],
-    signoff: "— With all my love & best wishes, always ♡",
-    bottomNote: "With All My Love ♡",
-    bottomSubtext: "forever & always your best friend",
+    signoff: "— With warm birthday wishes, Alex ♡",
+    bottomNote: "With Warm Wishes ♡",
+    bottomSubtext: "sample scrapbook letter",
 
     // Polaroid on Right Side of Letter
     polaroid: {
-      image: "/images/placeholders/69731.jpg",
-      caption: "My Person ♡",
-      alt: "My favourite person",
+      image: "/images/placeholders/memory-1.jpg",
+      caption: "Sunny Days ♡",
+      alt: "Friends smiling at sunset",
     },
   },
 
@@ -538,9 +524,9 @@ export const birthdayContent = {
 
     // Grand Birthday Gift Reveal Modal
     grandGiftModal: {
-      badge: "A Grand Birthday Surprise for Kaavanya",
+      badge: "A Grand Birthday Surprise for Maya",
       title: "A Little World of Happiness, Just for You! ♡",
-      subtitle: "Teddy cuddles, blooming roses, sweet chocolates & sparkling keepsakes — all for the sweetest person! Happy Birthday, Kaavanya!",
+      subtitle: "Teddy cuddles, blooming roses, sweet chocolates & sparkling keepsakes — all for a wonderful birthday celebration! Happy Birthday, Maya!",
       image: "/images/grand-birthday-gifts.jpg",
       bottomTagText: "Every sweet thing you deserve in one magical surprise ♡",
       makeAnotherWishButtonText: "make another wish ↺",
@@ -552,7 +538,7 @@ export const birthdayContent = {
   // SECTION 14: FINALE & SEND BIRTHDAY LOVE
   // ===========================================================================
   finale: {
-    heading: "Happy Birthday Once Again kaavanya 🌎♾️ ♡",
+    heading: "Happy Birthday Once Again, Maya 🌎♾️ ♡",
     subtitleClosed: "A special surprise gift box awaits you. Tap to open! 🎁",
     subtitleOpened: "All our treasured memories, unlocked from your birthday gift box! ♡",
     dogTagText: "Always by your side 🐾♡",
@@ -562,35 +548,35 @@ export const birthdayContent = {
     // Initial 5 memories stored inside the gift box
     memories: [
       {
-        src: "/images/placeholders/69778.jpg",
+        src: "/images/placeholders/memory-3.jpg",
         caption: "Beach Adventures ♡",
         date: "July 14",
         tape: "pink",
         tilt: "-rotate-2",
       },
       {
-        src: "/images/placeholders/69770.jpg",
+        src: "/images/placeholders/dummy-beach-sparklers.jpg",
         caption: "That Fun Day ♡",
         date: "Aug 02",
         tape: "gold",
         tilt: "rotate-2",
       },
       {
-        src: "/images/placeholders/69737.jpg",
+        src: "/images/placeholders/memory-2.jpg",
         caption: "Our Coffee Dates ♡",
         date: "Sept 19",
         tape: "pink",
         tilt: "-rotate-1",
       },
       {
-        src: "/images/placeholders/69739.jpg",
+        src: "/images/placeholders/dummy-birthday-dusk.jpg",
         caption: "Food Treats & Chaos ♡",
         date: "Oct 12",
         tape: "gold",
         tilt: "rotate-2",
       },
       {
-        src: "/images/placeholders/69768.jpg",
+        src: "/images/placeholders/memory-4.jpg",
         caption: "Late-Night Talks ♡",
         date: "Nov 15",
         tape: "pink",
@@ -641,16 +627,16 @@ export const birthdayContent = {
       buttonText: "Next →",
     },
 
-    // Screen 5: Personal letter reveal
+    // Screen 5: Personal letter reveal (fictional placeholder)
     letter: {
-      envelopePrompt: "A personal letter from the heart... tap to open ✉️",
-      letterHeading: "Hi Kaavanya, 💙",
+      envelopePrompt: "A sample note from the heart... tap to open ✉️",
+      letterHeading: "Hi Maya, 💙",
       paragraphs: [
-        "I let my ego talk when my heart just wanted peace. I choose us.",
-        "Seeing you happy, safe, and smiling means more to me than anything. No argument, no misunderstanding, and no distance could ever change the special place you hold in my life.",
-        "Thank you for being my favourite human and the sweetest soul I know.",
+        "Sometimes a simple thank-you says it best — thank you for bringing warmth and laughter wherever you go.",
+        "May your days ahead be bright, calm, and filled with good adventures, great music, and people who appreciate you.",
+        "Wishing you the very happiest birthday and an unforgettable year ahead!",
       ],
-      signature: "— Always with you, with endless love 💙",
+      signature: "— Always cheering for you, Alex 💙",
       buttonText: "View Our Memories 📸 →",
     },
 
@@ -663,23 +649,23 @@ export const birthdayContent = {
       // How to add photos: place your image in public/images/birthday-memories/ and list below
       photos: [
         {
-          image: "images/birthday-memories/69741.jpg",
+          image: "/images/placeholders/memory-1.jpg",
           caption: "Special Moments We Cherish ♡",
         },
         {
-          image: "images/placeholders/69770.jpg",
+          image: "/images/placeholders/memory-2.jpg",
           caption: "Forever Friends Through Everything ♡",
         },
         {
-          image: "images/placeholders/69881.jpg",
+          image: "/images/placeholders/dummy-birthday-dusk.jpg",
           caption: "Smiles That Light Up Every Day ✨",
         },
         {
-          image: "images/placeholders/69769.jpg",
+          image: "/images/placeholders/dummy-beach-sparklers.jpg",
           caption: "Sunset Memories & Endless Laughs 🌅",
         },
         {
-          image: "images/placeholders/69755.jpg",
+          image: "/images/placeholders/memory-3.jpg",
           caption: "Every Little Adventure Together 🐾",
         },
       ],
@@ -687,15 +673,15 @@ export const birthdayContent = {
 
     // Screen 7: Final birthday celebration screen
     finalScreen: {
-      heading: "Once Again, Happy Birthday Kaavanya! 🎂💗",
+      heading: "Once Again, Happy Birthday Maya! 🎂💗",
       message:
-        "Wishing you a lifetime of happiness. I'll always be here with you, cheering for you and wishing the best for you. I'll always wait for another chance to make you smile and keep you happy. You deserve all the happiness in the world. Miss u so much 🥺 ❤️",
+        "Wishing you a year full of joyful mornings, sunny adventures, sweet treats, and wonderful memories. Always cheering for your biggest smiles and brightest dreams! 🎂❤️",
       replayButtonText: "Replay Experience ↺",
       nextButtonText: "Next →",
       closeButtonText: "Return to Scrapbook ♡",
     },
 
-    // Screen 8: One Last Chance ❤️
+    // Screen 8: One Last Chance ❤️ (fictional sample text)
     screen8: {
       heading: "One Last Chance ❤️",
       message:
@@ -704,7 +690,7 @@ export const birthdayContent = {
       yesButtonText: "YES ❤️",
       noButtonText: "NO 🥺",
       yesHeading: "You clicked YES! ❤️",
-      yesMessage: "Please tell me on Snapchat that you clicked YES.",
+      yesMessage: "Send a happy message to let me know you clicked YES! ♡",
       noMessage: "I'll always cherish our memories. ❤️",
       songsSectionTitle: "Our Favourite Song Memories 🎵",
       songs: [

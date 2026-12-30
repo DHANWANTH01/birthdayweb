@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Replace, Trash2 } from "lucide-react";
 import { birthdayContent } from "@/data/birthdayContent";
+import { useSharedData } from "@/lib/use-shared-data";
+import { SharedPhotoUploadModal } from "./SharedScrapbookControls";
 import {
   surprise,
   letter,
@@ -71,14 +74,10 @@ export function StickyNotes() {
   const reasonsData = birthdayContent.reasons.notes;
 
   return (
-    <section id="reasons" className="relative scroll-mt-16 px-4 sm:px-8 md:px-12 py-18 sm:py-26 bg-gradient-to-b from-[#FFF5F8] via-[#FADEE6] to-[#FFF0F5] overflow-hidden min-h-screen select-none">
-      {/* Outer Stitched Scrapbook Border */}
-      <div className="absolute inset-2 sm:inset-4 rounded-3xl border-2 border-dashed border-[#E9A7B8]/40 pointer-events-none z-10" />
-
-      {/* Ambient Rosy Blush Glows */}
+    <section id="reasons" className="relative scroll-mt-16 px-4 sm:px-8 md:px-12 py-18 sm:py-26 bg-editorial-blush overflow-hidden min-h-screen select-none">
+      <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
       <div className="pointer-events-none absolute inset-0 z-5 overflow-hidden select-none">
-        <div className="absolute top-1/4 left-1/3 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(255,182,193,0.3)_0%,transparent_70%)] blur-2xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(255,200,210,0.3)_0%,transparent_70%)] blur-2xl" />
+        <div className="absolute top-1/4 left-1/3 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.55)_0%,transparent_70%)] blur-2xl" />
       </div>
 
       {/* Top-Left Delicate Corner Floral Sprig (Replaced bulky oversized branch) */}
@@ -123,15 +122,15 @@ export function StickyNotes() {
         <Reveal className="text-center mb-12 sm:mb-16">
           <div className="flex flex-col items-center justify-center">
             <div className="inline-flex items-center justify-center gap-3">
-              <span className="text-[#C43855] text-2xl sm:text-3xl font-hand animate-pulse font-normal">♡</span>
-              <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[56px] text-[#4A0E17] tracking-tight drop-shadow-xs">
-                Little Reasons You're Cherished ♡
+              <span className="text-[#C9A97E] text-xl font-normal">✦</span>
+              <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[52px] text-[#2F2024] tracking-tight">
+                Little Reasons You&apos;re Cherished
               </h2>
-              <span className="text-[#C43855] text-2xl sm:text-3xl font-hand animate-pulse font-normal">♡</span>
+              <span className="text-[#C9A97E] text-xl font-normal">✦</span>
             </div>
-            <div className="mt-4 inline-block bg-[#FFFDF9] border border-[#F4A8B8] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-              <p className="font-hand text-base sm:text-lg md:text-xl text-[#642536] tracking-wide">
-                Six little (but very big) reasons why you're so special. ♡
+            <div className="mt-4 inline-block bg-white/90 border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+              <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
+                Six little (but very big) reasons why you&apos;re so special.
               </p>
             </div>
           </div>
@@ -170,7 +169,7 @@ export function StickyNotes() {
                     <div className="absolute inset-0 w-full h-full [backface-visibility:hidden]">
                       {/* 1. Heart Note: "Your Laugh ♡" */}
                       {note.type === "heart" && (
-                        <div className="relative w-full h-full p-6 sm:p-7 pt-9 rounded-[32px] bg-gradient-to-br from-[#FFF5F8] via-[#FEE8EF] to-[#FCE0EA] border-2 border-dashed border-[#F4A8B8] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-center justify-between text-center overflow-hidden">
+                        <div className="relative w-full h-full p-6 sm:p-7 pt-9 rounded-[32px] bg-gradient-to-br from-[#FFF8F1] via-[#F6E6DF] to-[#F2DFE4] border border-dashed border-[#B66D83]/60 shadow-[0_14px_34px_rgba(12,3,8,0.36)] flex flex-col items-center justify-between text-center overflow-hidden">
                           {/* Top Washi Tape & Bow */}
                           <GinghamWashiTape variant="pink" className="-top-3 left-1/2 -translate-x-1/2 w-26 h-6 z-20" />
                           <div className="absolute top-1 left-1/2 -translate-x-1/2 z-25 pointer-events-none">
@@ -246,7 +245,7 @@ export function StickyNotes() {
                         <div className="relative w-full h-full p-6 sm:p-7 pt-12 rounded-2xl bg-gradient-to-br from-[#FFF8F2] via-[#FDEFE6] to-[#FCE3D2] border-2 border-[#E9A7B8] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-center justify-between text-center overflow-hidden">
                           <GinghamWashiTape variant="pink" className="-top-3 left-6 w-22 h-5.5 z-20" />
                           {/* Folded Envelope Flap with Heart Wax Seal */}
-                          <div className="absolute top-0 inset-x-0 h-10 bg-[#FCE9E9] border-b border-[#E9A7B8]/60 rounded-t-2xl flex items-center justify-center pointer-events-none">
+                          <div className="absolute top-0 inset-x-0 h-10 bg-[#F6E6DF] border-b border-[#B66D83]/45 rounded-t-2xl flex items-center justify-center pointer-events-none">
                             <div className="w-8 h-8 rounded-full bg-[#8A2B43] text-white flex items-center justify-center font-bold text-sm shadow-sm -mb-7 border-2 border-white">
                               ♡
                             </div>
@@ -285,7 +284,7 @@ export function StickyNotes() {
 
                           <div className="w-full mt-1">
                             <div className="flex items-center justify-between mb-3">
-                              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFF5F8] border border-[#F4A8B8]/60 text-[#642536] text-xs font-sans font-medium">
+                              <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFF8F1] border border-[#B66D83]/40 text-[#481E30] text-xs font-sans font-medium">
                                 {note.badge}
                               </span>
                               <div className="text-[#8A2B43] flex items-center gap-1 pointer-events-none">
@@ -305,7 +304,7 @@ export function StickyNotes() {
                                 <h3 className="font-display italic font-bold text-xl sm:text-2xl text-[#4A0E17] leading-tight">
                                   {note.title}
                                 </h3>
-                                <span className="inline-block mt-1 font-hand text-xs text-[#8A2B43] bg-[#FCE9E9] px-2 py-0.5 rounded-full">
+                                <span className="inline-block mt-1 font-hand text-xs text-[#481E30] bg-[#F6E6DF] px-2 py-0.5 rounded-full">
                                   pure love ♡
                                 </span>
                               </div>
@@ -398,7 +397,7 @@ export function StickyNotes() {
                     ───────────────────────────────────────────────────────────── */}
                     <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] p-6 sm:p-8 rounded-[28px] bg-[#FFFDF9] border-2 border-dashed border-[#F4A8B8] shadow-[0_12px_36px_rgba(74,21,33,0.12)] flex flex-col items-center justify-between text-center select-text">
                       <div className="w-full">
-                        <div className="inline-block bg-[#FCE9E9] border border-[#F4A8B8] px-4 py-1 rounded-full mb-3 shadow-2xs">
+                        <div className="inline-block bg-[#F6E6DF] border border-[#B66D83]/50 px-4 py-1 rounded-full mb-3 shadow-2xs">
                           <span className="font-sans text-xs sm:text-sm font-bold text-[#642536]">
                             {note.title}
                           </span>
@@ -424,11 +423,11 @@ export function StickyNotes() {
         </div>
 
         {/* Bottom Keepsakes Bar */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 sm:pt-10 border-t border-[#E9A7B8]/40 mt-12 sm:mt-16">
-          <div className="flex items-center gap-2 text-[#642536] font-hand text-lg sm:text-xl select-none">
-            <span className="text-[#C43855]">✦</span>
+        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 sm:pt-10 border-t border-[#DFCEC9] mt-12 sm:mt-16">
+          <div className="flex items-center gap-2 text-[#6B283A] font-hand text-lg sm:text-xl select-none">
+            <span className="text-[#C9A97E]">✦</span>
             <span>{birthdayContent.reasons.bottomBarText}</span>
-            <span className="text-[#C43855]">✦</span>
+            <span className="text-[#C9A97E]">✦</span>
           </div>
 
           {/* Vintage Camera sitting on Antique Books with Flowers on Right */}
@@ -453,7 +452,7 @@ export function LittleSurprises() {
   const [cardFlipped, setCardFlipped] = useState(false);
 
   return (
-    <section className="relative bg-[#F8D1CC] px-6 py-24 sm:py-32">
+    <section className="relative bg-burgundy-section px-6 py-24 sm:py-32">
       <SectionTitle
         eyebrow="hidden gems ♡"
         title="A Few Little Surprises"
@@ -657,7 +656,7 @@ export function BirthdayLetter() {
   return (
     <section
       id="letter"
-      className="relative scroll-mt-16 w-full min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 py-20 sm:py-28 bg-gradient-to-b from-[#FDF2F5] via-[#FCE8EE] to-[#FDF2F5] overflow-hidden select-none flex flex-col justify-center items-center"
+      className="relative scroll-mt-16 w-full min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 py-20 sm:py-28 bg-editorial-ivory overflow-hidden select-none flex flex-col justify-center items-center"
     >
       {/* Delicate floating hearts and sparkles in ambient background */}
       <div className="absolute top-12 left-8 pointer-events-none select-none text-[#FF699E]/50 text-2xl animate-pulse">
@@ -688,14 +687,14 @@ export function BirthdayLetter() {
         <div className="relative z-10 mx-auto w-full max-w-[800px] text-center px-4">
           <Reveal>
             <div className="inline-flex items-center justify-center gap-3">
-              <span className="text-[#C43855] text-2xl font-bold animate-pulse">✦</span>
-              <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[54px] text-burgundy tracking-tight drop-shadow-xs">
+              <span className="text-[#C9A97E] text-xl">✦</span>
+              <h2 className="font-display italic font-medium text-3xl sm:text-4xl lg:text-[48px] text-[#2F2024] tracking-tight">
                 {birthdayContent.secretLetter.lockedHeading}
               </h2>
-              <span className="text-[#C43855] text-2xl font-bold animate-pulse">✦</span>
+              <span className="text-[#C9A97E] text-xl">✦</span>
             </div>
-            <div className="mt-4 inline-block bg-[#FFF9F2] border border-[#F0A8B8] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-              <p className="font-hand text-base sm:text-lg text-[#8A2B43] tracking-wide">
+            <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+              <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
                 {birthdayContent.secretLetter.lockedSubtitle}
               </p>
             </div>
@@ -718,7 +717,7 @@ export function BirthdayLetter() {
 
             {/* Envelope Container */}
             <div
-              className={`relative p-8 sm:p-10 rounded-[32px] bg-gradient-to-b from-[#FFF5F8] via-[#FFEBF1] to-[#FCDCE6] border-2 border-[#F4A8B8] shadow-[0_16px_40px_rgba(74,21,33,0.16)] ${
+              className={`relative p-8 sm:p-10 rounded-[32px] bg-gradient-to-b from-[#FFF8F1] via-[#F6E6DF] to-[#EFE0E3] border-2 border-[#B66D83]/55 shadow-[0_22px_54px_rgba(12,3,8,0.48)] ${
                 isError ? "animate-pin-shake" : ""
               }`}
             >
@@ -805,15 +804,15 @@ export function BirthdayLetter() {
           {/* Section Header: Title & Subtitle Banner */}
           <Reveal className="text-center mb-10 sm:mb-14">
             <div className="inline-flex items-center justify-center gap-3">
-              <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
-              <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[56px] text-burgundy tracking-tight drop-shadow-xs">
-                A Birthday Letter For You ♡
+              <span className="text-[#C9A97E] text-xl">✦</span>
+              <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[52px] text-[#2F2024] tracking-tight">
+                A Birthday Letter For You
               </h2>
-              <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
+              <span className="text-[#C9A97E] text-xl">✦</span>
             </div>
-            <div className="mt-4 inline-block bg-[#FFF9F2] border border-[#F0A8B8] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-              <p className="font-hand text-base sm:text-xl text-[#8A2B43] tracking-wide">
-                Unlocked with Love • Secret Code 0226 ♡
+            <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+              <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
+                Unlocked with Love · Secret Code 0226
               </p>
             </div>
           </Reveal>
@@ -1052,7 +1051,7 @@ export function SecretSurprise() {
   };
 
   return (
-    <section id="surprise" className="relative scroll-mt-16 bg-gradient-to-b from-[#FCE7EE] via-[#FBD7E3] to-[#FCE7EE] px-4 sm:px-8 md:px-12 py-20 sm:py-28 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
+    <section id="surprise" className="relative scroll-mt-16 bg-editorial-rose px-4 sm:px-8 md:px-12 py-20 sm:py-28 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
       {/* Delicate floating hearts & sparkles */}
       <div className="absolute top-10 left-8 pointer-events-none text-[#FF699E]/45 text-2xl animate-pulse">✦</div>
       <div className="absolute top-16 right-10 pointer-events-none text-[#E68A2E]/50 text-xl animate-pulse">✨</div>
@@ -1071,14 +1070,14 @@ export function SecretSurprise() {
         {/* Section Header: Title matching requirement */}
         <Reveal className="mb-10 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-3">
-            <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
-            <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[54px] text-burgundy tracking-tight drop-shadow-xs max-w-3xl mx-auto leading-tight">
+            <span className="text-[#C9A97E] text-xl">✦</span>
+            <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[50px] text-[#2F2024] tracking-tight max-w-3xl mx-auto leading-tight">
               {birthdayContent.secretSurprise.sectionTitle}
             </h2>
-            <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
+            <span className="text-[#C9A97E] text-xl">✦</span>
           </div>
-          <div className="mt-4 inline-block bg-[#FFF9F2] border border-[#F0A8B8] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-            <p className="font-hand text-base sm:text-lg md:text-xl text-[#8A2B43] tracking-wide">
+          <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+            <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
               {wished
                 ? birthdayContent.secretSurprise.wishedInstruction
                 : birthdayContent.secretSurprise.instruction}
@@ -1131,7 +1130,7 @@ export function SecretSurprise() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-sepia/85 p-4 backdrop-blur-md animate-in fade-in duration-500"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative max-w-xl w-full p-8 sm:p-12 text-center rounded-[32px] bg-gradient-to-b from-[#FFFDF9] via-[#FFF5F8] to-[#FCEEF2] border-2 border-[#F4A8B8] shadow-[0_20px_50px_rgba(74,21,33,0.25)] animate-in zoom-in-95 duration-500 overflow-hidden">
+            <div className="relative max-w-xl w-full p-8 sm:p-12 text-center rounded-[32px] bg-gradient-to-b from-[#FFF8F1] via-[#F6E6DF] to-[#F1DDE2] border-2 border-[#FFE2C5]/65 shadow-[0_24px_64px_rgba(12,3,8,0.68)] animate-in zoom-in-95 duration-500 overflow-hidden">
               {/* Top Satin Ribbon Bow */}
               <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
                 <SatinRibbonBowWithJewel className="w-24 sm:w-28 h-auto drop-shadow-md" />
@@ -1224,7 +1223,7 @@ export function SecretSurprise() {
             </div>
 
             {/* Modal Card */}
-            <div className="relative max-w-4xl w-full p-5 sm:p-8 md:p-10 text-center rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFFDF9] via-[#FFF5F8] to-[#FCEEF2] border-2 sm:border-3 border-[#F4A8B8] shadow-[0_25px_60px_rgba(74,21,33,0.35)] animate-in zoom-in-95 duration-500 overflow-hidden my-auto">
+            <div className="relative max-w-4xl w-full p-5 sm:p-8 md:p-10 text-center rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFF8F1] via-[#F6E6DF] to-[#F1DDE2] border-2 border-[#FFE2C5]/65 shadow-[0_28px_72px_rgba(12,3,8,0.72)] animate-in zoom-in-95 duration-500 overflow-hidden my-auto">
               {/* Close Button (X) */}
               <button
                 type="button"
@@ -1307,38 +1306,38 @@ export function SecretSurprise() {
    9. FINALE — HAPPY BIRTHDAY ONCE AGAIN (Surprise Gift Box & Memories)
 ───────────────────────────────────────────────────────────── */
 export function FinalScene() {
+  const { photos: sharedPhotos, deletePhoto } = useSharedData();
   const [boxOpen, setBoxOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const [heartsTriggered, setHeartsTriggered] = useState(0);
   const [isLittleMoreLoveOpen, setIsLittleMoreLoveOpen] = useState(false);
-  const [extraMemories, setExtraMemories] = useState<Array<{ src: string; caption: string; date: string }>>([]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [replaceTarget, setReplaceTarget] = useState<{ id: string; caption: string } | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const initialMemories = birthdayContent.finale.memories;
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const newPhotoUrl = event.target?.result as string;
-        setExtraMemories((prev) => [
-          ...prev,
-          {
-            src: newPhotoUrl,
-            caption: "New Memory ♡",
-            date: "Today",
-          },
-        ]);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+  const extraMemories = sharedPhotos.map((p) => ({
+    id: p.id,
+    src: p.url,
+    caption: p.caption || "New Memory ♡",
+    date: p.uploadedBy || "Shared",
+  }));
 
   const allPhotos = [
     ...initialMemories.map((m) => m.src),
     ...extraMemories.map((m) => m.src),
   ];
+
+  const handleDeleteShared = async (id: string) => {
+    setDeletingId(id);
+    try {
+      await deletePhoto(id);
+      setActivePhoto(null);
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const closeLightbox = () => setActivePhoto(null);
   const stepLightbox = useCallback(
@@ -1365,15 +1364,7 @@ export function FinalScene() {
   }, [activePhoto, stepLightbox]);
 
   return (
-    <section id="finale" className="relative scroll-mt-16 bg-gradient-to-b from-[#FFF8F4] via-[#FCEBE7] to-[#FFF8F4] px-4 sm:px-8 md:px-12 py-24 sm:py-32 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
-      {/* Hidden file input for uploading new memories into the gift box */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={handlePhotoUpload}
-      />
+    <section id="finale" className="relative scroll-mt-16 bg-editorial-champagne px-4 sm:px-8 md:px-12 py-24 sm:py-32 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
 
       {/* Decorative Corner Branches */}
       <div className="absolute top-0 left-0 pointer-events-none select-none z-10">
@@ -1387,14 +1378,14 @@ export function FinalScene() {
         {/* Section Header: Heading matching Reference Panel 2 */}
         <Reveal className="mb-10 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-3">
-            <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
-            <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[60px] text-burgundy tracking-tight drop-shadow-xs">
+            <span className="text-[#C9A97E] text-xl">✦</span>
+            <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[54px] text-[#2F2024] tracking-tight">
               {birthdayContent.finale.heading}
             </h2>
-            <span className="text-[#C43855] text-2xl sm:text-3xl font-bold animate-pulse">✦</span>
+            <span className="text-[#C9A97E] text-xl">✦</span>
           </div>
-          <div className="mt-4 inline-block bg-[#FFF9F2] border border-[#F0A8B8] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-            <p className="font-hand text-base sm:text-lg md:text-xl text-[#8A2B43] tracking-wide">
+          <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+            <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
               {boxOpen
                 ? birthdayContent.finale.subtitleOpened
                 : birthdayContent.finale.subtitleClosed}
@@ -1502,10 +1493,10 @@ export function FinalScene() {
         {boxOpen && (
           <div className="relative z-20 mt-12 sm:mt-16 pt-8 border-t border-[#F0B8C5]/50 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="text-center mb-8 sm:mb-12">
-              <h3 className="font-display italic font-bold text-2xl sm:text-4xl text-burgundy">
+              <h3 className="font-display italic font-medium text-2xl sm:text-4xl text-[#2F2024]">
                 {birthdayContent.finale.treasuredMemoriesTitle}
               </h3>
-              <p className="mt-2 font-hand text-base sm:text-lg text-[#8A2B43]">
+              <p className="mt-2 font-sans text-sm sm:text-base text-[#6E555B]">
                 {birthdayContent.finale.treasuredMemoriesSubtitle}
               </p>
             </div>
@@ -1549,30 +1540,60 @@ export function FinalScene() {
               {extraMemories.map((item, idx) => {
                 const photoIdx = initialMemories.length + idx;
                 return (
-                  <div key={`extra-${idx}`} className="relative flex flex-col items-center w-full h-full">
+                  <div key={item.id} className="relative flex flex-col items-center w-full h-full">
                     <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#8D6143]/35 to-transparent pointer-events-none z-10" />
                     <div className="absolute -top-4 z-30 pointer-events-none">
                       <WoodenClothespin />
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setActivePhoto(photoIdx)}
-                      className="polaroid group relative flex flex-col justify-between w-full h-full text-left transition-all duration-300 hover:scale-[1.03] hover:z-40 cursor-pointer !p-4 sm:!p-5 !pb-6 sm:!pb-7 bg-white shadow-[0_8px_24px_rgba(61,45,39,0.1),0_18px_36px_rgba(61,45,39,0.12)] rounded-xs border border-[rgba(61,45,39,0.08)] rotate-1"
-                      aria-label={`Open memory: ${item.caption}`}
-                    >
+                    <div className="polaroid group relative flex flex-col justify-between w-full h-full text-left transition-all duration-300 hover:scale-[1.03] hover:z-40 !p-4 sm:!p-5 !pb-6 sm:!pb-7 bg-white shadow-[0_8px_24px_rgba(61,45,39,0.1),0_18px_36px_rgba(61,45,39,0.12)] rounded-xs border border-[rgba(61,45,39,0.08)] rotate-1">
                       <GinghamWashiTape variant="pink" className="-top-3.5 left-1/2 -translate-x-1/2 w-28 sm:w-32 h-6.5 z-20" />
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#FFFDF9]">
-                        <img
-                          src={item.src}
-                          alt={item.caption}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
+                      <div className="absolute top-3 right-3 z-30 flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setReplaceTarget({ id: item.id, caption: item.caption });
+                            setUploadOpen(true);
+                          }}
+                          aria-label={`Replace photo: ${item.caption}`}
+                          title="Replace photo"
+                          className="w-7 h-7 rounded-full bg-white/95 hover:bg-[#FFF0F5] text-[#7B1832] border border-[#E9C4CF] flex items-center justify-center shadow-xs cursor-pointer"
+                        >
+                          <Replace className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDeleteShared(item.id);
+                          }}
+                          disabled={deletingId === item.id}
+                          aria-label={`Delete photo: ${item.caption}`}
+                          title="Delete photo"
+                          className="w-7 h-7 rounded-full bg-white/95 hover:bg-red-50 text-[#9B2C47] border border-[#E9C4CF] flex items-center justify-center shadow-xs cursor-pointer disabled:opacity-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </div>
-                      <figcaption className="mt-4 text-center font-hand text-2xl sm:text-3xl text-sepia leading-snug">
-                        {item.caption}
-                      </figcaption>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setActivePhoto(photoIdx)}
+                        className="flex flex-col justify-between w-full h-full cursor-pointer text-left"
+                        aria-label={`Open memory: ${item.caption}`}
+                      >
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#FFFDF9]">
+                          <img
+                            src={item.src}
+                            alt={item.caption}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                        <figcaption className="mt-4 text-center font-hand text-2xl sm:text-3xl text-sepia leading-snug">
+                          {item.caption}
+                        </figcaption>
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -1585,14 +1606,18 @@ export function FinalScene() {
                 </div>
 
                 <div
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={() => {
+                    setReplaceTarget(null);
+                    setUploadOpen(true);
+                  }}
                   className="group relative block w-full h-full text-left transition-all duration-300 hover:scale-[1.03] hover:z-40 cursor-pointer p-6 sm:p-8 bg-[#FFF9F2] shadow-[0_8px_24px_rgba(61,45,39,0.1),0_18px_36px_rgba(61,45,39,0.12)] rounded-xs border-2 border-dashed border-[#E67590]/60 rotate-1 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[420px]"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      fileInputRef.current?.click();
+                      setReplaceTarget(null);
+                      setUploadOpen(true);
                     }
                   }}
                   aria-label="Upload photo to add more memories"
@@ -1629,7 +1654,7 @@ export function FinalScene() {
            HEARTFELT CLOSING MESSAGE AFTER PHOTO REVEAL
         ───────────────────────────────────────────────────────────── */}
         <Reveal delay={200} className="mt-14 sm:mt-20">
-          <p className="font-hand text-3xl sm:text-4xl text-rose font-medium">
+          <p className="font-hand text-3xl sm:text-4xl text-[#6B283A] font-medium">
             {birthdayContent.finale.closingSweetMessage}
           </p>
 
@@ -1648,7 +1673,7 @@ export function FinalScene() {
             <button
               type="button"
               onClick={() => setIsLittleMoreLoveOpen(true)}
-              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#FFF0F4] via-[#FFE6ED] to-[#FFDDE6] hover:from-[#FFE4EC] hover:to-[#FFD1DD] border-2 border-[#D9637E] text-[#7A1E34] text-lg font-medium shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-white hover:bg-[#F3E4E6] border border-[#B87B89] text-[#6B283A] text-base font-medium shadow-xs hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
               aria-label="A Little More Love"
             >
               <span>{birthdayContent.finale.littleMoreLoveButtonText}</span>
@@ -1698,7 +1723,7 @@ export function FinalScene() {
           role="dialog"
           aria-modal="true"
           aria-label="Scrapbook photo viewer"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-sepia/85 p-4 backdrop-blur-sm animate-in fade-in duration-300"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18070F]/90 p-4 backdrop-blur-md animate-in fade-in duration-300"
           onClick={closeLightbox}
         >
           <div
@@ -1750,6 +1775,16 @@ export function FinalScene() {
       <ALittleMoreLoveExperience
         isOpen={isLittleMoreLoveOpen}
         onClose={() => setIsLittleMoreLoveOpen(false)}
+      />
+
+      {/* Shared Photo Upload / Replace Modal */}
+      <SharedPhotoUploadModal
+        isOpen={uploadOpen}
+        onClose={() => {
+          setUploadOpen(false);
+          setReplaceTarget(null);
+        }}
+        replaceTarget={replaceTarget}
       />
     </section>
   );

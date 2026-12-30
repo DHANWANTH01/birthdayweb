@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#F8D1CC" },
+      { name: "theme-color", content: "#FBF6F0" },
       { name: "color-scheme", content: "light" },
     ],
     links: [
@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap",
       },
       {
         rel: "stylesheet",
@@ -108,11 +108,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="bg-[#F8D1CC] text-foreground">
+    <html lang="en" className="bg-[#FBF6F0] text-[#2F2024]">
       <head>
         <HeadContent />
       </head>
-      <body className="bg-[#F8D1CC] text-foreground min-h-screen overflow-x-hidden m-0 p-0">
+      <body className="bg-[#FBF6F0] text-[#2F2024] min-h-screen overflow-x-hidden m-0 p-0">
         {children}
         <Scripts />
       </body>

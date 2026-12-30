@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ImagePlus, RefreshCw, Replace, Trash2 } from "lucide-react";
 import { birthdayContent, type PolaroidPhotoConfig } from "@/data/birthdayContent";
+import { useSharedData } from "@/lib/use-shared-data";
+import { SharedPhotoUploadModal } from "./SharedScrapbookControls";
+import { HeroShowcase } from "./HeroShowcase";
 import {
   note,
   gallery,
@@ -67,76 +71,53 @@ export { ScrapbookNavbar };
 
 function HeroPolaroid({
   photo,
-  stickerPosition,
-  flowerCorner,
   className = "",
   fallbackLabel,
 }: {
   photo: PolaroidPhotoConfig;
-  stickerPosition: "bottom-right" | "top-right";
+  stickerPosition?: "bottom-right" | "top-right";
   flowerCorner?: "bottom-right" | "bottom-left";
   className?: string;
   fallbackLabel: string;
 }) {
   return (
     <figure
-      className={`polaroid relative bg-white shadow-[0_10px_25px_rgba(61,45,39,0.14),0_2px_6px_rgba(61,45,39,0.08)] !p-3 sm:!p-4 !pb-4 sm:!pb-5 rounded-xs border border-white/80 ${className}`}
+      className={`polaroid relative bg-[#FFFDFB] !p-2.5 sm:!p-3.5 !pb-4 sm:!pb-5 rounded-[3px] border border-[#EEDCE2] shadow-[0_14px_34px_-10px_rgba(74,21,33,0.22),0_4px_10px_-2px_rgba(74,21,33,0.08)] transition-all duration-500 hover:shadow-[0_20px_42px_-10px_rgba(74,21,33,0.28)] ${className}`}
     >
       <GinghamWashiTape
         variant={photo.washiTape}
-        className="-top-3.5 left-1/2 -translate-x-1/2 w-26 sm:w-30 h-6 sm:h-7"
+        className="-top-3 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-5.5 sm:h-6 opacity-90"
       />
       {photo.image ? (
-        <img
-          src={photo.image}
-          alt={photo.alt}
-          width={768}
-          height={576}
-          className="aspect-[4/3] w-full object-cover rounded-xs"
-        />
+        <div className="overflow-hidden rounded-[2px] bg-[#FCEEF2]">
+          <img
+            src={photo.image}
+            alt={photo.alt}
+            width={640}
+            height={800}
+            className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+          />
+        </div>
       ) : (
         <PhotoPlaceholder
-          aspect="aspect-[4/3]"
+          aspect="aspect-[4/5]"
           label="[ADD PHOTO HERE]"
           hint={fallbackLabel}
         />
       )}
-      <figcaption className="mt-2 sm:mt-2.5 text-center font-hand text-sm sm:text-base lg:text-lg text-sepia leading-snug whitespace-nowrap">
+      <figcaption className="mt-2 sm:mt-3 text-center font-hand text-[14px] sm:text-lg xl:text-[21px] text-[#53192A] leading-tight sm:whitespace-nowrap">
         {photo.caption}
       </figcaption>
-      <div
-        className={`absolute z-30 ${
-          stickerPosition === "bottom-right"
-            ? "-bottom-2 -right-2"
-            : "-top-2 -right-2"
-        }`}
-      >
-        <GlossyHeartSticker
-          size="w-6 h-6 sm:w-7 sm:h-7"
-          className={stickerPosition === "bottom-right" ? "rotate-12" : "-rotate-12"}
-        />
-      </div>
-      {flowerCorner && (
-        <div
-          className={`absolute z-35 pointer-events-none ${
-            flowerCorner === "bottom-right"
-              ? "-bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-12 sm:w-16"
-              : "-bottom-3 -left-3 sm:-bottom-4 sm:-left-4 w-12 sm:w-16"
-          }`}
-        >
-          <PolaroidFlowerSprig className="w-full h-auto drop-shadow-sm" />
-        </div>
-      )}
     </figure>
   );
 }
 
-function JohnyGoldenCollarTag({ className = "" }: { className?: string }) {
+function BuddyGoldenCollarTag({ className = "" }: { className?: string }) {
   return (
     <div
       className={`absolute left-[48%] top-[57%] -translate-x-1/2 -translate-y-1/2 z-25 pointer-events-none select-none transition-transform hover:scale-110 ${className}`}
       style={{ filter: "drop-shadow(0 2px 4px rgba(74, 18, 31, 0.45))" }}
-      aria-label="Golden name tag engraved with Johny"
+      aria-label={`Golden name tag engraved with ${birthdayContent.home.germanShepherd.collarTagText}`}
     >
       <svg
         viewBox="0 0 100 68"
@@ -268,7 +249,7 @@ function GermanShepherdShowcase() {
             alt={germanShepherd.alt}
             className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
           />
-          <JohnyGoldenCollarTag className="!top-[64%] !left-[49%]" />
+          <BuddyGoldenCollarTag className="!top-[64%] !left-[49%]" />
         </div>
         <HeartPlushToy
           text={germanShepherd.toyText}
@@ -287,475 +268,28 @@ function GermanShepherdShowcase() {
         height={306}
         className="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(74,21,33,0.12)]"
       />
-      <JohnyGoldenCollarTag />
-    </div>
-  );
-}
-
-function HeroCornerHeartsAndFairyLights({
-  corner,
-  className = "",
-}: {
-  corner: "top-left" | "top-right";
-  className?: string;
-}) {
-  const isLeft = corner === "top-left";
-  return (
-    <div
-      className={`pointer-events-none absolute top-0 ${
-        isLeft ? "left-0" : "right-0"
-      } z-25 select-none ${className}`}
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 180 140"
-        className={`w-36 sm:w-44 md:w-52 lg:w-60 h-auto ${
-          isLeft ? "" : "-scale-x-100"
-        }`}
-        style={{ filter: "drop-shadow(0 2px 8px rgba(74, 18, 31, 0.15))" }}
-      >
-        <defs>
-          <radialGradient id={`fairyGlow_${corner}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFF9D2" stopOpacity="1" />
-            <stop offset="40%" stopColor="#FFD269" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#FFAEC9" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Draped golden ribbon/garland curve */}
-        <path
-          d="M 0 10 Q 50 15, 95 38 T 170 55"
-          fill="none"
-          stroke="#E5B247"
-          strokeWidth="1.6"
-          strokeDasharray="4 2"
-          opacity="0.8"
-        />
-
-        {/* Warm Fairy Light Bulbs along the garland */}
-        {[
-          { cx: 30, cy: 13 },
-          { cx: 70, cy: 24 },
-          { cx: 115, cy: 45 },
-          { cx: 155, cy: 53 },
-        ].map((bulb, i) => (
-          <g key={i}>
-            <circle cx={bulb.cx} cy={bulb.cy} r="10" fill={`url(#fairyGlow_${corner})`} opacity="0.8" className="animate-pulse" />
-            <circle cx={bulb.cx} cy={bulb.cy} r="3" fill="#FFFBE6" stroke="#D4AF37" strokeWidth="0.8" />
-          </g>
-        ))}
-
-        {/* Hanging Golden String 1 with Glowing Ruby Heart */}
-        <line x1="45" y1="18" x2="45" y2="55" stroke="#E5B247" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-        <g transform="translate(45, 60) scale(0.75)" style={{ filter: "drop-shadow(0 0 6px rgba(196, 56, 85, 0.6))" }}>
-          <path d="M 0 0 C -12 -12, -24 0, 0 20 C 24 0, 12 -12, 0 0 Z" fill="#C43855" />
-        </g>
-
-        {/* Hanging Golden String 2 with Glowing Soft Pink Heart */}
-        <line x1="90" y1="35" x2="90" y2="80" stroke="#E5B247" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-        <g transform="translate(90, 85) scale(0.9)" style={{ filter: "drop-shadow(0 0 8px rgba(255, 174, 201, 0.7))" }}>
-          <path d="M 0 0 C -12 -12, -24 0, 0 20 C 24 0, 12 -12, 0 0 Z" fill="#FFAEC9" />
-          <path d="M -2 4 C -6 -2, -10 2, -2 10" stroke="#FFF" strokeWidth="0.8" fill="none" opacity="0.7" />
-        </g>
-
-        {/* Hanging Golden String 3 with Miniature Gold Star */}
-        <line x1="135" y1="50" x2="135" y2="72" stroke="#E5B247" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-        <text x="135" y="82" textAnchor="middle" fill="#D4AF37" fontSize="12" fontWeight="bold">✦</text>
-
-        {/* Miniature Blush Flowers Cluster at Origin */}
-        <g transform="translate(18, 14)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFAEC9" />
-          <circle cx="-5" cy="-2" r="3.2" fill="#FFC1D3" />
-          <circle cx="5" cy="-2" r="3.2" fill="#FFC1D3" />
-          <circle cx="-3" cy="5" r="3.2" fill="#FFC1D3" />
-          <circle cx="3" cy="5" r="3.2" fill="#FFC1D3" />
-          <circle cx="0" cy="0" r="1.8" fill="#FFE082" />
-        </g>
-
-        {/* Dainty Satin Bow at Corner Origin */}
-        <g transform="translate(25, 12) scale(0.55)">
-          <path d="M 0 0 C -18 -18, -32 -8, -25 10 C -18 24, 0 4, 0 0 Z" fill="#E67590" stroke="#C44362" strokeWidth="1" />
-          <path d="M 0 0 C 18 -18, 32 -8, 25 10 C 18 24, 0 4, 0 0 Z" fill="#E67590" stroke="#C44362" strokeWidth="1" />
-          <circle cx="0" cy="0" r="4.5" fill="#B83253" stroke="#FFF" strokeWidth="1" />
-        </g>
-      </svg>
+      <BuddyGoldenCollarTag />
     </div>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────
-   1. HERO / LANDING SECTION (Polished Romantic Scrapbook)
-   - Centered burgundy serif heading framed by warm glowing heart ribbon
-   - Tilted Polaroid frames upper-left & upper-right
-   - German Shepherd on soft pink knitted blanket with crown & heart cushion (bottom-left)
-   - Pink wrapped gift box with paw-print tag (bottom-right)
-   - Warm ~50% reduced glow on fairy lights, heart outlines, sparkles & CTA
-   - Responsive across desktop, laptop, tablet and mobile
-   - Centralized editable content via src/data/birthdayContent.ts
+   1. HERO / LANDING SECTION (Premium Blush-Pink Scrapbook)
+   - Full-viewport responsive composition (zero overflow, balanced)
+   - Central glowing heart with breathing glow, gold edge & shimmer
+   - Two symmetrical flanking Polaroids with slow float & soft depth
+   - Properly proportioned German Shepherd & Gift Box anchored cleanly
+   - Minimal tasteful accents (no random floating emoji clutter)
 ───────────────────────────────────────────────────────────── */
 export function Welcome({ onOpen }: { onOpen: () => void }) {
-  const {
-    recipientName,
-    heading,
-    introMessage,
-    birthdayDescription,
-    buttonText,
-    footerMessage,
-    stamp,
-    giftBox,
-    friendshipPhotos,
-  } = birthdayContent;
-
   return (
-    <section
-      id="welcome"
-      className="bg-dreamy-reference relative w-full h-[calc(100vh-48px)] min-h-[580px] max-h-[920px] lg:h-[calc(100dvh-48px)] overflow-hidden flex items-center justify-center select-none"
-    >
-      {/* 0. Outer Stitched Scrapbook Border in Dusty Rose */}
-      <div className="absolute inset-2 sm:inset-3 lg:inset-4 rounded-2xl sm:rounded-3xl border-2 border-dashed border-[#E9A7B8]/45 pointer-events-none z-10" />
-
-      {/* Warm Ambient Rosy Blushes */}
-      <div className="pointer-events-none absolute inset-0 z-5 overflow-hidden select-none">
-        {/* Center Heart Blush Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[580px] rounded-full bg-[radial-gradient(circle,rgba(255,182,193,0.36)_0%,rgba(244,197,208,0.20)_45%,transparent_75%)] blur-2xl" />
-        {/* Bottom-Left Dog Warm Blush */}
-        <div className="absolute bottom-0 left-0 w-[450px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,192,203,0.30)_0%,transparent_70%)] blur-2xl" />
-        {/* Bottom-Right Gift Box Warm Blush */}
-        <div className="absolute bottom-0 right-0 w-[420px] h-[340px] rounded-full bg-[radial-gradient(circle,rgba(255,182,193,0.30)_0%,transparent_70%)] blur-2xl" />
-        {/* Top Garlands Rosy Shimmer */}
-        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-[#FFAEC9]/20 via-[#FFD0DD]/12 to-transparent" />
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────
-          BEAUTIFUL BIRTHDAY-THEMED BACKGROUND DECORATIONS
-          - Clearly visible small & medium-sized blush-pink hearts
-          - Delicate outlined hearts & tiny floating edge hearts
-          - Cute German Shepherd paw prints
-          - Subtle sparkling stars & glitter particles
-          - Delicate butterflies & small cherry blossoms
-          - Naturally distributed with gentle floating & subtle soft glow
-         ───────────────────────────────────────────────────────────── */}
-      <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden select-none">
-        {/* Outlined blush-rose hearts */}
-        <div className="absolute left-[3%] top-[44%] text-[#D95B78] font-hand text-2xl sm:text-3xl rotate-[-12deg] animate-float drop-shadow-xs">♡</div>
-        <div className="absolute left-[18%] top-[12%] text-[#D95B78] font-hand text-3xl sm:text-4xl rotate-[10deg] animate-float drop-shadow-xs" style={{ animationDelay: '1.2s' }}>♡</div>
-        <div className="absolute left-[17%] top-[66%] text-[#D95B78] font-hand text-2xl sm:text-3xl rotate-[-8deg] animate-float drop-shadow-xs" style={{ animationDelay: '2.4s' }}>♡</div>
-        <div className="absolute right-[18%] top-[12%] text-[#D95B78] font-hand text-3xl sm:text-4xl rotate-[-10deg] animate-float drop-shadow-xs" style={{ animationDelay: '0.8s' }}>♡</div>
-        <div className="absolute right-[3%] top-[40%] text-[#D95B78] font-hand text-2xl sm:text-3xl rotate-[12deg] animate-float drop-shadow-xs" style={{ animationDelay: '1.8s' }}>♡</div>
-        <div className="absolute right-[17%] top-[68%] text-[#D95B78] font-hand text-2xl sm:text-3xl rotate-[8deg] animate-float drop-shadow-xs" style={{ animationDelay: '2.8s' }}>♡</div>
-
-        {/* Medium-sized filled blush-pink hearts with soft subtle glow */}
-        <div className="absolute left-[5%] top-[22%] animate-float" style={{ animationDelay: '0.5s' }}>
-          <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7 fill-[#E87A90] drop-shadow-[0_2px_6px_rgba(200,60,90,0.35)]">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-        <div className="absolute right-[5%] top-[24%] animate-float" style={{ animationDelay: '1.7s' }}>
-          <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7 fill-[#E87A90] drop-shadow-[0_2px_6px_rgba(200,60,90,0.35)]">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-
-        {/* Small filled blush-pink hearts */}
-        <div className="absolute left-[7%] top-[56%] animate-float" style={{ animationDelay: '2.1s' }}>
-          <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 fill-[#F08097] drop-shadow-[0_1.5px_4px_rgba(200,60,90,0.3)]">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-        <div className="absolute right-[7%] top-[54%] animate-float" style={{ animationDelay: '1.1s' }}>
-          <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 fill-[#F08097] drop-shadow-[0_1.5px_4px_rgba(200,60,90,0.3)]">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </div>
-
-        {/* Tiny floating hearts near page edges */}
-        <div className="absolute left-[2%] bottom-[16%] text-[#E5738F] font-hand text-lg animate-float" style={{ animationDelay: '2.6s' }}>♡</div>
-        <div className="absolute right-[2%] bottom-[16%] text-[#E5738F] font-hand text-lg animate-float" style={{ animationDelay: '0.9s' }}>♡</div>
-        <div className="absolute left-[24%] bottom-[18%] text-[#E5738F] font-hand text-xl animate-float" style={{ animationDelay: '1.4s' }}>♡</div>
-        <div className="absolute right-[24%] bottom-[19%] text-[#E5738F] font-hand text-xl animate-float" style={{ animationDelay: '2.2s' }}>♡</div>
-
-        {/* Delicate Butterflies near sides */}
-        <div className="hidden sm:block absolute left-[11%] top-[32%] animate-float pointer-events-none select-none" style={{ animationDelay: '1.1s' }}>
-          <FlyingButterflyAccent direction="right" className="w-6 sm:w-7 h-auto opacity-80 drop-shadow-xs" />
-        </div>
-        <div className="hidden sm:block absolute right-[11%] top-[34%] animate-float pointer-events-none select-none" style={{ animationDelay: '2.5s' }}>
-          <FlyingButterflyAccent direction="left" className="w-6 sm:w-7 h-auto opacity-80 drop-shadow-xs" />
-        </div>
-
-        {/* Small Decorative 5-Petal Cherry Blossom Flowers */}
-        <div className="absolute left-[31%] top-[15%] animate-float pointer-events-none select-none" style={{ animationDelay: '0.4s' }}>
-          <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-xs" fill="none">
-            <circle cx="12" cy="7" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="16" cy="10" r="3" fill="#F8BBD0" opacity="0.9" />
-            <circle cx="15" cy="15.5" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="9" cy="15.5" r="3" fill="#F8BBD0" opacity="0.9" />
-            <circle cx="8" cy="10" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="12" cy="11.5" r="2.2" fill="#F59E0B" />
-          </svg>
-        </div>
-        <div className="absolute right-[31%] top-[35%] animate-float pointer-events-none select-none" style={{ animationDelay: '1.7s' }}>
-          <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-xs" fill="none">
-            <circle cx="12" cy="7" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="16" cy="10" r="3" fill="#F8BBD0" opacity="0.9" />
-            <circle cx="15" cy="15.5" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="9" cy="15.5" r="3" fill="#F8BBD0" opacity="0.9" />
-            <circle cx="8" cy="10" r="3" fill="#F4A8B8" opacity="0.9" />
-            <circle cx="12" cy="11.5" r="2.2" fill="#F59E0B" />
-          </svg>
-        </div>
-
-        {/* Cute German Shepherd Paw prints near Johny */}
-        <div className="hidden md:flex flex-col gap-2.5 absolute left-[18%] bottom-[12%] z-15 pointer-events-none select-none opacity-60 rotate-[22deg]">
-          <PawPrint className="w-3.5 h-3.5 text-[#6A1B29]" />
-          <PawPrint className="w-4 h-4 text-[#6A1B29]" />
-          <PawPrint className="w-3.5 h-3.5 text-[#6A1B29]" />
-        </div>
-        <div className="hidden lg:flex items-center gap-2 absolute left-[23%] bottom-[6%] z-15 pointer-events-none select-none opacity-55 rotate-[10deg]">
-          <PawPrint className="w-3.5 h-3.5 text-[#6A1B29]" />
-          <PawPrint className="w-3 h-3 text-[#6A1B29]" />
-        </div>
-        <div className="hidden xl:flex items-center gap-2 absolute left-[12%] bottom-[4%] z-15 pointer-events-none select-none opacity-50 rotate-[-12deg]">
-          <PawPrint className="w-3.5 h-3.5 text-[#6A1B29]" />
-          <PawPrint className="w-3.5 h-3.5 text-[#6A1B29]" />
-        </div>
-
-        {/* Subtle sparkling stars & golden twinkle */}
-        <span className="absolute left-[14%] top-[18%] text-[#C59B27] text-xs animate-twinkle">✦</span>
-        <span className="absolute right-[14%] top-[18%] text-[#C59B27] text-xs animate-twinkle" style={{ animationDelay: '1.5s' }}>✦</span>
-        <span className="absolute left-[6%] top-[34%] text-[#C59B27] text-xs animate-twinkle" style={{ animationDelay: '0.7s' }}>✦</span>
-        <span className="absolute right-[6%] top-[34%] text-[#C59B27] text-xs animate-twinkle" style={{ animationDelay: '2.1s' }}>✦</span>
-        <span className="absolute left-[27%] top-[28%] text-[#C59B27] text-[10px] animate-twinkle" style={{ animationDelay: '1.9s' }}>✦</span>
-        <span className="absolute right-[27%] top-[38%] text-[#C59B27] text-[10px] animate-twinkle" style={{ animationDelay: '0.5s' }}>✦</span>
-        <span className="absolute left-[21%] top-[22%] text-[#D4AF37] text-sm animate-twinkle pointer-events-none select-none">✨</span>
-        <span className="absolute right-[21%] top-[24%] text-[#D4AF37] text-sm animate-twinkle pointer-events-none select-none" style={{ animationDelay: '1.4s' }}>✨</span>
-        <span className="absolute left-[24%] bottom-[15%] text-[#D4AF37] text-sm animate-twinkle pointer-events-none select-none" style={{ animationDelay: '0.8s' }}>✨</span>
-        <span className="absolute right-[24%] bottom-[16%] text-[#D4AF37] text-sm animate-twinkle pointer-events-none select-none" style={{ animationDelay: '2.2s' }}>✨</span>
-      </div>
-
-      {/* Full-Width Composition Canvas (No narrow containers, utilizes 100% of browser width on 1600px desktop) */}
-      <div className="relative w-full h-full flex flex-col justify-between items-center py-1 sm:py-2 px-3 sm:px-6 lg:px-10 xl:px-14">
-        
-        {/* 1. TOP GARLAND (Fairy Lights + Center Blossoms Bow + Delicate Corner Sprigs + Stamp) */}
-        <div className="absolute inset-x-0 top-0 pointer-events-none select-none z-25">
-          {/* Hanging Golden Fairy Lights across full width */}
-          <FairyLights className="top-0 z-20 opacity-90" />
-
-          {/* Top-Center Ribbon Bow draped on garland with cherry blossoms */}
-          <div className="absolute top-0.5 left-1/2 -translate-x-1/2 z-25 flex items-center justify-center">
-            <div className="absolute -top-1 w-24 sm:w-32 h-auto opacity-85">
-              <PolaroidFlowerSprig className="w-full h-auto" />
-            </div>
-            <SatinRibbonBowWithJewel className="relative z-10 w-20 sm:w-26 md:w-30 h-auto drop-shadow-xs" />
-          </div>
-
-          {/* Top-Left Delicate Corner Hearts & Fairy Lights (Replaced previous corner decoration) */}
-          <HeroCornerHeartsAndFairyLights
-            corner="top-left"
-            className="absolute top-0 left-0 drop-shadow-xs"
-          />
-
-          {/* Top-Right Delicate Corner Hearts & Fairy Lights (Replaced previous corner decoration) */}
-          <HeroCornerHeartsAndFairyLights
-            corner="top-right"
-            className="absolute top-0 right-0 drop-shadow-xs"
-          />
-
-          {/* Special Edition Postage Stamp (Top Right) with Ribbon Bow */}
-          <div className="absolute top-2 right-3 sm:top-3 sm:right-6 md:top-4 md:right-10 lg:right-14 z-30 animate-rise origin-top-right">
-            <div className="relative">
-              <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-40">
-                <SatinRibbonBowWithJewel className="w-8 sm:w-10 h-auto drop-shadow-xs" />
-              </div>
-              <SpecialEditionStamp title={stamp.title} subtitle={stamp.subtitle} />
-            </div>
-          </div>
-        </div>
-
-        {/* 2. UPPER-CENTER WHISPER MESSAGE (Slightly lower & plenty of breathing room) */}
-        <div className="relative z-30 text-center mt-7 sm:mt-8 md:mt-10">
-          <div className="animate-rise inline-flex items-center gap-2">
-            <span className="font-hand text-[#642536] text-lg opacity-70">~</span>
-            <p className="font-display italic text-xs sm:text-sm md:text-base lg:text-[17px] text-[#642536] tracking-wide leading-snug">
-              {introMessage}
-            </p>
-            <span className="text-[#E9A7B8] text-base font-hand">♡</span>
-            <span className="font-hand text-[#642536] text-lg opacity-70">~</span>
-          </div>
-        </div>
-
-        {/* 3. TILTED LEFT POLAROID (Moderate scale: 260-285px, zero overlap with center heart) */}
-        <div className="hidden md:block absolute left-[2%] lg:left-[3%] xl:left-[4%] top-[14%] lg:top-[16%] xl:top-[17%] w-[175px] sm:w-[200px] md:w-[230px] lg:w-[260px] xl:w-[285px] -rotate-[5deg] z-25 transition-transform hover:-rotate-[2deg] duration-300">
-          <HeroPolaroid
-            photo={friendshipPhotos.left}
-            stickerPosition="bottom-right"
-            flowerCorner="bottom-right"
-            fallbackLabel="Left Polaroid"
-          />
-        </div>
-
-        {/* Butterfly fluttering between left polaroid and heart */}
-        <div className="hidden md:block absolute left-[22%] lg:left-[23%] xl:left-[24%] top-[27%] lg:top-[29%] xl:top-[30%] z-25 pointer-events-none select-none">
-          <FlyingButterflyAccent direction="right" className="w-8 sm:w-10 lg:w-12 h-auto drop-shadow-xs" />
-        </div>
-
-        {/* 4. TILTED RIGHT POLAROID (Moderate scale: 260-285px, zero overlap with center heart) */}
-        <div className="hidden md:block absolute right-[2%] lg:right-[3%] xl:right-[4%] top-[16%] lg:top-[18%] xl:top-[19%] w-[175px] sm:w-[200px] md:w-[230px] lg:w-[260px] xl:w-[285px] rotate-[5deg] z-25 transition-transform hover:rotate-[2deg] duration-300">
-          <HeroPolaroid
-            photo={friendshipPhotos.right}
-            stickerPosition="bottom-right"
-            flowerCorner="bottom-left"
-            fallbackLabel="Right Polaroid"
-          />
-        </div>
-
-        {/* Butterfly fluttering near right polaroid */}
-        <div className="hidden md:block absolute right-[22%] lg:right-[23%] xl:right-[24%] top-[45%] lg:top-[47%] xl:top-[48%] z-25 pointer-events-none select-none">
-          <FlyingButterflyAccent direction="left" className="w-8 sm:w-10 lg:w-12 h-auto drop-shadow-xs" />
-        </div>
-
-        {/* 5. CENTRAL HEART WIRE & CONTENT (Grand visual centerpiece, perfectly proportioned) */}
-        <div className="relative z-30 mx-auto my-auto w-full max-w-[310px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[440px] xl:max-w-[480px] text-center flex flex-col items-center">
-          {/* Main Birthday Heading inside Clean Rose-Pink Double Heart Frame */}
-          <div className="relative mx-auto w-full aspect-[640/530] flex flex-col items-center justify-center">
-            {/* Elegant Double-Line Heart Frame in Soft Rose-Pink with Satin Ribbon Bow */}
-            <CentralDoubleHeartFrame className="absolute inset-0 w-full h-full pointer-events-none" />
-
-            {/* Subtle Sparkling Stars directly along the inner heart area */}
-            <Sparkle className="absolute left-[16%] top-[22%] h-3 w-3 text-[#D4AF37] animate-twinkle pointer-events-none" />
-            <Sparkle className="absolute right-[16%] top-[22%] h-3 w-3 text-[#D4AF37] animate-twinkle pointer-events-none" style={{ animationDelay: '1s' }} />
-            <Sparkle className="absolute left-[10%] top-[45%] h-2.5 w-2.5 text-[#E88298] animate-twinkle pointer-events-none" style={{ animationDelay: '0.5s' }} />
-            <Sparkle className="absolute right-[10%] top-[45%] h-2.5 w-2.5 text-[#E88298] animate-twinkle pointer-events-none" style={{ animationDelay: '1.5s' }} />
-            <Sparkle className="absolute left-[22%] bottom-[22%] h-3 w-3 text-[#D4AF37] animate-twinkle pointer-events-none" style={{ animationDelay: '1.8s' }} />
-            <Sparkle className="absolute right-[22%] bottom-[22%] h-3 w-3 text-[#D4AF37] animate-twinkle pointer-events-none" style={{ animationDelay: '0.6s' }} />
-
-            {/* Centered Heading per exact specification:
-                Line 1: Happiest Birthday,
-                Line 2: Kaavanya! 🌍 ♾️ (on the SAME line, no pink heart emoji, comfortable sizing) */}
-            <h1 className="relative z-10 flex flex-col items-center justify-center text-center select-none pt-1 sm:pt-2 pb-6 sm:pb-8 md:pb-10 px-6 sm:px-10 max-w-[85%] leading-none">
-              <span className="block font-display italic font-semibold text-sm sm:text-base md:text-lg lg:text-xl xl:text-[22px] text-[#4A121F] leading-tight drop-shadow-xs">
-                {birthdayContent.home.headingLine1}
-              </span>
-              <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2 font-display italic font-bold text-lg sm:text-xl md:text-2xl lg:text-[28px] xl:text-[32px] text-[#4A121F] leading-tight tracking-normal drop-shadow-xs mt-1 sm:mt-1.5">
-                <span>{birthdayContent.home.headingRecipient}</span>
-                <span className="inline-flex items-center gap-0.5 sm:gap-1 text-base sm:text-lg md:text-xl lg:text-2xl not-italic select-none align-middle" aria-label="world and infinity">
-                  <span>{birthdayContent.home.headingEmojis}</span>
-                </span>
-              </span>
-            </h1>
-          </div>
-
-          {/* Subtitle placed cleanly below the heart bow */}
-          <p className="mx-auto mt-1 sm:mt-1.5 max-w-[320px] sm:max-w-sm md:max-w-md font-display text-xs sm:text-[13px] md:text-sm text-[#4A121F]/90 leading-snug font-normal">
-            {birthdayDescription}
-          </p>
-
-          {/* Dedicated Sweet Birthday Message Line */}
-          <p className="font-hand text-sm sm:text-base text-[#8A2B43] font-medium mt-1.5 mb-1">
-            {birthdayContent.home.dedicatedMessage}
-          </p>
-
-          {/* Main Action Button */}
-          <div className="mt-1.5 sm:mt-2">
-            <button
-              onClick={onOpen}
-              className="group relative px-8 sm:px-10 md:px-12 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#4A121F] via-[#642536] to-[#4A121F] border border-[#D6B16D] shadow-[0_4px_18px_rgba(74,18,31,0.35)] hover:shadow-[0_6px_24px_rgba(74,18,31,0.5)] hover:border-[#F4C5D0] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-              aria-label="Open your birthday surprise"
-            >
-              <span className="font-display italic font-semibold tracking-wide text-xs sm:text-sm md:text-base lg:text-lg text-white flex items-center gap-2">
-                <span>{buttonText}</span>
-              </span>
-            </button>
-          </div>
-
-          {/* Footer Text with delicate dashes */}
-          <div className="mt-1 sm:mt-1.5 flex items-center justify-center gap-2">
-            <span className="w-6 sm:w-8 h-[1px] bg-[#E9A7B8]/50" />
-            <span className="font-hand text-xs sm:text-sm md:text-base text-[#4A121F]/90 tracking-wide">
-              {footerMessage}
-            </span>
-            <span className="w-6 sm:w-8 h-[1px] bg-[#E9A7B8]/50" />
-          </div>
-        </div>
-
-        {/* 6. BOTTOM-LEFT GERMAN SHEPHERD (Positioned close to bottom-left corner with small safety margin) */}
-        <div className="hidden md:block absolute bottom-1 sm:bottom-1.5 md:bottom-2 left-1 sm:left-1.5 md:left-2 lg:left-3 z-20 select-none pointer-events-none">
-          <div className="relative w-[250px] sm:w-[290px] md:w-[330px] lg:w-[370px] xl:w-[410px]">
-            <GermanShepherdShowcase />
-          </div>
-        </div>
-
-        {/* Paw prints near dog */}
-        <div className="hidden md:block absolute left-[26%] bottom-[6%] z-15 pointer-events-none select-none opacity-45">
-          <div className="flex gap-2 -rotate-12">
-            <PawPrint className="w-4 h-4 text-[#4A121F]" />
-            <PawPrint className="w-3.5 h-3.5 text-[#4A121F] translate-y-1" />
-          </div>
-        </div>
-
-        {/* 7. BOTTOM-RIGHT GIFT BOX (Positioned close to bottom-right corner, visually balanced with German Shepherd) */}
-        <div className="hidden md:block absolute bottom-1 sm:bottom-1.5 md:bottom-2 right-1 sm:right-1.5 md:right-2 lg:right-3 z-20 select-none pointer-events-none">
-          <div className="relative w-[210px] sm:w-[240px] md:w-[275px] lg:w-[310px] xl:w-[340px]">
-            {/* Blooming floral sprig cluster nestled at base of gift box */}
-            <div className="absolute -bottom-2 -left-6 z-10 pointer-events-none w-26 sm:w-34 opacity-85">
-              <PolaroidFlowerSprig className="w-full h-auto rotate-45" />
-            </div>
-            <img
-              src={giftBox.image}
-              alt={giftBox.alt}
-              width={284}
-              height={191}
-              className="relative z-20 w-full h-auto object-contain drop-shadow-[0_6px_16px_rgba(74,18,31,0.16)]"
-            />
-          </div>
-        </div>
-
-        {/* Paw prints near gift box */}
-        <div className="hidden md:block absolute right-[25%] bottom-[6%] z-15 pointer-events-none select-none opacity-45">
-          <div className="flex gap-2 rotate-12">
-            <PawPrint className="w-3.5 h-3.5 text-[#4A121F]" />
-            <PawPrint className="w-4 h-4 text-[#4A121F] -translate-y-1" />
-          </div>
-        </div>
-
-        {/* 8. TABLET & MOBILE SCRAPBOOK COLLAGE (< 768px) */}
-        <div className="md:hidden relative z-20 mt-2 w-full max-w-md pb-2">
-          {/* Tilted Polaroids Row */}
-          <div className="mx-auto grid grid-cols-2 items-start gap-3 px-2">
-            <HeroPolaroid
-              photo={friendshipPhotos.left}
-              stickerPosition="bottom-right"
-              flowerCorner="bottom-right"
-              fallbackLabel="Left Polaroid"
-              className="-rotate-3"
-            />
-            <HeroPolaroid
-              photo={friendshipPhotos.right}
-              stickerPosition="bottom-right"
-              flowerCorner="bottom-left"
-              fallbackLabel="Right Polaroid"
-              className="rotate-3 mt-1"
-            />
-          </div>
-
-          {/* Bottom Anchors: German Shepherd + Paw Prints + Gift Box */}
-          <div className="relative mt-2 flex items-end justify-between gap-2 px-2">
-            <div className="w-[50%] max-w-[200px] select-none pointer-events-none">
-              <GermanShepherdShowcase />
-            </div>
-
-            <div className="w-[45%] max-w-[180px] select-none pointer-events-none">
-              <img
-                src={giftBox.image}
-                alt={giftBox.alt}
-                width={284}
-                height={191}
-                className="w-full h-auto object-contain drop-shadow-[0_4px_12px_rgba(100,37,54,0.12)]"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <HeroShowcase
+      onOpen={onOpen}
+      showMasthead={false}
+      leftPhoto="/images/placeholders/hero-cosmos-flowers.jpg"
+      rightPhoto="/images/placeholders/hero-sunset-ocean.jpg"
+      thirdPhoto="/images/placeholders/dummy-birthday-dusk.jpg"
+    />
   );
 }
 
@@ -846,11 +380,11 @@ export function LittleNote() {
   const footerText = content.footerBanner || note.footerBanner;
 
   return (
-    <section id="world" className="scroll-mt-16 bg-gradient-to-b from-[#FFF5F8] via-[#FCEAEF] to-[#FFF0F4] relative px-4 sm:px-8 py-16 sm:py-24 overflow-hidden select-none">
-      {/* 0. Stitched Border & Ambient Warm Rosy Blushes */}
-      <div className="absolute inset-2 sm:inset-4 rounded-3xl border-2 border-dashed border-[#E9A7B8]/45 pointer-events-none z-10" />
-      <div className="absolute top-1/4 left-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,182,193,0.30)_0%,transparent_70%)] blur-2xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,200,210,0.30)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+    <section id="world" className="scroll-mt-16 bg-editorial-rose relative px-4 sm:px-8 py-16 sm:py-24 overflow-hidden select-none">
+      {/* 0. Subtle Champagne Hairline Border & Soft Light Wash */}
+      <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
+      <div className="absolute top-1/4 left-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.55)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(232,197,204,0.35)_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
       {/* 1. Small Elegant Hanging Hearts & Tiny Flowers in Corners (Replaced large bulky branches) */}
       <DelicateHangingHeartsAndFlowers corner="top-left" />
@@ -953,7 +487,7 @@ export function LittleNote() {
               </p>
 
               {/* Editable Personal Message Box with Pencil Icon */}
-              <div className="mt-6 rounded-2xl border-2 border-dashed border-[#F4A8B8] bg-gradient-to-br from-[#FFF5F8]/95 to-[#FFF0F4]/95 p-4 sm:p-5 shadow-xs">
+              <div className="mt-6 rounded-2xl border border-dashed border-[#B66D83]/60 bg-[#F6E6DF]/90 p-4 sm:p-5 shadow-xs">
                 <div className="flex items-start gap-2.5 text-[#8A2B43]">
                   <span className="text-xl select-none">✎</span>
                   <p className="font-hand text-lg sm:text-xl italic leading-snug">
@@ -1013,7 +547,7 @@ export function LittleNote() {
           {/* Footer Banner Strip with Small Golden Gingham Tape */}
           <div className="mt-8 flex justify-center lg:justify-end pr-2">
             <div
-              className="relative inline-flex items-center gap-1.5 px-5 py-2 -rotate-2 select-none shadow-xs border border-[#F4A8B8]/50 bg-gradient-to-r from-[#FFFDF9] to-[#FFF5F8] rounded-xs"
+              className="relative inline-flex items-center gap-1.5 px-5 py-2 -rotate-2 select-none shadow-xs border border-[#FFE2C5]/60 bg-gradient-to-r from-[#FFF8F1] to-[#F6E6DF] rounded-xs"
               style={{
                 clipPath: "polygon(0 4%, 96% 0, 100% 96%, 3% 100%)",
               }}
@@ -1046,16 +580,68 @@ const SPAN_CLASSES = [
 ];
 
 export function Scrapbook() {
+  const {
+    photos: sharedPhotos,
+    storageMode,
+    isRefreshing,
+    error: sharedError,
+    refresh,
+    deletePhoto,
+  } = useSharedData();
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [replaceTarget, setReplaceTarget] = useState<{ id: string; caption: string } | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const staticItems = gallery.filter((item) => item.src !== null);
+  const addCardItem: GalleryItem = gallery.find((item) => item.src === null) || {
+    id: "add-more",
+    src: null,
+    alt: "Add More Memories",
+    caption: birthdayContent.scrapbook.addMemoriesCardLabel,
+    orientation: "portrait",
+    washiTape: "blush",
+    rotation: "rotate-1",
+    note: birthdayContent.scrapbook.addMemoriesCardSubtitle,
+    isDog: false,
+  };
+
+  const displayItems = [
+    ...staticItems.map((item) => ({ ...item, sharedId: null as string | null, uploadedBy: null as string | null })),
+    ...sharedPhotos.map((p, i) => ({
+      id: p.id,
+      sharedId: p.id,
+      uploadedBy: p.uploadedBy,
+      src: p.url,
+      alt: p.caption || "Shared birthday memory",
+      caption: p.caption || "New Memory ♡",
+      orientation: "portrait" as const,
+      washiTape: (i % 2 === 0 ? "blush" : "gold") as "blush" | "gold",
+      rotation: i % 2 === 0 ? "rotate-1" : "-rotate-1",
+      note: p.uploadedBy ? `shared by ${p.uploadedBy} ♡` : "shared memory ♡",
+      isDog: false,
+    })),
+    { ...addCardItem, sharedId: null as string | null, uploadedBy: null as string | null },
+  ];
 
   const close = () => setActivePhoto(null);
   const step = useCallback(
     (dir: number) =>
       setActivePhoto((prev) =>
-        prev === null ? null : (prev + dir + gallery.length) % gallery.length,
+        prev === null ? null : (prev + dir + displayItems.length) % displayItems.length,
       ),
-    [],
+    [displayItems.length],
   );
+
+  const handleDeleteShared = async (id: string) => {
+    setDeletingId(id);
+    try {
+      await deletePhoto(id);
+      setActivePhoto(null);
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   useEffect(() => {
     if (activePhoto === null) return;
@@ -1073,17 +659,60 @@ export function Scrapbook() {
   }, [activePhoto, step]);
 
   return (
-    <section id="scrapbook" className="relative scroll-mt-16 overflow-x-clip bg-[#FDF0F4] px-4 pt-8 pb-14 sm:pt-10 sm:pb-18">
+    <section id="scrapbook" className="relative scroll-mt-16 overflow-x-clip bg-editorial-blush px-4 sm:px-8 pt-14 pb-18 sm:pt-18 sm:pb-24">
       <SectionTitle
         eyebrow="pinned with love"
         title="Our Scrapbook of Memories"
-        subtitle="Polaroids, candid moments, and little snapshots frozen in time. Click any photo to view up close."
+        subtitle="Polaroids, candid moments, and little snapshots frozen in time. Upload shared memories so both of us see them live!"
       />
 
-      {/* Balanced Two-Page Scrapbook Album Frame */}
-      <div className="relative mx-auto max-w-4xl xl:max-w-5xl rounded-3xl bg-[#FFFDFB] border border-[#F4DCE3] shadow-[0_10px_35px_rgba(74,18,31,0.07)] p-5 sm:p-8 md:p-10">
-        {/* Scrapbook Album Spine/Crease Accent */}
-        <div className="hidden md:block absolute top-4 bottom-4 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#EAD0D8] to-transparent pointer-events-none" />
+      {/* Shared Gallery Action Bar */}
+      <div className="mx-auto mb-6 flex max-w-4xl xl:max-w-5xl flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            setReplaceTarget(null);
+            setUploadOpen(true);
+          }}
+          className="btn-burgundy !text-sm !py-2 !px-5 inline-flex items-center gap-2 cursor-pointer shadow-sm"
+        >
+          <ImagePlus className="w-4 h-4" />
+          <span>Upload Shared Photos</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void refresh(false)}
+          disabled={isRefreshing}
+          className="btn-secondary !text-sm !py-2 !px-4 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+          <span>{isRefreshing ? "Syncing…" : "Refresh Gallery"}</span>
+        </button>
+
+        {sharedPhotos.length > 0 && (
+          <span className="rounded-full bg-white border border-[#E5D6CE] px-3.5 py-1 font-sans text-xs font-medium text-[#6B283A]">
+            {sharedPhotos.length} shared {sharedPhotos.length === 1 ? "photo" : "photos"} synced
+          </span>
+        )}
+      </div>
+
+      {sharedError && (
+        <div className="mx-auto mb-5 max-w-xl rounded-xl border border-[#E57373]/40 bg-[#FFEBEE] px-4 py-2 text-center text-xs text-[#C62828] font-medium">
+          {sharedError}
+        </div>
+      )}
+
+      {storageMode === "local" && (
+        <p className="mx-auto mb-5 max-w-xl text-center font-sans text-[11px] text-[#6E555B]">
+          Local dev storage active (<code>.shared-data/</code>). Configure <code>GITHUB_TOKEN</code> on Vercel for cross-device online sync.
+        </p>
+      )}
+
+      {/* Balanced Warm Ivory Album Frame */}
+      <div className="relative mx-auto max-w-4xl xl:max-w-5xl rounded-2xl bg-white/88 border border-[#E5D6CE] shadow-[0_20px_54px_-18px_rgba(47,32,36,0.14)] p-5 sm:p-8 md:p-10">
+        {/* Album Center Spine */}
+        <div className="hidden md:block absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#E5D6CE] to-transparent pointer-events-none" />
 
         {/* Decorative album corners & washi tape */}
         <div className="absolute -top-3 left-8 rotate-[-6deg] pointer-events-none z-10">
@@ -1099,67 +728,105 @@ export function Scrapbook() {
 
         {/* Polaroid Memory Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 items-start">
-          {gallery.map((item, index) => {
+          {displayItems.map((item, index) => {
             const tiltClass = SPAN_CLASSES[index % SPAN_CLASSES.length];
+            const isAddCard = item.src === null;
             return (
               <Reveal
-                key={item.id}
+                key={`${item.id}-${index}`}
                 delay={(index % 3) * 100}
                 className={`flex justify-center ${tiltClass} transition-transform duration-300`}
               >
-                <button
-                  onClick={() => setActivePhoto(index)}
-                  className="polaroid group relative block w-full max-w-[270px] text-left hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-rose transition-all cursor-pointer p-3 bg-white rounded-sm shadow-[0_4px_16px_rgba(74,18,31,0.08)]"
-                  aria-label={`Open memory: ${item.caption}`}
-                >
+                <div className="polaroid group relative block w-full max-w-[270px] text-left hover:-translate-y-1.5 hover:shadow-lift transition-all p-3 bg-white rounded-sm shadow-[0_4px_16px_rgba(74,18,31,0.08)]">
                   <WashiTape
                     variant={item.washiTape as any}
                     className="-top-2.5 left-1/2 -translate-x-1/2 scale-90"
                   />
 
-                  {item.isDog && (
-                    <div className="absolute top-2 right-2 z-20 flex items-center gap-1 rounded-full bg-peach/90 px-2 py-0.5 text-sepia text-[11px] font-hand">
-                      <PawPrint className="h-2.5 w-2.5 text-rose-deep" />
-                      <span>dog bestie</span>
+                  {item.sharedId && (
+                    <div className="absolute top-2 right-2 z-20 flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setReplaceTarget({ id: item.sharedId!, caption: item.caption });
+                          setUploadOpen(true);
+                        }}
+                        aria-label={`Replace photo: ${item.caption}`}
+                        title="Replace photo"
+                        className="w-7 h-7 rounded-full bg-white/95 hover:bg-[#FFF0F5] text-[#7B1832] border border-[#E9C4CF] flex items-center justify-center shadow-xs cursor-pointer"
+                      >
+                        <Replace className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          void handleDeleteShared(item.sharedId!);
+                        }}
+                        disabled={deletingId === item.sharedId}
+                        aria-label={`Delete photo: ${item.caption}`}
+                        title="Delete photo"
+                        className="w-7 h-7 rounded-full bg-white/95 hover:bg-red-50 text-[#9B2C47] border border-[#E9C4CF] flex items-center justify-center shadow-xs cursor-pointer disabled:opacity-50"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   )}
 
-                  {item.src ? (
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      loading="lazy"
-                      className={`w-full object-cover rounded-xs ${
-                        item.orientation === "portrait"
-                          ? "aspect-[4/5]"
-                          : item.orientation === "square"
-                          ? "aspect-square"
-                          : "aspect-[5/4]"
-                      }`}
-                    />
-                  ) : (
-                    <PhotoPlaceholder
-                      aspect={
-                        item.orientation === "portrait"
-                          ? "aspect-[4/5]"
-                          : "aspect-[5/4]"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isAddCard) {
+                        setReplaceTarget(null);
+                        setUploadOpen(true);
+                      } else {
+                        setActivePhoto(index);
                       }
-                      label="[ ADD PHOTO HERE ]"
-                      hint="Placeholder ready"
-                    />
-                  )}
-
-                  <div className="mt-2.5 text-center">
-                    <span className="block font-hand text-lg sm:text-xl text-sepia leading-snug">
-                      {item.caption}
-                    </span>
-                    {item.note && (
-                      <span className="mt-0.5 block font-hand text-xs sm:text-sm text-rose">
-                        {item.note}
-                      </span>
+                    }}
+                    className="block w-full text-left focus-visible:outline-2 focus-visible:outline-rose cursor-pointer"
+                    aria-label={isAddCard ? "Upload shared photos" : `Open memory: ${item.caption}`}
+                  >
+                    {item.isDog && (
+                      <div className="absolute top-2 left-2 z-20 flex items-center gap-1 rounded-full bg-peach/90 px-2 py-0.5 text-sepia text-[11px] font-hand">
+                        <PawPrint className="h-2.5 w-2.5 text-rose-deep" />
+                        <span>dog bestie</span>
+                      </div>
                     )}
-                  </div>
-                </button>
+
+                    {item.src ? (
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        className={`w-full object-cover rounded-xs ${
+                          item.orientation === "portrait"
+                            ? "aspect-[4/5]"
+                            : item.orientation === "square"
+                            ? "aspect-square"
+                            : "aspect-[5/4]"
+                        }`}
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        aspect="aspect-[4/5]"
+                        label="[ + UPLOAD PHOTOS ]"
+                        hint="Shared with both of us ♡"
+                      />
+                    )}
+
+                    <div className="mt-2.5 text-center">
+                      <span className="block font-hand text-lg sm:text-xl text-sepia leading-snug">
+                        {item.caption}
+                      </span>
+                      {item.note && (
+                        <span className="mt-0.5 block font-hand text-xs sm:text-sm text-rose">
+                          {item.note}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                </div>
               </Reveal>
             );
           })}
@@ -1167,37 +834,65 @@ export function Scrapbook() {
       </div>
 
       {/* Lightbox Modal */}
-      {activePhoto !== null && gallery[activePhoto] && (
+      {activePhoto !== null && displayItems[activePhoto] && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Scrapbook photo viewer"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-sepia/85 p-4 backdrop-blur-sm animate-in fade-in duration-300"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18070F]/90 p-4 backdrop-blur-md animate-in fade-in duration-300"
           onClick={close}
         >
           <div
-            className="polaroid relative max-h-[92vh] max-w-3xl w-full p-4 sm:p-6 animate-in zoom-in-95 duration-300"
+            className="polaroid relative max-h-[92vh] max-w-3xl w-full p-4 sm:p-6 animate-in zoom-in-95 duration-300 border-[#F6D5B8]/65"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-3 px-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
               <span className="font-hand text-lg text-sepia-muted">
-                Memory {activePhoto + 1} of {gallery.length}
+                Memory {activePhoto + 1} of {displayItems.length}
               </span>
-              <button
-                onClick={close}
-                autoFocus
-                className="btn-secondary !text-sm !py-1 !px-3"
-                aria-label="Close photo"
-              >
-                ✕ Close
-              </button>
+              <div className="flex items-center gap-2">
+                {displayItems[activePhoto]!.sharedId && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const target = displayItems[activePhoto]!;
+                        close();
+                        setReplaceTarget({ id: target.sharedId!, caption: target.caption });
+                        setUploadOpen(true);
+                      }}
+                      className="btn-secondary !text-xs !py-1 !px-3 inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Replace className="w-3.5 h-3.5" />
+                      <span>Replace</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteShared(displayItems[activePhoto]!.sharedId!)}
+                      disabled={deletingId === displayItems[activePhoto]!.sharedId}
+                      className="btn-secondary !text-xs !py-1 !px-3 inline-flex items-center gap-1 !text-[#C62828] cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </>
+                )}
+                <button
+                  onClick={close}
+                  autoFocus
+                  className="btn-secondary !text-sm !py-1 !px-3 cursor-pointer"
+                  aria-label="Close photo"
+                >
+                  ✕ Close
+                </button>
+              </div>
             </div>
 
             <div className="flex justify-center items-center overflow-hidden rounded-xs bg-cream/30">
-              {gallery[activePhoto]!.src ? (
+              {displayItems[activePhoto]!.src ? (
                 <img
-                  src={gallery[activePhoto]!.src!}
-                  alt={gallery[activePhoto]!.alt}
+                  src={displayItems[activePhoto]!.src!}
+                  alt={displayItems[activePhoto]!.alt}
                   className="max-h-[65vh] w-auto max-w-full object-contain rounded-xs"
                 />
               ) : (
@@ -1208,11 +903,11 @@ export function Scrapbook() {
             </div>
 
             <p className="mt-4 text-center font-hand text-2xl sm:text-3xl text-sepia">
-              {gallery[activePhoto]!.caption}
+              {displayItems[activePhoto]!.caption}
             </p>
-            {gallery[activePhoto]!.note && (
+            {displayItems[activePhoto]!.note && (
               <p className="text-center font-hand text-base text-rose">
-                {gallery[activePhoto]!.note}
+                {displayItems[activePhoto]!.note}
               </p>
             )}
 
@@ -1240,6 +935,16 @@ export function Scrapbook() {
           </div>
         </div>
       )}
+
+      {/* Multi-photo Upload / Replace Modal */}
+      <SharedPhotoUploadModal
+        isOpen={uploadOpen}
+        onClose={() => {
+          setUploadOpen(false);
+          setReplaceTarget(null);
+        }}
+        replaceTarget={replaceTarget}
+      />
     </section>
   );
 }
@@ -1271,37 +976,31 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapters"
-        className="relative scroll-mt-16 w-full px-4 sm:px-8 py-16 sm:py-24 bg-gradient-to-b from-[#FFF8FA] via-[#F8EBF0] to-[#F5E2E8] text-center select-none overflow-hidden"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 py-16 sm:py-24 bg-editorial-champagne text-center select-none overflow-hidden"
       >
-        {/* Outer Stitched Border & Ambient Glow */}
-        <div className="absolute inset-2 sm:inset-4 rounded-3xl border-2 border-dashed border-[#DEABB7]/50 pointer-events-none z-10" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[radial-gradient(circle,rgba(248,187,208,0.28)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+        <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.65)_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
         <Reveal className="relative z-20 mx-auto max-w-4xl text-center">
-          {/* Vintage Open Storybook Icon */}
-          <OpenBookIcon className="mx-auto w-14 sm:w-18 h-auto mb-3" />
+          <OpenBookIcon className="mx-auto w-14 sm:w-18 h-auto mb-3 opacity-85" />
 
-          {/* Heading */}
-          <h2 className="font-display italic font-bold text-3xl sm:text-5xl lg:text-[58px] text-[#4A0E17] tracking-tight drop-shadow-xs">
+          <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[54px] text-[#2F2024] tracking-tight">
             {birthdayContent.timeline.title}
           </h2>
 
-          {/* Subtitle Pill Banner */}
-          <div className="mt-4 inline-block bg-[#FFFDF9] border border-[#DEB9C0] px-6 sm:px-10 py-2 rounded-full shadow-xs">
-            <p className="font-sans text-xs sm:text-sm md:text-base text-[#7B1832] font-medium tracking-wide">
+          <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
+            <p className="font-sans text-xs sm:text-sm text-[#654F54] font-medium tracking-wide">
               {birthdayContent.timeline.subtitle}
             </p>
           </div>
 
-          {/* Top Anchor: Large Satin Ribbon Bow with Heart Jewel */}
           <div className="mt-8 flex justify-center">
-            <SatinRibbonBowWithJewel className="w-24 sm:w-28 h-auto" />
+            <SatinRibbonBowWithJewel className="w-20 sm:w-24 h-auto" />
           </div>
 
-          {/* Scroll Down Indicator */}
           <button
             onClick={() => scrollTo("chapter-1")}
-            className="mt-6 inline-flex items-center gap-2 bg-[#F7E1E8] hover:bg-[#F2D0DC] text-[#7B1832] font-sans text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full border border-[#DEABB7] shadow-xs cursor-pointer transition-all hover:scale-105"
+            className="mt-6 btn-burgundy !text-xs sm:!text-sm !px-6 !py-2.5"
           >
             <span>Start {ch1?.chapter || "Chapter 01"}</span>
             <span>↓</span>
@@ -1315,11 +1014,11 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-1"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-16 sm:py-24 bg-gradient-to-br from-[#FFF8FA] via-[#F8EBF0] to-[#F5E4EC] overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-rose overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
-            <div className="torn-notebook relative bg-[#FFFDFB] shadow-[0_12px_36px_rgba(74,21,33,0.08)] border border-[#E8B8C2] px-6 sm:px-12 md:px-16 py-10 sm:py-14 rounded-xs">
+            <div className="torn-notebook relative bg-white shadow-[0_18px_46px_-18px_rgba(47,32,36,0.14)] border border-[#E5D6CE] px-6 sm:px-12 md:px-16 py-10 sm:py-14 rounded-2xl text-[#2F2024]">
               <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.2fr] gap-8 lg:gap-14 items-center">
                 {/* Left: Large Tilted Polaroid */}
                 <div className="flex justify-center">
@@ -1393,7 +1092,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-2"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-16 sm:py-24 bg-gradient-to-br from-[#FFFBF7] via-[#F8EDE6] to-[#F5E6DF] overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-ivory overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1470,7 +1169,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-3"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-16 sm:py-24 bg-gradient-to-br from-[#FAF2F6] via-[#F4E6EE] to-[#EFE0EA] overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-blush overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1544,7 +1243,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-4"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-16 sm:py-24 bg-gradient-to-br from-[#FAF1ED] via-[#F6E7E0] to-[#F1DED6] overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-alabaster overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1621,7 +1320,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-5"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-16 sm:py-24 bg-gradient-to-br from-[#FCF4F7] via-[#F6E7EE] to-[#F0DBE5] overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-champagne overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1697,7 +1396,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapters-closing"
-        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-20 sm:py-28 bg-gradient-to-b from-[#FFF8FA] via-[#F8EBF0] to-[#F5E2EC] overflow-hidden select-none"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-18 sm:py-24 bg-editorial-ivory overflow-hidden select-none"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1280px]">
           <Reveal>

@@ -36,3 +36,6 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Local dev shared storage (production uses GitHub API)
+.shared-data/
