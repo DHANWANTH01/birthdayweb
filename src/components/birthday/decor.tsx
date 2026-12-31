@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import { birthdayContent } from "@/data/birthdayContent";
 
 export function Reveal({
@@ -467,7 +468,7 @@ export function SectionTitle({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-12 sm:mb-14 text-center">
+    <div className="mb-8 sm:mb-10 text-center">
       <div className="inline-flex items-center gap-3">
         <span className="h-px w-8 bg-[#C9A97E]/75" />
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#8E5B66]">
@@ -487,16 +488,20 @@ export function SectionTitle({
   );
 }
 
-/** Delicate Editorial Section Divider */
+/** Zero-height Seamless Section Boundary Ornament (No Blank Horizontal Gap) */
 export function ScrapbookPageDivider({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative mx-auto py-3 sm:py-5 flex w-full max-w-5xl items-center justify-center gap-4 px-6 select-none pointer-events-none ${className}`}
+      className={`relative z-30 h-0 w-full flex items-center justify-center select-none pointer-events-none ${className}`}
       aria-hidden="true"
     >
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#DFCEC9] to-[#C9A97E]/50" />
-      <span className="text-[#C9A97E] text-xs tracking-[0.4em]">✦</span>
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#DFCEC9] to-[#C9A97E]/50" />
+      <div className="flex w-full max-w-4xl items-center justify-center gap-3 px-6">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C6A36A]/45 to-[#C6A36A]/65" />
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF8F1] border border-[#C6A36A]/45 text-[9px] text-[#C6A36A] shadow-[0_1px_4px_rgba(100,45,61,0.08)]">
+          ✦
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C6A36A]/45 to-[#C6A36A]/65" />
+      </div>
     </div>
   );
 }
@@ -3128,29 +3133,37 @@ export function FlyingBatDoodles({ className = "" }: { className?: string }) {
   );
 }
 
-/** Sticky Navigation Bar matching finalized deep-plum & champagne reference */
+/** Sticky Navigation Bar across Home (/), Memories (/memories), and Messages (/messages) */
 export function ScrapbookNavbar({
   activeSection = "home",
 }: {
   activeSection?: string;
 }) {
-  const [currentSection, setCurrentSection] = useState("Home");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const pathname = location.pathname;
+  const [scrollSection, setScrollSection] = useState("Home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const currentSection =
+    pathname === "/memories"
+      ? "Memories"
+      : pathname === "/messages"
+        ? "Messages"
+        : scrollSection;
+
   useEffect(() => {
+    if (pathname !== "/") return;
     const handleScroll = () => {
       const scrollY = window.scrollY;
       if (scrollY < 260) {
-        setCurrentSection("Home");
+        setScrollSection("Home");
         return;
       }
       const sections = [
-        { label: "Memories", id: "world" },
-        { label: "Gallery", id: "scrapbook" },
-        { label: "Messages", id: "messages" },
+        { label: "Home", id: "world" },
         { label: "Chapters", id: "chapters" },
         { label: "Reasons", id: "reasons" },
-        { label: "Secret Letter", id: "letter" },
         { label: "Surprise", id: "surprise" },
         { label: "Surprise", id: "finale" },
       ];
@@ -3159,7 +3172,7 @@ export function ScrapbookNavbar({
         if (!item) continue;
         const el = document.getElementById(item.id);
         if (el && el.getBoundingClientRect().top <= 180) {
-          setCurrentSection(item.label);
+          setScrollSection(item.label);
           return;
         }
       }
@@ -3167,36 +3180,56 @@ export function ScrapbookNavbar({
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   const navItems = [
-    { label: "Home", href: "#welcome" },
-    { label: "Memories", href: "#world" },
-    { label: "Gallery", href: "#scrapbook" },
-    { label: "Messages", href: "#messages" },
-    { label: "Chapters", href: "#chapters" },
-    { label: "Reasons", href: "#reasons" },
-    { label: "Secret Letter", href: "#letter" },
-    { label: "Surprise", href: "#surprise" },
+    { label: "Home", href: "/", sectionId: "welcome" },
+    { label: "Memories", href: "/memories", sectionId: null },
+    { label: "Messages", href: "/messages", sectionId: null },
+    { label: "Chapters", href: "/#chapters", sectionId: "chapters" },
+    { label: "Reasons", href: "/#reasons", sectionId: "reasons" },
+    { label: "Surprise", href: "/#surprise", sectionId: "surprise" },
   ];
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
+  const handleNav = (
+    e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    href: string,
+    sectionId: string | null,
+  ) => {
     e.preventDefault();
     setMobileOpen(false);
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!sectionId) {
+      void navigate({ to: href as "/memories" | "/messages" });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
     }
+    if (pathname === "/") {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    void navigate({ to: "/" }).then(() => {
+      if (sectionId === "welcome") {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+    });
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#FFF8F1]/92 backdrop-blur-md border-b border-[#642D3D]/18 shadow-[0_4px_20px_rgba(100,45,61,0.08)] select-none">
+    <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#FFF8F1]/94 backdrop-blur-md border-b border-[#642D3D]/18 shadow-[0_4px_20px_rgba(100,45,61,0.08)] select-none">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         {/* Left: Monogram + Maya's Birthday */}
         <a
-          href="#welcome"
-          onClick={(e) => handleClick(e, "#welcome")}
+          href="/"
+          onClick={(e) => handleNav(e, "/", "welcome")}
           className="group flex items-center gap-2.5 shrink-0 whitespace-nowrap transition-opacity hover:opacity-85"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#642D3D] text-[#FFF8F1] font-display italic text-sm font-medium border border-[#C6A36A]/60 shadow-[0_2px_8px_rgba(100,45,61,0.22)] transition-transform duration-300 group-hover:scale-105">
@@ -3210,7 +3243,7 @@ export function ScrapbookNavbar({
         {/* Center Desktop Links */}
         <nav
           aria-label="Main navigation"
-          className="hidden xl:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1"
         >
           {navItems.map((item) => {
             const isActive = currentSection === item.label;
@@ -3218,8 +3251,8 @@ export function ScrapbookNavbar({
               <a
                 key={item.label}
                 href={item.href}
-                onClick={(e) => handleClick(e, item.href)}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-[13.5px] font-medium tracking-wide transition-all duration-200 ${
+                onClick={(e) => handleNav(e, item.href, item.sectionId)}
+                className={`relative whitespace-nowrap rounded-full px-4 py-1.5 font-sans text-[13.5px] font-medium tracking-wide transition-all duration-200 ${
                   isActive
                     ? "bg-[#642D3D] text-[#FFF8F1] shadow-[0_3px_12px_rgba(100,45,61,0.26)]"
                     : "text-[#80645D] hover:text-[#642D3D] hover:bg-[#E8C4C5]/45"
@@ -3234,8 +3267,8 @@ export function ScrapbookNavbar({
         {/* Right: Surprise Box Heart Shortcut + Mobile Hamburger */}
         <div className="flex items-center gap-2.5">
           <a
-            href="#finale"
-            onClick={(e) => handleClick(e, "#finale")}
+            href="/#finale"
+            onClick={(e) => handleNav(e, "/#finale", "finale")}
             aria-label="Jump to Final Surprise"
             title="Final Surprise"
             className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#642D3D]/45 bg-[#FFF8F1] text-[#642D3D] transition-all hover:scale-105 hover:bg-[#642D3D] hover:text-[#FFF8F1]"
@@ -3250,7 +3283,7 @@ export function ScrapbookNavbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex xl:hidden h-9 w-9 items-center justify-center rounded-full border border-[#642D3D]/40 bg-[#FFF8F1] text-[#642D3D] transition hover:bg-[#E8C4C5]/50 cursor-pointer"
+            className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-[#642D3D]/40 bg-[#FFF8F1] text-[#642D3D] transition hover:bg-[#E8C4C5]/50 cursor-pointer"
           >
             {mobileOpen ? (
               <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current" strokeWidth="2" fill="none" strokeLinecap="round">
@@ -3265,21 +3298,21 @@ export function ScrapbookNavbar({
         </div>
       </div>
 
-      {/* Responsive Hamburger Menu Drawer (Mobile / Tablet / Small Laptop) */}
+      {/* Responsive Hamburger Menu Drawer (Mobile / Tablet) */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="xl:hidden border-t border-[#C6A36A]/35 bg-[#FFF8F1]/98 px-4 py-3.5 shadow-lg"
+          className="lg:hidden border-t border-[#C6A36A]/35 bg-[#FFF8F1]/98 px-4 py-3.5 shadow-lg"
         >
-          <div className="mx-auto grid max-w-xl grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2">
             {navItems.map((item) => {
               const isActive = currentSection === item.label;
               return (
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleClick(e, item.href)}
-                  className={`rounded-full px-3 py-2 text-center font-sans text-xs sm:text-sm font-medium transition-colors ${
+                  onClick={(e) => handleNav(e, item.href, item.sectionId)}
+                  className={`rounded-full px-4 py-2 text-center font-sans text-xs sm:text-sm font-medium transition-colors min-w-[96px] ${
                     isActive
                       ? "bg-[#642D3D] text-[#FFF8F1]"
                       : "bg-white text-[#642D3D] border border-[#E8C4C5] hover:bg-[#E8C4C5]/40"

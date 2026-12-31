@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { ArrowRight, Delete } from "lucide-react";
 import { birthdayContent } from "@/data/birthdayContent";
 import { BirthdayVideoPage } from "./BirthdayVideoPage";
 
@@ -13,7 +14,7 @@ interface OpeningExperienceProps {
 const CORRECT_PIN = birthdayContent.entrance.pin;
 const VIDEO_SRC = "/assets/birthday-surprise.mp4";
 
-/* Delicate painted floral corner spray reused across PIN, Video & Hero */
+/* Delicate painted floral corner spray reused across PIN & Video */
 export function BotanicalCornerSpray({
   corner = "top-left",
   className = "",
@@ -38,89 +39,97 @@ export function BotanicalCornerSpray({
       aria-hidden="true"
     >
       {/* Fine champagne-taupe stems */}
-      <path d="M-8 14 C46 28, 102 58, 168 112" stroke="#9B7773" strokeWidth="1.8" strokeLinecap="round" opacity="0.65" />
-      <path d="M38 28 C58 70, 62 118, 48 168" stroke="#9B7773" strokeWidth="1.4" strokeLinecap="round" opacity="0.58" />
-      <path d="M88 52 C126 38, 168 30, 214 42" stroke="#9B7773" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
-      <path d="M56 96 C88 106, 114 128, 130 154" stroke="#9B7773" strokeWidth="1.1" strokeLinecap="round" opacity="0.45" />
+      <path d="M-8 14 C46 28, 102 58, 168 112" stroke="#9B7773" strokeWidth="1.6" strokeLinecap="round" opacity="0.58" />
+      <path d="M38 28 C58 70, 62 118, 48 168" stroke="#9B7773" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />
+      <path d="M88 52 C126 38, 168 30, 214 42" stroke="#9B7773" strokeWidth="1.1" strokeLinecap="round" opacity="0.44" />
+      <path d="M56 96 C88 106, 114 128, 130 154" stroke="#9B7773" strokeWidth="1.0" strokeLinecap="round" opacity="0.4" />
 
       {/* Muted sage leaves */}
-      <ellipse cx="76" cy="40" rx="12" ry="5" fill="#9AA892" opacity="0.58" transform="rotate(-28 76 40)" />
-      <ellipse cx="144" cy="70" rx="13" ry="5" fill="#8E9D87" opacity="0.5" transform="rotate(18 144 70)" />
-      <ellipse cx="42" cy="116" rx="11" ry="4.5" fill="#9AA892" opacity="0.52" transform="rotate(42 42 116)" />
-      <ellipse cx="104" cy="128" rx="10" ry="4" fill="#A6B39F" opacity="0.48" transform="rotate(28 104 128)" />
-      <ellipse cx="172" cy="36" rx="10" ry="4" fill="#9AA892" opacity="0.46" transform="rotate(-12 172 36)" />
+      <ellipse cx="76" cy="40" rx="12" ry="5" fill="#9AA892" opacity="0.5" transform="rotate(-28 76 40)" />
+      <ellipse cx="144" cy="70" rx="13" ry="5" fill="#8E9D87" opacity="0.44" transform="rotate(18 144 70)" />
+      <ellipse cx="42" cy="116" rx="11" ry="4.5" fill="#9AA892" opacity="0.46" transform="rotate(42 42 116)" />
+      <ellipse cx="104" cy="128" rx="10" ry="4" fill="#A6B39F" opacity="0.42" transform="rotate(28 104 128)" />
+      <ellipse cx="172" cy="36" rx="10" ry="4" fill="#9AA892" opacity="0.4" transform="rotate(-12 172 36)" />
 
       {/* Main layered dusty-rose peony blossom */}
       <g transform="translate(36, 36)">
         {[0, 72, 144, 216, 288].map((deg) => (
-          <ellipse key={deg} cx="0" cy="-14" rx="10.5" ry="14" fill="#E8BDC6" stroke="#D39BA8" strokeWidth="0.5" transform={`rotate(${deg})`} />
+          <ellipse key={deg} cx="0" cy="-14" rx="10.5" ry="14" fill="#E8C4C5" stroke="#C98791" strokeWidth="0.5" transform={`rotate(${deg})`} />
         ))}
         {[36, 108, 180, 252, 324].map((deg) => (
-          <ellipse key={deg} cx="0" cy="-9" rx="7" ry="10" fill="#F6DCE1" transform={`rotate(${deg})`} />
+          <ellipse key={deg} cx="0" cy="-9" rx="7" ry="10" fill="#F5E1E2" transform={`rotate(${deg})`} />
         ))}
-        <circle cx="0" cy="0" r="4.5" fill="#C9A97E" />
+        <circle cx="0" cy="0" r="4.5" fill="#C6A36A" />
         <circle cx="-1.5" cy="-1.5" r="1.4" fill="#FFF8F1" />
       </g>
 
       {/* Secondary blush blossom */}
-      <g transform="translate(108, 56) scale(0.78)">
+      <g transform="translate(108, 56) scale(0.76)">
         {[0, 72, 144, 216, 288].map((deg) => (
-          <ellipse key={deg} cx="0" cy="-12.5" rx="9" ry="12.5" fill="#F2D2D8" stroke="#D9AAB5" strokeWidth="0.5" transform={`rotate(${deg})`} />
+          <ellipse key={deg} cx="0" cy="-12.5" rx="9" ry="12.5" fill="#F0D4D6" stroke="#C98791" strokeWidth="0.5" transform={`rotate(${deg})`} />
         ))}
-        <circle cx="0" cy="0" r="4.2" fill="#B87B89" />
-        <circle cx="0" cy="0" r="1.8" fill="#FFE6C9" />
+        <circle cx="0" cy="0" r="4" fill="#C98791" />
+        <circle cx="0" cy="0" r="1.7" fill="#FFF8F1" />
       </g>
 
       {/* Lower rose blossom */}
-      <g transform="translate(56, 134) scale(0.72)">
+      <g transform="translate(56, 134) scale(0.7)">
         {[0, 72, 144, 216, 288].map((deg) => (
-          <ellipse key={deg} cx="0" cy="-12" rx="8.5" ry="12" fill="#E9C2CB" stroke="#CE95A3" strokeWidth="0.5" transform={`rotate(${deg})`} />
+          <ellipse key={deg} cx="0" cy="-12" rx="8.5" ry="12" fill="#E8C4C5" stroke="#C98791" strokeWidth="0.5" transform={`rotate(${deg})`} />
         ))}
-        <circle cx="0" cy="0" r="4" fill="#C9A97E" />
+        <circle cx="0" cy="0" r="4" fill="#C6A36A" />
       </g>
 
       {/* Ivory baby's breath clusters */}
       {[
-        [142, 36, 4.2], [154, 28, 3.2], [160, 42, 3.6], [192, 46, 4],
-        [204, 38, 3.2], [122, 136, 3.6], [134, 148, 3.2], [48, 170, 3.6],
-        [176, 98, 4.2], [188, 108, 3], [22, 84, 3.8],
+        [142, 36, 4], [154, 28, 3], [160, 42, 3.4], [192, 46, 3.8],
+        [204, 38, 3], [122, 136, 3.4], [134, 148, 3], [48, 170, 3.4],
+        [176, 98, 4], [188, 108, 2.8], [22, 84, 3.5],
       ].map(([cx, cy, r], i) => (
         <g key={i}>
-          <circle cx={cx} cy={cy} r={r} fill="#FFFDF9" opacity="0.92" />
-          <circle cx={cx} cy={cy} r={Number(r) * 0.36} fill="#D9B98C" />
+          <circle cx={cx} cy={cy} r={r} fill="#FFF8F1" opacity="0.92" />
+          <circle cx={cx} cy={cy} r={Number(r) * 0.36} fill="#C6A36A" />
         </g>
       ))}
     </svg>
   );
 }
 
-/* Soft drifting rose petals (subtle, minimal — 5 petals only) */
-const PETALS = [
-  { left: "12%", dur: "14s", delay: "0s", size: "w-3 h-4", rot: "rotate-12" },
-  { left: "34%", dur: "17s", delay: "3s", size: "w-2.5 h-3.5", rot: "-rotate-20" },
-  { left: "58%", dur: "15s", delay: "1.5s", size: "w-3 h-4", rot: "rotate-45" },
-  { left: "78%", dur: "18s", delay: "4s", size: "w-2.5 h-3.5", rot: "-rotate-12" },
-  { left: "90%", dur: "16s", delay: "2s", size: "w-3 h-3.5", rot: "rotate-30" },
-];
+/* Subtle champagne corner bracket mark on the invitation stationery */
+function CornerFlourish({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`pointer-events-none h-4 w-4 text-[#C6A36A]/75 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      aria-hidden="true"
+    >
+      <path d="M2 14 V2 H14" />
+      <circle cx="6" cy="6" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
 
-/* Celebration burst particles shown on correct PIN 1126 */
+/* Minimal champagne sparkle burst shown briefly on correct PIN 1126 */
 const BURST_ITEMS = [
-  { bx: "-92px", by: "-68px", color: "#C9A97E", sym: "✦" },
-  { bx: "88px", by: "-74px", color: "#B87B89", sym: "✦" },
-  { bx: "-116px", by: "8px", color: "#E8C5CC", sym: "✧" },
-  { bx: "118px", by: "12px", color: "#C9A97E", sym: "✧" },
-  { bx: "-72px", by: "82px", color: "#6B283A", sym: "✦" },
-  { bx: "76px", by: "80px", color: "#D99AA8", sym: "✦" },
-  { bx: "0px", by: "-105px", color: "#C9A97E", sym: "✦" },
-  { bx: "-36px", by: "-92px", color: "#E8C5CC", sym: "·" },
-  { bx: "38px", by: "-92px", color: "#E8C5CC", sym: "·" },
-  { bx: "-48px", by: "98px", color: "#C9A97E", sym: "·" },
-  { bx: "48px", by: "98px", color: "#B87B89", sym: "·" },
-  { bx: "0px", by: "108px", color: "#6B283A", sym: "✧" },
+  { bx: "-88px", by: "-62px", color: "#C6A36A", sym: "✦" },
+  { bx: "88px", by: "-66px", color: "#C98791", sym: "✦" },
+  { bx: "-108px", by: "8px", color: "#E8C4C5", sym: "✧" },
+  { bx: "108px", by: "10px", color: "#C6A36A", sym: "✧" },
+  { bx: "-66px", by: "76px", color: "#642D3D", sym: "✦" },
+  { bx: "70px", by: "74px", color: "#C98791", sym: "✦" },
+  { bx: "0px", by: "-96px", color: "#C6A36A", sym: "✦" },
+  { bx: "0px", by: "98px", color: "#642D3D", sym: "✧" },
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   STEP 1: DECORATIVE FLORAL BIRTHDAY PIN SCREEN (Correct PIN: 1126)
+   STEP 1: LUXURY PRIVATE BIRTHDAY INVITATION PIN SCREEN (PIN: 1126)
+   - Balanced rectangular stationery invitation card (zero awkward tall dome)
+   - Exact palette: #FFF8F1, #E8C4C5, #C98791, #C6A36A, #642D3D, #80645D
+   - Tasteful botanical corners, embossed wax-seal monogram, fine champagne rules
+   - Full keypad + physical keyboard support, touch-friendly on 320px+ phones
 ───────────────────────────────────────────────────────────── */
 export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
   const [pin, setPin] = useState("");
@@ -137,10 +146,9 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
       if (candidate === CORRECT_PIN) {
         setIsSuccess(true);
         setIsError(false);
-        // Play lovely celebration animation before revealing the birthday video
         setTimeout(() => {
           onSuccess();
-        }, 880);
+        }, 820);
       } else {
         setIsError(true);
         setTimeout(() => {
@@ -212,47 +220,42 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
   }, [handleDigit, handleBackspace, handleClear, handleUnlockClick]);
 
   return (
-    <div className="bg-silk-paper fixed inset-0 z-50 flex items-center justify-center overflow-y-auto px-4 py-6 sm:py-8 select-none bg-[#FBF6F0]">
-      {/* Soft watercolor blush & champagne atmosphere */}
+    <div className="bg-silk-paper fixed inset-0 z-50 flex items-center justify-center overflow-y-auto px-4 py-6 sm:py-10 select-none bg-[#F7ECE6]">
+      {/* Intentional watercolor blush & champagne paper wash */}
       <div
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 58% 54% at 22% 18%, rgba(232,197,204,0.46) 0%, transparent 65%), radial-gradient(ellipse 56% 52% at 80% 84%, rgba(234,220,200,0.62) 0%, transparent 65%), radial-gradient(ellipse 40% 38% at 78% 18%, rgba(243,228,230,0.5) 0%, transparent 68%)",
+            "radial-gradient(ellipse 62% 52% at 16% 14%, rgba(232,196,197,0.52) 0%, transparent 64%), radial-gradient(ellipse 58% 52% at 86% 88%, rgba(201,135,145,0.22) 0%, transparent 64%), radial-gradient(ellipse 50% 42% at 82% 16%, rgba(198,163,106,0.18) 0%, transparent 65%), linear-gradient(155deg, #FBF4EE 0%, #F5E7E3 55%, #F2E2E0 100%)",
         }}
         aria-hidden="true"
       />
 
-      {/* Double champagne ornamental frame */}
-      <div className="pointer-events-none fixed inset-3 sm:inset-5 rounded-[6px] border border-[#C9A97E]/38" aria-hidden="true" />
-      <div className="pointer-events-none fixed inset-4.5 sm:inset-7 rounded-[4px] border border-[#B87B89]/16 hidden sm:block" aria-hidden="true" />
+      {/* Fine Outer Folio Frame */}
+      <div className="pointer-events-none fixed inset-2.5 sm:inset-5 rounded-md border border-[#C6A36A]/40" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-4 sm:inset-7 rounded-sm border border-[#642D3D]/12 hidden sm:block" aria-hidden="true" />
 
-      {/* Four delicate floral corner sprays */}
-      <BotanicalCornerSpray corner="top-left" className="fixed top-0 left-0 w-36 sm:w-52 lg:w-64 opacity-95 z-10" />
-      <BotanicalCornerSpray corner="top-right" className="fixed top-0 right-0 w-32 sm:w-44 lg:w-56 opacity-80 z-10" />
-      <BotanicalCornerSpray corner="bottom-left" className="fixed bottom-0 left-0 w-32 sm:w-44 lg:w-56 opacity-75 z-10 hidden sm:block" />
-      <BotanicalCornerSpray corner="bottom-right" className="fixed bottom-0 right-0 w-36 sm:w-52 lg:w-64 opacity-90 z-10" />
+      {/* Proportionally Scaled Botanical Corner Sprays */}
+      <BotanicalCornerSpray corner="top-left" className="fixed top-0 left-0 w-24 sm:w-44 lg:w-56 opacity-90 z-10" />
+      <BotanicalCornerSpray corner="top-right" className="fixed top-0 right-0 w-24 sm:w-40 lg:w-52 opacity-75 z-10 hidden sm:block" />
+      <BotanicalCornerSpray corner="bottom-left" className="fixed bottom-0 left-0 w-28 sm:w-40 lg:w-52 opacity-75 z-10 hidden sm:block" />
+      <BotanicalCornerSpray corner="bottom-right" className="fixed bottom-0 right-0 w-28 sm:w-44 lg:w-56 opacity-88 z-10" />
 
-      {/* Subtle drifting petals */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-10" aria-hidden="true">
-        {PETALS.map((p, i) => (
-          <span
-            key={i}
-            className={`absolute -top-6 rounded-[70%_30%_65%_35%] bg-[#E8BAC5]/65 ${p.size} ${p.rot} animate-petal-drift`}
-            style={{ left: p.left, animationDuration: p.dur, animationDelay: p.delay }}
-          />
-        ))}
-      </div>
+      {/* Subtle Burgundy Bottom Envelope Accent Strip (desktop/tablet elegance) */}
+      <div
+        className="pointer-events-none fixed inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#642D3D] via-[#8F4A5B] to-[#642D3D] opacity-80 z-20"
+        aria-hidden="true"
+      />
 
-      {/* Central Ornamental Invitation-Style PIN Card */}
-      <div className="relative z-20 my-auto w-full max-w-[440px]">
-        {/* Unlock Celebration Sparkle Burst */}
+      {/* Central Luxury Invitation Card */}
+      <div className="relative z-20 my-auto w-full max-w-[420px]">
+        {/* Subtle champagne burst on correct PIN */}
         {isSuccess && (
           <div className="pointer-events-none absolute inset-0 z-40" aria-hidden="true">
             {BURST_ITEMS.map((item, idx) => (
               <span
                 key={idx}
-                className="absolute left-1/2 top-1/2 text-lg sm:text-xl font-bold animate-unlock-burst"
+                className="absolute left-1/2 top-1/2 text-base sm:text-lg animate-unlock-burst"
                 style={
                   {
                     color: item.color,
@@ -268,37 +271,44 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
           </div>
         )}
 
-        {/* Offset champagne arch silhouette behind card */}
+        {/* Layered back-folio stationery shadow card */}
         <div
-          className="pointer-events-none hidden sm:block absolute -inset-3 rounded-t-[220px] rounded-b-[24px] border border-[#C9A97E]/48"
+          className="pointer-events-none absolute -inset-1.5 sm:-inset-2.5 rounded-2xl bg-[#E8C4C5]/35 border border-[#C6A36A]/35 rotate-[1.2deg] hidden sm:block"
           aria-hidden="true"
         />
 
         <div
-          className={`relative rounded-t-[180px] sm:rounded-t-[210px] rounded-b-[22px] bg-white/94 backdrop-blur-sm px-6 sm:px-10 pt-11 sm:pt-13 pb-8 sm:pb-9 text-center border border-[#E6D4CC] shadow-[0_26px_68px_-18px_rgba(47,32,36,0.18)] transition-colors duration-300 ${
-            isError ? "animate-pin-shake border-[#A63A4E]/60" : ""
-          } ${isSuccess ? "animate-pin-unlock border-[#C9A97E]" : ""}`}
+          className={`relative rounded-2xl bg-[#FFFDFB]/96 backdrop-blur-sm px-5 sm:px-9 pt-8 sm:pt-10 pb-6 sm:pb-8 text-center border border-[#D9C0B8] shadow-[0_28px_68px_-22px_rgba(100,45,61,0.28),0_4px_14px_-4px_rgba(100,45,61,0.08)] transition-all duration-300 ${
+            isError ? "animate-pin-shake border-[#A63A4E]/70" : ""
+          } ${isSuccess ? "animate-pin-unlock border-[#C6A36A]" : ""}`}
         >
+          {/* Inner inset champagne frame */}
+          <div className="pointer-events-none absolute inset-2.5 sm:inset-3 rounded-xl border border-[#C6A36A]/32" aria-hidden="true" />
+          <CornerFlourish className="absolute top-2.5 left-2.5" />
+          <CornerFlourish className="absolute top-2.5 right-2.5 -scale-x-100" />
+          <CornerFlourish className="absolute bottom-2.5 left-2.5 -scale-y-100" />
+          <CornerFlourish className="absolute bottom-2.5 right-2.5 -scale-x-100 -scale-y-100" />
+
           {/* Embossed Burgundy Wax Seal Monogram */}
-          <div className="relative mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full wax-seal text-[#FFFBF7] border border-[#E9D1B0]/65">
-            <span className="font-display italic text-xl font-medium tracking-tight">
-              {isSuccess ? "✓" : birthdayContent.home.recipientName.charAt(0)}
-            </span>
+          <div className="relative z-10 flex items-center justify-center gap-3 mb-4">
+            <span className="h-px flex-1 max-w-[64px] bg-gradient-to-r from-transparent to-[#C6A36A]/65" aria-hidden="true" />
+            <div className="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full wax-seal text-[#FFF8F1] border border-[#E5CFA4]/70 shadow-[0_6px_18px_-4px_rgba(100,45,61,0.42)]">
+              <span className="font-display italic text-xl font-medium tracking-tight">
+                {isSuccess ? "✓" : birthdayContent.home.recipientName.charAt(0)}
+              </span>
+            </div>
+            <span className="h-px flex-1 max-w-[64px] bg-gradient-to-l from-transparent to-[#C6A36A]/65" aria-hidden="true" />
           </div>
 
-          <div className="inline-flex items-center gap-2.5 mb-2">
-            <span className="h-px w-6 bg-[#C9A97E]/80" aria-hidden="true" />
-            <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#8E5B66]">
-              Private Invitation
-            </span>
-            <span className="h-px w-6 bg-[#C9A97E]/80" aria-hidden="true" />
-          </div>
+          <p className="relative z-10 font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#80645D]">
+            Private Birthday Invitation
+          </p>
 
-          <h1 className="font-display italic font-medium text-[28px] sm:text-[32px] text-[#2F2024] leading-[1.15] tracking-tight">
+          <h1 className="relative z-10 mt-2 font-display italic font-medium text-[26px] sm:text-[31px] text-[#642D3D] leading-[1.16] tracking-tight">
             {birthdayContent.entrance.welcomeHeading}
           </h1>
 
-          <p className="mt-2 font-sans text-xs sm:text-[13px] text-[#6E555B] leading-relaxed max-w-[280px] mx-auto">
+          <p className="relative z-10 mt-2 font-sans text-[12.5px] sm:text-[13.5px] text-[#80645D] leading-relaxed max-w-[290px] mx-auto">
             {birthdayContent.entrance.instructions}
           </p>
 
@@ -322,10 +332,10 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
             autoFocus
           />
 
-          {/* 4 Refined Ivory & Champagne Digit Slots */}
+          {/* 4 Refined Digit Slots */}
           <div
             onClick={() => inputRef.current?.focus()}
-            className="mt-6 flex justify-center gap-3 cursor-pointer"
+            className="relative z-10 mt-5 flex justify-center gap-2.5 sm:gap-3 cursor-pointer"
           >
             {[0, 1, 2, 3].map((index) => {
               const hasDigit = pin.length > index;
@@ -333,65 +343,66 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
               return (
                 <div
                   key={index}
-                  className={`h-14 w-12 sm:h-15 sm:w-13 rounded-xl border flex items-center justify-center transition-all duration-250 ${
+                  className={`h-12.5 w-11.5 sm:h-14 sm:w-13 rounded-lg border flex items-center justify-center transition-all duration-200 ${
                     isSuccess
-                      ? "border-[#C9A97E] bg-[#FCF7EE] scale-105"
+                      ? "border-[#C6A36A] bg-[#FBF4E8] scale-105"
                       : isError
                         ? "border-[#A63A4E] bg-[#FCEEF1]"
                         : isCurrent
-                          ? "border-[#6B283A] bg-[#FBF6F0] ring-2 ring-[#E8C5CC]/70 shadow-xs"
+                          ? "border-[#642D3D] bg-[#FFF8F1] ring-2 ring-[#E8C4C5]/80"
                           : hasDigit
-                            ? "border-[#C9A97E] bg-[#FBF6F0]"
-                            : "border-[#E6D6CE] bg-[#FDFAF7]"
+                            ? "border-[#C6A36A] bg-[#FFF8F1]"
+                            : "border-[#DFCCC5] bg-[#FAF4EE]/70"
                   }`}
                 >
                   {hasDigit ? (
                     <span
-                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                        isSuccess ? "bg-[#C9A97E]" : "bg-[#6B283A]"
+                      className={`h-2.5 w-2.5 rounded-full transition-transform duration-150 scale-100 ${
+                        isSuccess ? "bg-[#C6A36A]" : "bg-[#642D3D]"
                       }`}
                     />
                   ) : (
-                    <span className="h-px w-3 bg-[#CDB9B2]" />
+                    <span className="h-[1.5px] w-3 rounded-full bg-[#C9B3AC]" />
                   )}
                 </div>
               );
             })}
           </div>
 
-          {/* Feedback line */}
-          <div className="h-6 mt-3 flex items-center justify-center">
+          {/* Feedback line (fixed height prevents layout shift) */}
+          <div className="relative z-10 min-h-[24px] mt-2.5 flex items-center justify-center px-1">
             {isError && (
-              <p className="font-sans text-xs text-[#A63A4E] font-medium">
+              <p role="alert" className="font-sans text-[11.5px] sm:text-xs text-[#A63A4E] font-medium">
                 {birthdayContent.entrance.errorMessage}
               </p>
             )}
             {isSuccess && (
-              <p className="font-display italic text-sm text-[#6B283A] font-medium">
+              <p role="status" className="font-display italic text-sm text-[#642D3D] font-medium">
                 {birthdayContent.entrance.successMessage}
               </p>
             )}
           </div>
 
-          {/* Sculptural Burgundy Unlock Button */}
+          {/* Primary Burgundy Invitation Button */}
           <button
             type="button"
             onClick={handleUnlockClick}
             disabled={isSuccess}
-            className="mt-1.5 w-full btn-editorial !py-3.5 disabled:opacity-75"
+            className="relative z-10 mt-1 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#642D3D] hover:bg-[#4F202E] text-[#FFF8F1] font-sans text-sm font-medium tracking-[0.04em] min-h-[46px] px-6 border border-[#C6A36A]/45 shadow-[0_12px_26px_-10px_rgba(100,45,61,0.48)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-75 cursor-pointer"
           >
-            <span>{isSuccess ? "Opening your film…" : birthdayContent.entrance.unlockButtonText}</span>
+            <span>{isSuccess ? "Opening your film…" : "Open Invitation"}</span>
+            {!isSuccess && <ArrowRight className="h-4 w-4" />}
           </button>
 
-          {/* Refined Hairline Numeric Keypad */}
-          <div className="mt-6 pt-5 border-t border-[#F0E5DE] grid grid-cols-3 gap-2 max-w-[266px] mx-auto">
+          {/* Refined Touch-Friendly Numeric Keypad */}
+          <div className="relative z-10 mt-5 pt-4 border-t border-[#EAE0D8] grid grid-cols-3 gap-2 max-w-[264px] mx-auto">
             {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
               <button
                 key={digit}
                 type="button"
                 onClick={() => handleDigit(digit)}
                 disabled={isSuccess}
-                className="h-11 rounded-xl bg-[#FBF6F0]/85 hover:bg-[#F3E4E6] border border-[#E8DAD3] text-[#2F2024] font-display font-medium text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
+                className="h-11.5 sm:h-12 rounded-lg bg-[#FFF8F1] hover:bg-[#F3DFE0] border border-[#E5D4CD] text-[#642D3D] font-display font-medium text-lg transition-all duration-150 active:scale-95 hover:border-[#C98791]/70 cursor-pointer flex items-center justify-center disabled:opacity-50"
               >
                 {digit}
               </button>
@@ -400,7 +411,7 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
               type="button"
               onClick={handleClear}
               disabled={isSuccess}
-              className="h-11 rounded-xl bg-white hover:bg-[#F7ECEB] border border-[#E8DAD3] text-[#6E555B] font-sans text-xs font-medium active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
+              className="h-11.5 sm:h-12 rounded-lg bg-white hover:bg-[#F7E8E8] border border-[#E5D4CD] text-[#80645D] hover:text-[#642D3D] font-sans text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-150 active:scale-95 cursor-pointer flex items-center justify-center disabled:opacity-50"
             >
               {birthdayContent.entrance.keypadClearText}
             </button>
@@ -408,7 +419,7 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
               type="button"
               onClick={() => handleDigit("0")}
               disabled={isSuccess}
-              className="h-11 rounded-xl bg-[#FBF6F0]/85 hover:bg-[#F3E4E6] border border-[#E8DAD3] text-[#2F2024] font-display font-medium text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
+              className="h-11.5 sm:h-12 rounded-lg bg-[#FFF8F1] hover:bg-[#F3DFE0] border border-[#E5D4CD] text-[#642D3D] font-display font-medium text-lg transition-all duration-150 active:scale-95 hover:border-[#C98791]/70 cursor-pointer flex items-center justify-center disabled:opacity-50"
             >
               0
             </button>
@@ -417,14 +428,14 @@ export function PinScreen({ onSuccess }: { onSuccess: () => void }) {
               onClick={handleBackspace}
               disabled={isSuccess}
               aria-label="Backspace"
-              className="h-11 rounded-xl bg-white hover:bg-[#F7ECEB] border border-[#E8DAD3] text-[#6E555B] font-sans text-sm font-medium active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
+              className="h-11.5 sm:h-12 rounded-lg bg-white hover:bg-[#F7E8E8] border border-[#E5D4CD] text-[#80645D] hover:text-[#642D3D] transition-all duration-150 active:scale-95 cursor-pointer flex items-center justify-center disabled:opacity-50"
             >
-              ⌫
+              <Delete className="h-4 w-4" />
             </button>
           </div>
 
-          <p className="mt-5 font-hand text-base text-[#8E5B66]">
-            for {birthdayContent.home.recipientName} · keepsake edition
+          <p className="relative z-10 mt-4 font-hand text-[17px] text-[#80645D]">
+            For {birthdayContent.home.recipientName} · Keepsake Edition 2026
           </p>
         </div>
       </div>

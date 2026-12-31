@@ -1,29 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { birthdayContent } from "@/data/birthdayContent";
-import { SharedDataProvider } from "@/lib/use-shared-data";
-import { SharedMessagesBoard } from "@/components/birthday/SharedMessagesBoard";
 import {
   Welcome,
   LittleNote,
-  Scrapbook,
   Timeline,
   ScrapbookNavbar,
 } from "@/components/birthday/sections-a";
 import {
   StickyNotes,
-  BirthdayLetter,
   SecretSurprise,
   FinalScene,
   MusicControl,
 } from "@/components/birthday/sections-b";
-import { ScrapbookPageDivider, ScissorsDivider, ConfettiShower } from "@/components/birthday/decor";
+import { ScrapbookPageDivider, ConfettiShower } from "@/components/birthday/decor";
 import { IntroCakeSurprise } from "@/components/birthday/IntroCakeSurprise";
 import { ChocolateHamper } from "@/components/birthday/ChocolateHamper";
 import {
   OpeningExperience,
   type OpeningStage,
 } from "@/components/birthday/OpeningExperience";
+import { isSiteUnlocked, setSiteUnlocked } from "@/lib/opening-state";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,16 +45,34 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [openingStage, setOpeningStage] = useState<OpeningStage>("pin");
+  const [openingStage, setOpeningStage] = useState<OpeningStage>(() =>
+    isSiteUnlocked() ? "revealed" : "pin",
+  );
   const [celebrated, setCelebrated] = useState(false);
   const [showChocolateHamper, setShowChocolateHamper] = useState(false);
   const [showIntroCake, setShowIntroCake] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
   const handleLock = () => {
+    setSiteUnlocked(false);
     setOpeningStage("pin");
     window.scrollTo({ top: 0 });
   };
+
+  const handleUnlockComplete = () => {
+    setSiteUnlocked(true);
+    setOpeningStage("revealed");
+  };
+
+  useEffect(() => {
+    if (openingStage !== "revealed") return;
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+  }, [openingStage]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,17 +100,18 @@ function Index() {
     }, 100);
   };
 
+  if (openingStage !== "revealed") {
+    return (
+      <OpeningExperience
+        stage={openingStage}
+        onStageChange={setOpeningStage}
+        onComplete={handleUnlockComplete}
+      />
+    );
+  }
+
   return (
-    <SharedDataProvider>
-      {/* PIN Screen (1126) -> Immediately Opens Main Landing Page */}
-      {openingStage !== "revealed" ? (
-        <OpeningExperience
-          stage={openingStage}
-          onStageChange={setOpeningStage}
-          onComplete={() => setOpeningStage("revealed")}
-        />
-      ) : (
-      /* Existing Landing Page and Scrapbook Sections - 100% Preserved */
+      /* Main Home Page — Memories (/memories) & Messages (/messages) are now independent pages */
       <main
         className="relative min-h-screen w-full overflow-x-hidden bg-[#FFF8F1] pt-16 text-[#4A2832] selection:bg-[#E8C4C5]/60 selection:text-[#4A2832]"
       >
@@ -120,47 +136,30 @@ function Index() {
           <IntroCakeSurprise onComplete={handleIntroCakeComplete} />
         )}
 
-        <ScrapbookPageDivider />
-
-        {/* 2. Chapter 2 – To My Fav Human */}
+        {/* 2. Opening Note – To My Fav Human (starts flush below hero torn burgundy edge) */}
         <LittleNote />
 
         <ScrapbookPageDivider />
 
-        {/* 3. Chapter 3 – Scrapbook of Memories */}
-        <Scrapbook />
-
-        <ScrapbookPageDivider />
-
-        {/* 3.5 Shared Birthday Wishes & Messages Guestbook */}
-        <SharedMessagesBoard />
-
-        <ScrapbookPageDivider />
-
-        {/* 4. Chapters of Our Friendship (Chapters 1–5) */}
+        {/* 3. Chapters of Our Friendship (Chapters 1–5) */}
         <Timeline />
 
         <ScrapbookPageDivider />
 
-        {/* 5. Reasons to Cherish (6 Interactive Flip Notes) */}
+        {/* 4. Reasons to Cherish (6 Interactive Flip Notes) */}
         <StickyNotes />
 
         <ScrapbookPageDivider />
 
-        {/* 6. A Birthday Letter Just for You (PIN 0226 protected) */}
-        <BirthdayLetter />
-
-        <ScrapbookPageDivider />
-
-        {/* 7. Close Your Eyes, Make a Wish (Cake & Fairy Angel) */}
+        {/* 5. Close Your Eyes, Make a Wish (Cake & Fairy Angel) */}
         <SecretSurprise />
 
         <ScrapbookPageDivider />
 
-        {/* 8. Happy Birthday Once Again (Finale: Surprise Gift Box with Memories) */}
+        {/* 6. Happy Birthday Once Again (Finale: Surprise Gift Box with Memories) */}
         <FinalScene />
 
-        {/* 10. Background Music (safe without 404s) */}
+        {/* Background Music (safe without 404s) */}
         <MusicControl />
 
         {/* Floating helper: Lock website */}
@@ -178,7 +177,5 @@ function Index() {
           </div>
         )}
       </main>
-      )}
-    </SharedDataProvider>
   );
 }

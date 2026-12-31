@@ -74,22 +74,25 @@ export function SharedMessagesBoard() {
   return (
     <section
       id="messages"
-      className="relative scroll-mt-16 overflow-x-clip bg-editorial-alabaster px-5 sm:px-8 py-18 sm:py-24"
+      className="relative scroll-mt-16 overflow-x-clip bg-[#FAF1EA] bg-silk-paper px-5 sm:px-8 py-14 sm:py-18"
     >
-      <div className="mx-auto max-w-4xl xl:max-w-5xl">
+      {/* Subtle guestbook folio border */}
+      <div className="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-[#C6A36A]/25" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto max-w-4xl xl:max-w-5xl">
         <SectionTitle
           eyebrow="shared guestbook"
-          title="Birthday Wishes & Notes"
-          subtitle="Leave a heartfelt note — both of us can read every message live from anywhere."
+          title="Birthday Wishes"
+          subtitle="Leave a heartfelt wish in the cream guestbook — both of us can read every message live from anywhere."
         />
 
-        {/* Refined Stationery Composer Card */}
-        <Reveal className="relative mx-auto max-w-2xl rounded-2xl border border-[#E5D6CE] bg-white p-6 sm:p-8 shadow-[0_18px_46px_-18px_rgba(47,32,36,0.14)] mb-12 text-[#2F2024]">
+        {/* Refined Cream Guestbook Composer Card */}
+        <Reveal className="relative mx-auto max-w-2xl rounded-2xl border border-[#E6D3CE] border-t-4 border-t-[#C98791] bg-[#FFF8F1] p-6 sm:p-8 shadow-[0_16px_42px_-18px_rgba(100,45,61,0.14)] mb-10 text-[#4A2832]">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label
                 htmlFor="guestbook-name"
-                className="block font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#6E555B] mb-1.5"
+                className="block font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#80645D] mb-1.5"
               >
                 Your Name
               </label>
@@ -104,14 +107,14 @@ export function SharedMessagesBoard() {
                 }}
                 disabled={isSubmitting}
                 placeholder="Write your name…"
-                className="w-full rounded-lg border border-[#E3D5CE] bg-[#FBF6F0]/60 px-4 py-2.5 font-sans text-sm text-[#2F2024] placeholder:text-[#A48F93] outline-none transition focus:border-[#6B283A] focus:bg-white focus:ring-2 focus:ring-[#E8C5CC]/50"
+                className="w-full rounded-lg border border-[#E3D0CA] bg-white/90 px-4 py-2.5 font-sans text-sm text-[#4A2832] placeholder:text-[#A8928C] outline-none transition focus:border-[#642D3D] focus:bg-white focus:ring-2 focus:ring-[#E8C4C5]/60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="guestbook-message"
-                className="block font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#6E555B] mb-1.5"
+                className="block font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#80645D] mb-1.5"
               >
                 Your Birthday Message
               </label>
@@ -125,19 +128,19 @@ export function SharedMessagesBoard() {
                   if (formError) setFormError(null);
                 }}
                 disabled={isSubmitting}
-                placeholder="Write a warm wish, favourite memory, or little note…"
-                className="w-full rounded-lg border border-[#E3D5CE] bg-[#FBF6F0]/60 px-4 py-2.5 font-hand text-xl text-[#2F2024] placeholder:text-[#A48F93] outline-none transition focus:border-[#6B283A] focus:bg-white focus:ring-2 focus:ring-[#E8C5CC]/50 resize-y"
+                placeholder="Write a warm wish, favourite memory, or heartfelt blessing…"
+                className="w-full rounded-lg border border-[#E3D0CA] bg-white/90 px-4 py-2.5 font-hand text-xl text-[#4A2832] placeholder:text-[#A8928C] outline-none transition focus:border-[#642D3D] focus:bg-white focus:ring-2 focus:ring-[#E8C4C5]/60 resize-y"
               />
             </div>
 
             {(formError || syncError) && (
-              <div className="rounded-lg border border-[#A63A4E]/30 bg-[#FCEEF1] px-3.5 py-2 text-xs text-[#8C283B] font-medium">
+              <div className="rounded-lg border border-[#A63A4E]/30 bg-[#FCEEF1] px-3.5 py-2 text-xs text-[#642D3D] font-medium">
                 {formError || syncError}
               </div>
             )}
 
             {successNote && (
-              <div className="rounded-lg border border-[#C9A97E]/45 bg-[#FBF6F0] px-3.5 py-2 text-xs text-[#4F2331] font-medium">
+              <div className="rounded-lg border border-[#C6A36A]/45 bg-[#F5ECE3] px-3.5 py-2 text-xs text-[#642D3D] font-medium">
                 {successNote}
               </div>
             )}
@@ -150,7 +153,7 @@ export function SharedMessagesBoard() {
                 className="btn-secondary !text-xs !py-2 !px-4 inline-flex items-center gap-1.5 disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-                <span>Refresh Notes</span>
+                <span>Refresh Wishes</span>
               </button>
 
               <button
@@ -174,22 +177,22 @@ export function SharedMessagesBoard() {
           </form>
 
           {storageMode === "local" && (
-            <p className="mt-4 text-center font-sans text-[11px] text-[#6E555B]">
+            <p className="mt-4 text-center font-sans text-[11px] text-[#80645D]">
               Local dev storage active (<code>.shared-data/</code>). Add <code>GITHUB_TOKEN</code> in Vercel to sync across devices online.
             </p>
           )}
         </Reveal>
 
-        {/* Messages Wall */}
+        {/* Blush Keepsake Message Cards Wall */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-8 text-[#6E555B] font-sans text-sm gap-2">
+          <div className="flex items-center justify-center py-8 text-[#80645D] font-sans text-sm gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>Loading shared messages…</span>
           </div>
         ) : messages.length === 0 ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-dashed border-[#DFCEC9] bg-white/75 p-8 text-center">
-            <p className="font-display italic text-xl text-[#4F2331]">
-              No notes pinned yet — leave the very first wish.
+          <div className="mx-auto max-w-md rounded-2xl border border-dashed border-[#C98791]/45 bg-[#F7E8E8]/70 p-8 text-center">
+            <p className="font-display italic text-xl text-[#642D3D]">
+              No wishes yet — leave the very first birthday message.
             </p>
           </div>
         ) : (
@@ -197,14 +200,14 @@ export function SharedMessagesBoard() {
             {messages.map((item) => (
               <article
                 key={item.id}
-                className="relative rounded-2xl border border-[#E6D8D3] bg-white p-6 shadow-[0_10px_28px_-14px_rgba(47,32,36,0.12)] text-[#2F2024] transition-transform duration-300 hover:-translate-y-0.5"
+                className="relative rounded-2xl border border-[#C98791]/35 bg-[#F7E6E7]/90 p-6 shadow-[0_10px_28px_-14px_rgba(100,45,61,0.16)] text-[#4A2832] transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <div className="flex items-start justify-between gap-2 mb-3 pb-2 border-b border-[#F2E9E4]">
+                <div className="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-[#C6A36A]/30">
                   <div>
-                    <h3 className="font-display italic font-medium text-lg text-[#6B283A]">
+                    <h3 className="font-display italic font-medium text-lg text-[#642D3D]">
                       {item.name}
                     </h3>
-                    <time className="block font-sans text-[11px] text-[#6E555B]">
+                    <time className="block font-sans text-[11px] text-[#80645D]">
                       {formatMessageDate(item.createdAt)}
                     </time>
                   </div>
@@ -213,7 +216,7 @@ export function SharedMessagesBoard() {
                     onClick={() => void handleDelete(item.id)}
                     disabled={deletingId === item.id}
                     aria-label={`Delete message from ${item.name}`}
-                    className="w-7 h-7 rounded-full hover:bg-[#F3E4E6] text-[#8E5B66] hover:text-[#6B283A] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-colors"
+                    className="w-7 h-7 rounded-full hover:bg-[#FFF8F1] text-[#80645D] hover:text-[#642D3D] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-colors"
                   >
                     {deletingId === item.id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -223,7 +226,7 @@ export function SharedMessagesBoard() {
                   </button>
                 </div>
 
-                <p className="font-hand text-xl sm:text-2xl text-[#2F2024] leading-snug whitespace-pre-wrap break-words">
+                <p className="font-hand text-xl sm:text-2xl text-[#4A2832] leading-snug whitespace-pre-wrap break-words">
                   {item.message}
                 </p>
               </article>

@@ -380,60 +380,17 @@ export function LittleNote() {
   const footerText = content.footerBanner || note.footerBanner;
 
   return (
-    <section id="world" className="scroll-mt-16 bg-editorial-rose relative px-4 sm:px-8 py-16 sm:py-24 overflow-hidden select-none">
-      {/* 0. Subtle Champagne Hairline Border & Soft Light Wash */}
-      <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
-      <div className="absolute top-1/4 left-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.55)_0%,transparent_70%)] blur-2xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(232,197,204,0.35)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+    <section id="world" className="scroll-mt-16 bg-editorial-rose bg-silk-paper relative px-4 sm:px-8 py-14 sm:py-18 overflow-hidden select-none">
+      {/* Subtle Champagne Hairline Border & Soft Paper Light */}
+      <div className="absolute inset-2.5 sm:inset-4 rounded-2xl border border-[#C6A36A]/28 pointer-events-none z-10" />
+      <div className="absolute top-1/4 left-1/4 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(255,248,241,0.55)_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
-      {/* 1. Small Elegant Hanging Hearts & Tiny Flowers in Corners (Replaced large bulky branches) */}
-      <DelicateHangingHeartsAndFlowers corner="top-left" />
-      <DelicateHangingHeartsAndFlowers corner="top-right" />
-
-      {/* Floating Blush Hearts, Petals & Sparkles for To My Fav Human */}
-      <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden select-none">
-        {/* Floating blush hearts */}
-        <div className="absolute left-[4%] top-[22%] text-[#E9A7B8]/75 font-hand text-2xl sm:text-3xl rotate-[-10deg] animate-float">♡</div>
-        <div className="absolute left-[8%] bottom-[20%] text-[#E9A7B8]/70 font-hand text-xl sm:text-2xl rotate-[12deg] animate-float" style={{ animationDelay: '1.7s' }}>♡</div>
-        <div className="absolute right-[6%] top-[30%] text-[#E9A7B8]/75 font-hand text-2xl sm:text-3xl rotate-[8deg] animate-float" style={{ animationDelay: '2.3s' }}>♡</div>
-        <div className="absolute right-[10%] bottom-[16%] text-[#E9A7B8]/70 font-hand text-xl sm:text-2xl rotate-[-8deg] animate-float" style={{ animationDelay: '0.9s' }}>♡</div>
-
-        {/* Golden Sparkles & Twinkles */}
-        <span className="absolute left-[12%] top-[16%] text-[#D6B16D] text-xs animate-twinkle">✦</span>
-        <span className="absolute right-[14%] top-[18%] text-[#D6B16D] text-xs animate-twinkle" style={{ animationDelay: '1.3s' }}>✦</span>
-        <span className="absolute left-[46%] top-[8%] text-[#FFD700] text-sm animate-twinkle">✨</span>
-        <span className="absolute right-[32%] bottom-[10%] text-[#FFD700] text-sm animate-twinkle" style={{ animationDelay: '1.9s' }}>✨</span>
-
-        {/* Drifting soft rose petals */}
-        <div className="absolute left-[18%] top-[14%] w-3 h-4 rounded-full bg-[#E88298]/55 rotate-45 blur-[0.2px] animate-float" style={{ animationDelay: '0.6s' }} />
-        <div className="absolute right-[22%] top-[26%] w-3.5 h-4.5 rounded-full bg-[#E88298]/50 -rotate-30 blur-[0.2px] animate-float" style={{ animationDelay: '2.1s' }} />
-        <div className="absolute left-[28%] bottom-[12%] w-3 h-4 rounded-full bg-[#E88298]/50 rotate-12 blur-[0.2px]" />
+      {/* Tasteful botanical corner flourishes (hidden on narrow phones so text stays crisp) */}
+      <div className="pointer-events-none hidden sm:block absolute top-4 left-4 sm:top-6 sm:left-8 z-10 opacity-75">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
-
-      {/* 2. Soft Handcrafted Heart Doodles across the page */}
-      {/* Top Center: Swirl Heart Doodle */}
-      <div className="pointer-events-none absolute top-6 sm:top-10 left-[48%] -translate-x-1/2 z-10 select-none">
-        <ScrapbookHeartDoodle variant="swirl" className="w-24 sm:w-32 text-rose/65" />
-      </div>
-
-      {/* Mid Left: Double Heart Doodle beside notebook paper */}
-      <div className="pointer-events-none absolute left-4 sm:left-8 lg:left-14 top-[42%] z-10 select-none hidden sm:block">
-        <ScrapbookHeartDoodle variant="double" className="w-10 sm:w-12 h-10 sm:h-12 text-rose/60 rotate-6" />
-      </div>
-
-      {/* Top Right: Sparkle Heart Doodle above Polaroid */}
-      <div className="pointer-events-none absolute right-8 sm:right-16 lg:right-24 top-[14%] z-10 select-none hidden sm:block">
-        <ScrapbookHeartDoodle variant="sparkle" className="w-10 sm:w-12 h-10 sm:h-12 text-rose/60 -rotate-8" />
-      </div>
-
-      {/* Between Letter & Polaroid: Delicate Curving Arrow Doodle */}
-      <div className="pointer-events-none absolute left-[52%] lg:left-[54%] top-[28%] z-10 select-none hidden lg:block">
-        <ScrapbookHeartDoodle variant="arrow" className="w-20 xl:w-24 text-rose/55 rotate-12" />
-      </div>
-
-      {/* Bottom-Right Dog Paw Prints */}
-      <div className="pointer-events-none absolute bottom-8 right-12 z-10 select-none hidden sm:block opacity-65">
-        <DogPawTrailFloor />
+      <div className="pointer-events-none hidden sm:block absolute top-4 right-4 sm:top-6 sm:right-8 z-10 opacity-75 -scale-x-100">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
 
       {/* Main Scrapbook Two-Column Grid */}
@@ -464,9 +421,8 @@ export function LittleNote() {
               </div>
 
               {/* Chapter Zero Eyebrow */}
-              <div className="flex items-center gap-1.5 text-[#9B2C47] font-hand text-xl sm:text-2xl tracking-wide">
+              <div className="flex items-center gap-2 text-[#642D3D] font-hand text-xl sm:text-2xl tracking-wide">
                 <span>{content.eyebrow}</span>
-                <span className="text-sm">♡</span>
               </div>
 
               {/* Main Title with soft brush highlight */}
@@ -533,9 +489,8 @@ export function LittleNote() {
             </div>
 
             {/* Caption */}
-            <figcaption className="mt-3 text-center font-hand text-2xl sm:text-3xl text-[#4A0E17] leading-snug flex items-center justify-center gap-1.5">
-              <span>{photoCaption}</span>
-              <span className="text-[#C43855] text-lg">♡</span>
+            <figcaption className="mt-3 text-center font-hand text-2xl sm:text-3xl text-[#642D3D] leading-snug">
+              {photoCaption}
             </figcaption>
 
             {/* Refined Floral Sprig on Bottom-Right Corner */}
@@ -659,7 +614,7 @@ export function Scrapbook() {
   }, [activePhoto, step]);
 
   return (
-    <section id="scrapbook" className="relative scroll-mt-16 overflow-x-clip bg-editorial-blush px-4 sm:px-8 pt-14 pb-18 sm:pt-18 sm:pb-24">
+    <section id="scrapbook" className="relative scroll-mt-16 overflow-x-clip bg-[#F1DFE0]/65 bg-silk-paper px-4 sm:px-8 py-14 sm:py-18">
       <SectionTitle
         eyebrow="pinned with love"
         title="Our Scrapbook of Memories"
@@ -709,27 +664,25 @@ export function Scrapbook() {
         </p>
       )}
 
-      {/* Balanced Warm Ivory Album Frame */}
-      <div className="relative mx-auto max-w-4xl xl:max-w-5xl rounded-2xl bg-white/88 border border-[#E5D6CE] shadow-[0_20px_54px_-18px_rgba(47,32,36,0.14)] p-5 sm:p-8 md:p-10">
+      {/* Refined Ivory Photo-Album Spread */}
+      <div className="relative mx-auto max-w-4xl xl:max-w-5xl rounded-2xl bg-[#FFF8F1] border border-[#C6A36A]/40 shadow-[0_22px_56px_-18px_rgba(100,45,61,0.16)] p-5 sm:p-8 md:p-10">
+        {/* Inner Champagne Hairline Mat */}
+        <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#E8C4C5]/60" aria-hidden="true" />
         {/* Album Center Spine */}
-        <div className="hidden md:block absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#E5D6CE] to-transparent pointer-events-none" />
+        <div className="hidden md:block absolute top-8 bottom-8 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#C6A36A]/35 to-transparent pointer-events-none" />
 
-        {/* Decorative album corners & washi tape */}
-        <div className="absolute -top-3 left-8 rotate-[-6deg] pointer-events-none z-10">
-          <GinghamWashiTape variant="blush" className="w-20 h-5 opacity-85" />
+        {/* Subtle corner washi accents */}
+        <div className="hidden sm:block absolute -top-2.5 left-10 -rotate-3 pointer-events-none z-10">
+          <GinghamWashiTape variant="blush" className="w-18 h-4.5 opacity-80" />
         </div>
-        <div className="absolute -top-3 right-8 rotate-[6deg] pointer-events-none z-10">
-          <GinghamWashiTape variant="gold" className="w-20 h-5 opacity-85" />
+        <div className="hidden sm:block absolute -top-2.5 right-10 rotate-3 pointer-events-none z-10">
+          <GinghamWashiTape variant="gold" className="w-18 h-4.5 opacity-80" />
         </div>
-        <div className="absolute top-3 left-4 text-[#E9A7B8] text-sm pointer-events-none font-hand select-none">♡</div>
-        <div className="absolute top-3 right-4 text-[#E9A7B8] text-sm pointer-events-none font-hand select-none">♡</div>
-        <div className="absolute bottom-3 left-6 text-[#D6B16D] text-xs pointer-events-none select-none">✨</div>
-        <div className="absolute bottom-3 right-6 text-[#D6B16D] text-xs pointer-events-none select-none">✨</div>
 
         {/* Polaroid Memory Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 items-start">
           {displayItems.map((item, index) => {
-            const tiltClass = SPAN_CLASSES[index % SPAN_CLASSES.length];
+            const tiltClass = index % 2 === 0 ? "sm:-rotate-1 sm:hover:rotate-0" : "sm:rotate-1 sm:hover:rotate-0";
             const isAddCard = item.src === null;
             return (
               <Reveal
@@ -976,7 +929,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapters"
-        className="relative scroll-mt-16 w-full px-4 sm:px-8 py-16 sm:py-24 bg-editorial-champagne text-center select-none overflow-hidden"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 py-12 sm:py-16 bg-editorial-champagne text-center select-none overflow-hidden"
       >
         <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.65)_0%,transparent_70%)] blur-2xl pointer-events-none" />
@@ -1014,7 +967,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-1"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-rose overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-rose overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1092,7 +1045,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-2"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-ivory overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-ivory overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1122,12 +1075,11 @@ export function Timeline() {
                     {ch2?.text}
                   </p>
 
-                  {/* Laughing Doodle Stars */}
-                  <div className="flex items-center gap-3 text-[#B83855] text-2xl mb-6 select-none" aria-hidden="true">
-                    <span>✨</span>
-                    <span>😂</span>
-                    <span>♡</span>
-                    <span>✨</span>
+                  {/* Subtle Storybook Flourish */}
+                  <div className="flex items-center gap-3 text-[#C6A36A] mb-6 select-none" aria-hidden="true">
+                    <span className="h-px w-8 bg-[#C6A36A]/55" />
+                    <span className="text-xs tracking-[0.35em]">✦</span>
+                    <span className="font-hand text-base text-[#80645D]">pure joy &amp; laughter</span>
                   </div>
 
                   {/* Scroll to next chapter button */}
@@ -1169,7 +1121,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-3"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-blush overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-blush overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1216,10 +1168,10 @@ export function Timeline() {
                     {ch3?.text}
                   </p>
 
-                  {/* Mini Map & Compass Icon Doodles */}
-                  <div className="flex items-center gap-4 text-[#7B1832]/80 mb-6">
-                    <span className="text-xl">✈️</span>
-                    <span className="font-hand text-lg italic">boarding pass to anywhere with you</span>
+                  {/* Refined Adventure Flourish */}
+                  <div className="flex items-center gap-3 text-[#642D3D]/80 mb-6">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C6A36A]" />
+                    <span className="font-hand text-lg italic text-[#80645D]">boarding pass to anywhere with you</span>
                   </div>
 
                   {/* Scroll to next chapter button */}
@@ -1243,7 +1195,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-4"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-alabaster overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-alabaster overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1251,9 +1203,9 @@ export function Timeline() {
               <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.1fr] gap-8 lg:gap-14 items-center">
                 {/* Left: Chapter Content */}
                 <div className="relative flex flex-col items-start select-text order-2 lg:order-1">
-                  {/* Flying Bats Accent */}
-                  <div className="absolute -top-4 right-2 z-20 pointer-events-none select-none">
-                    <FlyingBatDoodles className="w-16 sm:w-20 h-auto" />
+                  {/* Subtle Corner Flourish */}
+                  <div className="absolute -top-2 right-2 z-20 pointer-events-none select-none text-[#C6A36A]/70 text-sm tracking-[0.25em]">
+                    ✦
                   </div>
 
                   {/* Chapter Badge */}
@@ -1273,12 +1225,11 @@ export function Timeline() {
                     {ch4?.text}
                   </p>
 
-                  {/* Pumpkin Doodles */}
-                  <div className="flex items-center gap-3 text-2xl mb-6 select-none" aria-hidden="true">
-                    <span>🎃</span>
-                    <span>✨</span>
-                    <span>👻</span>
-                    <span>🏮</span>
+                  {/* Warm Storybook Flourish */}
+                  <div className="flex items-center gap-3 text-[#C6A36A] mb-6 select-none" aria-hidden="true">
+                    <span className="h-px w-8 bg-[#C6A36A]/55" />
+                    <span className="text-xs tracking-[0.35em]">✦</span>
+                    <span className="font-hand text-base text-[#80645D]">quiet moments &amp; warm evenings</span>
                   </div>
 
                   {/* Scroll to next chapter button */}
@@ -1320,7 +1271,7 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapter-5"
-        className="relative scroll-mt-16 w-full min-h-[580px] px-4 sm:px-8 md:px-14 py-14 sm:py-20 bg-editorial-champagne overflow-hidden select-none flex items-center"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-champagne overflow-hidden select-none flex items-center"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
           <Reveal>
@@ -1341,11 +1292,9 @@ export function Timeline() {
                     <figcaption className="mt-3 text-center font-hand text-xl sm:text-2xl text-[#7B1832] leading-snug">
                       {ch5?.note || "always there for each other ♡"}
                     </figcaption>
-                    {/* Retro Headphones Icon */}
-                    <div className="absolute -bottom-4 -left-3 z-30 drop-shadow-md">
-                      <svg viewBox="0 0 48 48" className="w-12 h-12 fill-[#A82845]">
-                        <path d="M12 24 C12 14, 20 8, 28 8 C36 8, 44 14, 44 24 L44 34 A4 4 0 0 1 40 38 L36 38 A4 4 0 0 1 32 34 L32 26 A4 4 0 0 1 36 22 L40 22 C40 16, 34 12, 28 12 C22 12, 16 16, 16 22 L20 22 A4 4 0 0 1 24 26 L24 34 A4 4 0 0 1 20 38 L16 38 A4 4 0 0 1 12 34 Z" />
-                      </svg>
+                    {/* Minimal Storybook Keepsake Accent */}
+                    <div className="absolute -bottom-3 -left-3 z-30 h-7 w-7 rounded-full bg-[#642D3D] border-2 border-[#FFF8F1] text-[#C6A36A] flex items-center justify-center text-xs shadow-sm" aria-hidden="true">
+                      ✦
                     </div>
                   </figure>
                 </div>
@@ -1396,20 +1345,17 @@ export function Timeline() {
       ───────────────────────────────────────────────────────────── */}
       <section
         id="chapters-closing"
-        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-18 sm:py-24 bg-editorial-ivory overflow-hidden select-none"
+        className="relative scroll-mt-16 w-full px-4 sm:px-8 md:px-14 py-10 sm:py-14 bg-editorial-ivory overflow-hidden select-none"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1280px]">
           <Reveal>
-            {/* Lying German Shepherd Dog resting head on paws */}
-            <div className="flex justify-end pr-4 sm:pr-14 md:pr-24 -mb-10 sm:-mb-14 z-30 relative select-none pointer-events-none">
-              <div className="relative">
-                <span className="absolute -top-3 -left-3 text-[#E0284F] text-2xl font-bold animate-pulse">
-                  ♡
-                </span>
+            {/* Framed German Shepherd Cameo resting cleanly above banner */}
+            <div className="flex justify-end pr-4 sm:pr-12 md:pr-16 -mb-8 sm:-mb-10 z-30 relative select-none pointer-events-none">
+              <div className="overflow-hidden rounded-2xl border-2 border-[#FFF8F1] bg-[#FFF8F1] shadow-[0_12px_28px_-10px_rgba(100,45,61,0.28)] ring-1 ring-[#C6A36A]/45">
                 <img
                   src="/images/placeholders/german-shepherd-lying.png"
                   alt="Sweet German Shepherd friend"
-                  className="w-52 sm:w-68 md:w-80 h-auto object-contain drop-shadow-md"
+                  className="w-40 sm:w-52 md:w-60 h-auto object-cover"
                 />
               </div>
             </div>
@@ -1421,13 +1367,9 @@ export function Timeline() {
                 <SatinRibbonBowWithJewel className="w-28 sm:w-36 h-auto" />
               </div>
 
-              {/* Left Corner Illustration: Books Stack + Glowing Lantern + Film Strip */}
-              <div className="hidden md:block absolute -bottom-5 -left-6 z-30 pointer-events-none select-none">
-                <img
-                  src="/images/placeholders/timeline-books-lantern.png"
-                  alt="Vintage leather books with glowing fairy lantern and film reel"
-                  className="w-44 lg:w-52 h-auto object-contain drop-shadow-md"
-                />
+              {/* Subtle bottom left floral accent replacing boxy cutout */}
+              <div className="hidden md:block absolute bottom-4 left-5 z-20 pointer-events-none select-none opacity-75">
+                <PolaroidFlowerSprig className="w-20 h-auto -rotate-12" />
               </div>
 
               {/* Banner Heading */}

@@ -7,7 +7,6 @@ import {
   surprise,
   letter,
   finale,
-  littleSurprises,
   interactiveNotes,
   MUSIC_SRC,
   FRIEND_NAME,
@@ -31,12 +30,7 @@ import {
   FairyAngel,
   GlowingHeartArch,
   WoodenClothespin,
-  HeartLockBadge,
-  FeatherQuillPen,
   PinkWaxSeal,
-  SpecialEditionStamp,
-  EnvelopeWithHeartSeal,
-  CherryBlossomSprigBottomNote,
   PolaroidFlowerSprig,
 } from "./decor";
 import { ALittleMoreLoveExperience } from "./ALittleMoreLoveExperience";
@@ -74,52 +68,22 @@ export function StickyNotes() {
   const reasonsData = birthdayContent.reasons.notes;
 
   return (
-    <section id="reasons" className="relative scroll-mt-16 px-4 sm:px-8 md:px-12 py-18 sm:py-26 bg-editorial-blush overflow-hidden min-h-screen select-none">
-      <div className="absolute inset-2 sm:inset-4 rounded-2xl border border-[#C9A97E]/25 pointer-events-none z-10" />
-      <div className="pointer-events-none absolute inset-0 z-5 overflow-hidden select-none">
-        <div className="absolute top-1/4 left-1/3 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(255,251,247,0.55)_0%,transparent_70%)] blur-2xl" />
+    <section id="reasons" className="relative scroll-mt-16 px-4 sm:px-8 md:px-12 py-14 sm:py-18 bg-[#F4E6E6] bg-silk-paper overflow-hidden select-none">
+      {/* Subtle Champagne Hairline Border */}
+      <div className="absolute inset-2.5 sm:inset-4 rounded-2xl border border-[#C6A36A]/28 pointer-events-none z-10" />
+
+      {/* Subtle Corner Botanical Sprigs (hidden on phones so headings never collide) */}
+      <div className="hidden sm:block absolute top-4 left-4 sm:top-6 sm:left-8 pointer-events-none z-10 opacity-75">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
-
-      {/* Top-Left Delicate Corner Floral Sprig (Replaced bulky oversized branch) */}
-      <div className="absolute top-2 left-2 sm:top-4 sm:left-6 pointer-events-none z-20">
-        <div className="relative">
-          <PolaroidFlowerSprig className="w-16 sm:w-24 h-auto opacity-80 drop-shadow-xs" />
-          <span className="absolute -top-1 -right-1 text-[#D6B16D] text-xs animate-twinkle">✦</span>
-        </div>
-      </div>
-
-      {/* Top-Right: Hanging Glowing Lantern Accent */}
-      <div className="absolute top-4 right-4 sm:top-6 sm:right-10 z-20 pointer-events-none select-none">
-        <img
-          src="/images/placeholders/panel4-lantern.png"
-          alt="Hanging vintage glowing lantern"
-          className="w-14 sm:w-20 h-auto drop-shadow-md animate-pulse"
-        />
-      </div>
-
-      {/* Ambient Floating Elements: Soft Hearts, Drifting Petals & Golden Sparkles */}
-      <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden select-none">
-        <div className="absolute left-[3%] top-[35%] text-[#E9A7B8]/70 font-hand text-2xl -rotate-12 animate-float">♡</div>
-        <div className="absolute right-[4%] top-[25%] text-[#E9A7B8]/70 font-hand text-2xl rotate-12 animate-float" style={{ animationDelay: "1.2s" }}>♡</div>
-        <div className="absolute left-[5%] bottom-[20%] text-[#E9A7B8]/60 font-hand text-xl rotate-6">♡</div>
-        <div className="absolute right-[6%] bottom-[25%] text-[#E9A7B8]/60 font-hand text-xl -rotate-10">♡</div>
-        
-        {/* Soft Drifting Pink Petals */}
-        <div className="absolute left-[14%] top-[12%] w-3 h-4 rounded-full bg-[#E88298]/55 rotate-45 blur-[0.2px] animate-float" />
-        <div className="absolute right-[16%] top-[38%] w-3.5 h-4.5 rounded-full bg-[#E88298]/50 -rotate-30 blur-[0.2px] animate-float" style={{ animationDelay: "1.8s" }} />
-        <div className="absolute left-[24%] bottom-[15%] w-3 h-4 rounded-full bg-[#E88298]/50 rotate-12 blur-[0.2px]" />
-
-        {/* Golden sparkles */}
-        <span className="absolute left-[8%] top-[15%] text-[#D6B16D] text-xs animate-twinkle">✦</span>
-        <span className="absolute right-[12%] top-[18%] text-[#D6B16D] text-xs animate-twinkle" style={{ animationDelay: "1.5s" }}>✦</span>
-        <span className="absolute left-[38%] top-[8%] text-[#D6B16D] text-[10px] animate-twinkle" style={{ animationDelay: "0.8s" }}>✨</span>
-        <span className="absolute right-[38%] top-[8%] text-[#D6B16D] text-[10px] animate-twinkle" style={{ animationDelay: "2.2s" }}>✨</span>
+      <div className="hidden sm:block absolute top-4 right-4 sm:top-6 sm:right-8 pointer-events-none z-10 opacity-75 -scale-x-100">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
 
       {/* Section Container */}
       <div className="relative z-20 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px]">
         {/* Section Header: Title & Subtitle Banner */}
-        <Reveal className="text-center mb-12 sm:mb-16">
+        <Reveal className="text-center mb-8 sm:mb-10">
           <div className="flex flex-col items-center justify-center">
             <div className="inline-flex items-center justify-center gap-3">
               <span className="text-[#C9A97E] text-xl font-normal">✦</span>
@@ -159,9 +123,8 @@ export function StickyNotes() {
                 >
                   {/* 3D Flip Card Container */}
                   <div
-                    className={`relative w-full h-full min-h-[350px] sm:min-h-[375px] transition-transform duration-700 [transform-style:preserve-3d] ${
-                      isOpen ? "[transform:rotateY(180deg)]" : "group-hover:-translate-y-2 group-hover:shadow-lg"
-                    }`}
+                    className={`relative w-full h-full min-h-[350px] sm:min-h-[375px] transition-transform duration-700 [transform-style:preserve-3d] ${isOpen ? "[transform:rotateY(180deg)]" : "group-hover:-translate-y-2 group-hover:shadow-lg"
+                      }`}
                   >
                     {/* ─────────────────────────────────────────────────────────────
                         FRONT OF NOTE (Coordinated Romantic Scrapbook Cards)
@@ -169,7 +132,7 @@ export function StickyNotes() {
                     <div className="absolute inset-0 w-full h-full [backface-visibility:hidden]">
                       {/* 1. Heart Note: "Your Laugh ♡" */}
                       {note.type === "heart" && (
-                        <div className="relative w-full h-full p-6 sm:p-7 pt-9 rounded-[32px] bg-gradient-to-br from-[#FFF8F1] via-[#F6E6DF] to-[#F2DFE4] border border-dashed border-[#B66D83]/60 shadow-[0_14px_34px_rgba(12,3,8,0.36)] flex flex-col items-center justify-between text-center overflow-hidden">
+                        <div className="relative w-full h-full p-6 sm:p-7 pt-9 rounded-[28px] bg-gradient-to-br from-[#FFF8F1] via-[#F7E8E8] to-[#F1DCE0] border border-[#C98791]/45 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.16)] flex flex-col items-center justify-between text-center overflow-hidden">
                           {/* Top Washi Tape & Bow */}
                           <GinghamWashiTape variant="pink" className="-top-3 left-1/2 -translate-x-1/2 w-26 h-6 z-20" />
                           <div className="absolute top-1 left-1/2 -translate-x-1/2 z-25 pointer-events-none">
@@ -208,7 +171,7 @@ export function StickyNotes() {
                       {/* 2. Spiral Notebook: "Your Kindness ♡" */}
                       {note.type === "spiral" && (
                         <div
-                          className="relative w-full h-full p-6 sm:p-7 pt-5 rounded-xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E6] to-[#F5E6CD] border-2 border-[#E2C792] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-start justify-between overflow-hidden"
+                          className="relative w-full h-full p-6 sm:p-7 pt-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF1EA] to-[#F4E6DA] border border-[#C6A36A]/55 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.14)] flex flex-col items-start justify-between overflow-hidden"
                           style={{
                             backgroundImage:
                               "repeating-linear-gradient(transparent, transparent 1.95rem, rgba(226, 140, 160, 0.16) 1.95rem, rgba(226, 140, 160, 0.16) 2.02rem)",
@@ -242,7 +205,7 @@ export function StickyNotes() {
 
                       {/* 3. Folded Envelope Note: "Our Inside Jokes ♡" */}
                       {note.type === "envelope" && (
-                        <div className="relative w-full h-full p-6 sm:p-7 pt-12 rounded-2xl bg-gradient-to-br from-[#FFF8F2] via-[#FDEFE6] to-[#FCE3D2] border-2 border-[#E9A7B8] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-center justify-between text-center overflow-hidden">
+                        <div className="relative w-full h-full p-6 sm:p-7 pt-12 rounded-2xl bg-gradient-to-br from-[#FFF8F1] via-[#F9ECEA] to-[#F1DFE0] border border-[#C98791]/50 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.14)] flex flex-col items-center justify-between text-center overflow-hidden">
                           <GinghamWashiTape variant="pink" className="-top-3 left-6 w-22 h-5.5 z-20" />
                           {/* Folded Envelope Flap with Heart Wax Seal */}
                           <div className="absolute top-0 inset-x-0 h-10 bg-[#F6E6DF] border-b border-[#B66D83]/45 rounded-t-2xl flex items-center justify-center pointer-events-none">
@@ -273,7 +236,7 @@ export function StickyNotes() {
 
                       {/* 4. Framed Polaroid: "Dog Mom Energy ♡" */}
                       {note.type === "dog" && (
-                        <div className="relative w-full h-full p-5 sm:p-6 pb-5 rounded-xl bg-gradient-to-br from-[#FFF2F5] via-[#FCDDE6] to-[#FBCFDA] border-2 border-[#EAA0B2] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-start justify-between overflow-hidden">
+                        <div className="relative w-full h-full p-5 sm:p-6 pb-5 rounded-2xl bg-gradient-to-br from-[#FFF8F1] via-[#F7E8E8] to-[#EFE0E2] border border-[#C98791]/45 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.14)] flex flex-col items-start justify-between overflow-hidden">
                           <GinghamWashiTape variant="pink" className="-bottom-3 right-6 w-24 h-5.5 z-20" />
 
                           {/* Decorative paw prints near Dog Mom card */}
@@ -327,7 +290,7 @@ export function StickyNotes() {
                       {/* 5. Torn Parchment with Latte: "The Ordinary Days ♡" */}
                       {note.type === "latte" && (
                         <div
-                          className="torn-notebook relative w-full h-full p-6 sm:p-7 pt-7 rounded-xl bg-gradient-to-br from-[#FFF9F5] via-[#FAF0E6] to-[#F5E4D4] border-2 border-[#D6B16D]/60 shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-start justify-between overflow-hidden"
+                          className="torn-notebook relative w-full h-full p-6 sm:p-7 pt-7 rounded-2xl bg-gradient-to-br from-[#FFF8F1] via-[#FAF1EA] to-[#F4E6DA] border border-[#C6A36A]/50 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.14)] flex flex-col items-start justify-between overflow-hidden"
                           style={{
                             backgroundImage:
                               "repeating-linear-gradient(transparent, transparent 1.95rem, rgba(226, 140, 160, 0.14) 1.95rem, rgba(226, 140, 160, 0.14) 2.02rem)",
@@ -362,9 +325,9 @@ export function StickyNotes() {
                         </div>
                       )}
 
-                      {/* 6. Scalloped Cloud / Stamp: "All the Little Things ♡" */}
+                      {/* 6. Scalloped Keepsake: "All the Little Things ♡" */}
                       {note.type === "cloud" && (
-                        <div className="relative w-full h-full p-6 sm:p-7 pt-7 rounded-[32px] bg-gradient-to-br from-[#FAF2F8] via-[#F6E1F0] to-[#F0D0E8] border-2 border-dashed border-[#D29BC3] shadow-[0_8px_24px_rgba(74,18,31,0.08)] flex flex-col items-start justify-between overflow-hidden">
+                        <div className="relative w-full h-full p-6 sm:p-7 pt-7 rounded-[28px] bg-gradient-to-br from-[#FFF8F1] via-[#F6E8E8] to-[#EEDCDD] border border-dashed border-[#C98791]/55 shadow-[0_14px_32px_-12px_rgba(100,45,61,0.14)] flex flex-col items-start justify-between overflow-hidden">
                           <GinghamWashiTape variant="pink" className="-top-3 right-6 w-24 h-5.5 z-20" />
                           <div className="absolute top-4 right-4 z-20 pointer-events-none select-none">
                             <CrescentMoonStars className="w-10 h-10" />
@@ -422,514 +385,18 @@ export function StickyNotes() {
           })}
         </div>
 
-        {/* Bottom Keepsakes Bar */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 sm:pt-10 border-t border-[#DFCEC9] mt-12 sm:mt-16">
-          <div className="flex items-center gap-2 text-[#6B283A] font-hand text-lg sm:text-xl select-none">
-            <span className="text-[#C9A97E]">✦</span>
+        {/* Bottom Keepsakes Bar (clean typographic signature, no cropped image box) */}
+        <div className="relative z-20 flex items-center justify-center gap-3 pt-8 border-t border-[#C6A36A]/35 mt-10 sm:mt-12">
+          <span className="h-px w-10 bg-[#C6A36A]/55" />
+          <div className="flex items-center gap-2 text-[#642D3D] font-hand text-xl sm:text-2xl select-none">
             <span>{birthdayContent.reasons.bottomBarText}</span>
-            <span className="text-[#C9A97E]">✦</span>
           </div>
-
-          {/* Vintage Camera sitting on Antique Books with Flowers on Right */}
-          <div className="pointer-events-none select-none max-w-[180px] sm:max-w-[240px] sm:ml-auto">
-            <img
-              src="/images/placeholders/panel2-camera-books.png"
-              alt="Antique books with pressed flower blooms"
-              className="w-full h-auto drop-shadow-md"
-            />
-          </div>
+          <span className="h-px w-10 bg-[#C6A36A]/55" />
         </div>
       </div>
     </section>
   );
 }
-
-/* ─────────────────────────────────────────────────────────────
-   6. LITTLE SURPRISES (Mini Envelope + Secret Memory Card)
-───────────────────────────────────────────────────────────── */
-export function LittleSurprises() {
-  const [envelopeOpen, setEnvelopeOpen] = useState(false);
-  const [cardFlipped, setCardFlipped] = useState(false);
-
-  return (
-    <section className="relative bg-burgundy-section px-6 py-24 sm:py-32">
-      <SectionTitle
-        eyebrow="hidden gems ♡"
-        title="A Few Little Surprises"
-        subtitle="Unfold the tiny envelope and flip the memory card to reveal private notes."
-      />
-
-      <div className="mx-auto grid max-w-4xl items-start gap-12 sm:grid-cols-2 sm:gap-16">
-        {/* Interactive Mini Envelope */}
-        <Reveal className="mx-auto w-full max-w-xs -rotate-2">
-          <div className="relative aspect-[4/3] w-full [perspective:900px]">
-            <button
-              onClick={() => setEnvelopeOpen((prev) => !prev)}
-              aria-expanded={envelopeOpen}
-              aria-label={envelopeOpen ? "Close secret note" : "Open secret note"}
-              className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-rose cursor-pointer"
-            >
-              {/* Paper pulling out */}
-              <div
-                className={`stationery shadow-paper absolute inset-x-4 top-2 flex h-[86%] items-center justify-center rounded-xs p-5 text-center transition-transform duration-700 ${
-                  envelopeOpen ? "-translate-y-[42%]" : "translate-y-0"
-                }`}
-              >
-                <p className="font-hand text-2xl leading-snug text-sepia">
-                  {littleSurprises.envelopeNote}
-                </p>
-              </div>
-
-              {/* Envelope Body */}
-              <div
-                className="absolute inset-0 z-10 rounded-md bg-blush shadow-lift"
-                style={{
-                  clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)",
-                }}
-              />
-
-              {/* Flap */}
-              <div
-                className="absolute inset-x-0 top-0 h-[58%] origin-top bg-rose/75 transition-transform duration-500 rounded-t-md"
-                style={{
-                  clipPath: "polygon(0 0, 100% 0, 50% 100%)",
-                  transform: envelopeOpen ? "rotateX(180deg)" : "none",
-                  zIndex: envelopeOpen ? 0 : 20,
-                }}
-              />
-
-              {/* Label */}
-              <span className="absolute bottom-3 left-4 z-30 font-hand text-xl text-sepia">
-                {envelopeOpen ? "tap to close ✕" : littleSurprises.envelopeLabel}
-              </span>
-            </button>
-          </div>
-        </Reveal>
-
-        {/* Flip Memory Card */}
-        <Reveal delay={150} className="mx-auto w-full max-w-xs rotate-2">
-          <div className="relative aspect-[4/5] w-full [perspective:1000px]">
-            <button
-              onClick={() => setCardFlipped((prev) => !prev)}
-              aria-pressed={cardFlipped}
-              aria-label={cardFlipped ? littleSurprises.cardBack : "Flip secret card"}
-              className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-rose cursor-pointer"
-            >
-              <WashiTape variant="gold" className="-top-3 left-1/2 -translate-x-1/2" />
-
-              <div
-                className={`relative block h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
-                  cardFlipped ? "[transform:rotateY(180deg)]" : ""
-                }`}
-              >
-                {/* Front: Polaroid */}
-                <div className="polaroid absolute inset-0 flex flex-col [backface-visibility:hidden]">
-                  <img
-                    src={littleSurprises.cardPhoto}
-                    alt=""
-                    loading="lazy"
-                    className="min-h-0 w-full flex-1 object-cover rounded-xs"
-                  />
-                  <span className="mt-2 text-center font-hand text-xl text-sepia">
-                    {littleSurprises.cardFront} ↻
-                  </span>
-                </div>
-
-                {/* Back: Secret Message */}
-                <div className="stationery shadow-paper absolute inset-0 flex flex-col items-center justify-center p-8 text-center [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xs">
-                  <p className="font-hand text-2xl sm:text-3xl leading-snug text-sepia">
-                    {littleSurprises.cardBack}
-                  </p>
-                  <p className="mt-4 font-sans text-xs italic text-sepia-muted">
-                    ✎ [Edit inside joke in src/content/birthday.ts]
-                  </p>
-                  <Sparkle className="absolute right-4 top-4 h-5 w-5 text-gold/70" />
-                </div>
-              </div>
-            </button>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   7. PERSONAL LETTER SECTION (Interactive 3D Envelope Reveal)
-───────────────────────────────────────────────────────────── */
-/* ─────────────────────────────────────────────────────────────
-   6. A BIRTHDAY LETTER JUST FOR YOU (Independent PIN: 0226)
-   - Appears immediately AFTER Reasons to Cherish
-   - 4-digit PIN screen:
-     - Heading: "A Birthday Letter Just for You ♡"
-     - Correct PIN: 0226 (strictly preserving leading zero)
-     - Keypad clicks (1-9, C, 0, ⌫) & physical keyboard support (0-9, Backspace, Delete/Escape, Enter)
-     - Unlock button triggers validation with gentle error shake
-   - Unlocked Letter Screen:
-     - Full-width deckled torn parchment stationery
-     - Top satin bow, corner roses, vintage feather quill pen, stamp, wax seal, polaroid
-     - Clearly identified editable dummy text
-     - Re-lock button for testing
-───────────────────────────────────────────────────────────── */
-export function BirthdayLetter() {
-  const [isUnlocked, setIsUnlocked] = useState(false);
-  const [pin, setPin] = useState("");
-  const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const doVerify = (code: string) => {
-    if (code === birthdayContent.secretLetter.pin) {
-      setIsError(false);
-      setErrorMessage("");
-      setTimeout(() => {
-        setIsUnlocked(true);
-      }, 350);
-    } else {
-      setIsError(true);
-      setErrorMessage(birthdayContent.secretLetter.errorMessage);
-      setTimeout(() => {
-        setPin("");
-        setIsError(false);
-      }, 900);
-    }
-  };
-
-  const handleDigit = (digit: string) => {
-    if (pin.length < 4) {
-      const nextPin = pin + digit;
-      setPin(nextPin);
-      setIsError(false);
-      setErrorMessage("");
-      if (nextPin.length === 4) {
-        doVerify(nextPin);
-      }
-    }
-  };
-
-  const handleBackspace = () => {
-    setPin((prev) => prev.slice(0, -1));
-    setIsError(false);
-    setErrorMessage("");
-  };
-
-  const handleClear = () => {
-    setPin("");
-    setIsError(false);
-    setErrorMessage("");
-  };
-
-  const handleUnlockClick = () => {
-    if (pin.length === 4) {
-      doVerify(pin);
-    } else {
-      setIsError(true);
-      setErrorMessage(birthdayContent.secretLetter.errorMessage);
-    }
-  };
-
-  // Physical keyboard listener for PIN input
-  useEffect(() => {
-    if (isUnlocked) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-
-      if (/^[0-9]$/.test(e.key)) {
-        e.preventDefault();
-        handleDigit(e.key);
-      } else if (e.key === "Backspace") {
-        e.preventDefault();
-        handleBackspace();
-      } else if (e.key === "Delete" || e.key === "Escape") {
-        e.preventDefault();
-        handleClear();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        handleUnlockClick();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isUnlocked, pin]);
-
-  return (
-    <section
-      id="letter"
-      className="relative scroll-mt-16 w-full min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 py-20 sm:py-28 bg-editorial-ivory overflow-hidden select-none flex flex-col justify-center items-center"
-    >
-      {/* Delicate floating hearts and sparkles in ambient background */}
-      <div className="absolute top-12 left-8 pointer-events-none select-none text-[#FF699E]/50 text-2xl animate-pulse">
-        ✦
-      </div>
-      <div className="absolute top-20 right-12 pointer-events-none select-none text-[#E68A2E]/50 text-xl animate-pulse">
-        ✨
-      </div>
-      <div className="absolute bottom-16 left-12 pointer-events-none select-none text-[#C43855]/40 text-3xl">
-        ♡
-      </div>
-      <div className="absolute bottom-20 right-16 pointer-events-none select-none text-[#FF699E]/50 text-2xl animate-pulse">
-        ✦
-      </div>
-
-      {/* Top Corners: Floral Cherry Blossom Sprigs */}
-      <div className="absolute top-0 left-0 pointer-events-none select-none z-20">
-        <CherryBlossomBranch corner="top-left" className="w-36 sm:w-52 md:w-64 drop-shadow-sm" />
-      </div>
-      <div className="absolute top-0 right-0 pointer-events-none select-none z-20">
-        <CherryBlossomBranch corner="top-right" className="w-36 sm:w-52 md:w-64 drop-shadow-sm" />
-      </div>
-
-      {!isUnlocked ? (
-        /* ─────────────────────────────────────────────────────────────
-           STAGE 1: PIN-PROTECTED BLUSH-PINK ENVELOPE (Correct PIN: 0226)
-        ───────────────────────────────────────────────────────────── */
-        <div className="relative z-10 mx-auto w-full max-w-[800px] text-center px-4">
-          <Reveal>
-            <div className="inline-flex items-center justify-center gap-3">
-              <span className="text-[#C9A97E] text-xl">✦</span>
-              <h2 className="font-display italic font-medium text-3xl sm:text-4xl lg:text-[48px] text-[#2F2024] tracking-tight">
-                {birthdayContent.secretLetter.lockedHeading}
-              </h2>
-              <span className="text-[#C9A97E] text-xl">✦</span>
-            </div>
-            <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
-              <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
-                {birthdayContent.secretLetter.lockedSubtitle}
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Envelope with Heart Lock, Roses, Satin Bow, and Wax Seal */}
-          <div className="mt-10 relative mx-auto max-w-[520px]">
-            {/* Top Satin Ribbon Bow */}
-            <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-              <SatinRibbonBowWithJewel className="w-24 sm:w-28 h-auto drop-shadow-md" />
-            </div>
-
-            {/* Corner Roses */}
-            <div className="absolute -top-6 -left-6 z-20 pointer-events-none select-none">
-              <CherryBlossomSprigBottomNote className="w-24 sm:w-30 h-auto -rotate-45" />
-            </div>
-            <div className="absolute -top-6 -right-6 z-20 pointer-events-none select-none">
-              <CherryBlossomSprigBottomNote className="w-24 sm:w-30 h-auto rotate-45" />
-            </div>
-
-            {/* Envelope Container */}
-            <div
-              className={`relative p-8 sm:p-10 rounded-[32px] bg-gradient-to-b from-[#FFF8F1] via-[#F6E6DF] to-[#EFE0E3] border-2 border-[#B66D83]/55 shadow-[0_22px_54px_rgba(12,3,8,0.48)] ${
-                isError ? "animate-pin-shake" : ""
-              }`}
-            >
-              {/* Heart Lock Badge */}
-              <div className="mx-auto w-16 sm:w-20 mb-3">
-                <HeartLockBadge />
-              </div>
-
-              <div className="flex items-center justify-center gap-2 text-[#8A2B43] font-hand text-xl sm:text-2xl mb-4">
-                <span>♡</span>
-                <span>Enter 4-Digit Secret Code</span>
-                <span>♡</span>
-              </div>
-
-              {/* 4 Digit Boxes */}
-              <div className="flex justify-center gap-3 sm:gap-4 mb-5">
-                {[0, 1, 2, 3].map((idx) => {
-                  const digit = pin[idx];
-                  return (
-                    <div
-                      key={idx}
-                      className={`w-12 h-14 sm:w-14 sm:h-16 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-display font-bold border-2 transition-all ${
-                        digit
-                          ? "bg-white border-[#8A2B43] text-burgundy shadow-xs"
-                          : "bg-white/60 border-[#F0A8B8] text-transparent"
-                      } ${isError ? "border-rose-600 bg-rose-50" : ""}`}
-                    >
-                      {digit ? "•" : ""}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Error Message */}
-              {errorMessage && (
-                <p className="font-sans text-xs sm:text-sm text-[#B83253] font-medium mb-4 animate-in fade-in">
-                  {errorMessage}
-                </p>
-              )}
-
-              {/* Numeric Keypad for direct clicks / touch */}
-              <div className="grid grid-cols-3 gap-2 max-w-[240px] mx-auto mb-5">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((btn) => (
-                  <button
-                    key={btn}
-                    type="button"
-                    onClick={() => {
-                      if (btn === "C") handleClear();
-                      else if (btn === "⌫") handleBackspace();
-                      else handleDigit(btn);
-                    }}
-                    className={`h-11 rounded-lg font-display text-lg font-bold transition-all active:scale-95 cursor-pointer ${
-                      btn === "C" || btn === "⌫"
-                        ? "bg-[#FFF9F2] text-[#8A2B43] hover:bg-[#FCE3EC]"
-                        : "bg-white text-burgundy shadow-2xs hover:bg-[#FFF9F2]"
-                    }`}
-                  >
-                    {btn}
-                  </button>
-                ))}
-              </div>
-
-              {/* Unlock My Letter Button */}
-              <button
-                type="button"
-                onClick={handleUnlockClick}
-                className="btn-burgundy w-full max-w-[240px] mx-auto shadow-md !py-2.5 !text-base cursor-pointer"
-              >
-                <span>{birthdayContent.secretLetter.unlockButtonText}</span>
-              </button>
-
-              {/* Wax Seal on Envelope */}
-              <div className="mt-5 flex justify-center">
-                <PinkWaxSeal className="w-14 h-14" />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        /* ─────────────────────────────────────────────────────────────
-           STAGE 2: REVEALED GRAND BIRTHDAY LETTER
-        ───────────────────────────────────────────────────────────── */
-        <div className="relative z-10 mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] animate-in fade-in duration-700">
-          {/* Section Header: Title & Subtitle Banner */}
-          <Reveal className="text-center mb-10 sm:mb-14">
-            <div className="inline-flex items-center justify-center gap-3">
-              <span className="text-[#C9A97E] text-xl">✦</span>
-              <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[52px] text-[#2F2024] tracking-tight">
-                A Birthday Letter For You
-              </h2>
-              <span className="text-[#C9A97E] text-xl">✦</span>
-            </div>
-            <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
-              <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
-                Unlocked with Love · Secret Code 0226
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Grand Deckled Stationery Parchment Letter */}
-          <Reveal delay={150}>
-            <div className="relative mx-auto max-w-5xl rounded-[36px] bg-[#FFFDF9] border border-[#F0A8B8]/60 p-8 sm:p-14 lg:p-18 shadow-[0_24px_64px_rgba(74,21,33,0.14)] select-text">
-              {/* Top Satin Ribbon Bow with Jewel */}
-              <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-                <SatinRibbonBowWithJewel className="w-28 sm:w-36 h-auto drop-shadow-md" />
-              </div>
-
-              {/* Top-Left Vintage Airmail Stamp */}
-              <div className="absolute top-6 left-6 sm:top-8 sm:left-8 z-20 pointer-events-none select-none -rotate-6">
-                <SpecialEditionStamp title="BEST BESTIE" subtitle="OFFICIAL SEAL" />
-              </div>
-
-              {/* Feather Quill Pen Resting on Top Right */}
-              <div className="absolute -top-10 -right-4 sm:-right-8 z-30 pointer-events-none select-none rotate-12 drop-shadow-lg">
-                <FeatherQuillPen className="w-24 sm:w-32 h-auto" />
-              </div>
-
-              {/* Two-Column Grid: Letter Text on Left, Polaroid on Right */}
-              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 sm:gap-14 items-center">
-                {/* Left Column: Heartfelt Handwritten Letter */}
-                <div className="pt-6 sm:pt-4">
-                  {/* ========================================================
-                      EDITABLE DUMMY LETTER TEXT - MANAGED IN birthdayContent.js
-                      ======================================================== */}
-                  <div className="space-y-5 text-sepia font-serif text-lg sm:text-xl leading-relaxed text-left">
-                    <p className="font-hand font-bold text-2xl sm:text-3xl text-burgundy">
-                      {birthdayContent.secretLetter.greeting}
-                    </p>
-                    {birthdayContent.secretLetter.paragraphs.map((para, pIdx) => (
-                      <p key={pIdx}>{para}</p>
-                    ))}
-                    <div className="pt-4 font-hand text-2xl sm:text-3xl text-burgundy italic">
-                      {birthdayContent.secretLetter.signoff}
-                    </div>
-                  </div>
-
-                  {/* Sign-off & 3D Wax Seal */}
-                  <div className="mt-8 pt-4 border-t border-rose/25 flex items-center justify-between">
-                    <div>
-                      <p className="font-hand text-xl sm:text-2xl text-burgundy italic">
-                        {birthdayContent.secretLetter.bottomNote}
-                      </p>
-                      <p className="font-sans text-xs text-sepia-muted mt-0.5">
-                        {birthdayContent.secretLetter.bottomSubtext}
-                      </p>
-                    </div>
-                    <PinkWaxSeal className="w-14 sm:w-16 h-auto drop-shadow-md" />
-                  </div>
-                </div>
-
-                {/* Right Column: Tilted Polaroid with Cherry Blossoms & Tag */}
-                <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
-                  {/* Polaroid Card */}
-                  <figure className="polaroid relative rotate-3 hover:rotate-0 transition-transform duration-500 !p-4 !pb-6 bg-white shadow-[0_16px_36px_rgba(74,21,33,0.16)] rounded-sm border border-[rgba(61,45,39,0.08)]">
-                    {/* Pink Gingham Tape */}
-                    <GinghamWashiTape variant="pink" className="-top-3 left-1/2 -translate-x-1/2 -rotate-1 w-28 sm:w-32 h-6.5 z-20" />
-
-                    <img
-                      src={birthdayContent.secretLetter.polaroid.image}
-                      alt={birthdayContent.secretLetter.polaroid.alt}
-                      width={768}
-                      height={960}
-                      className="aspect-[4/3] w-full object-cover rounded-xs"
-                    />
-
-                    <figcaption className="mt-3.5 text-center font-hand text-2xl sm:text-3xl text-burgundy font-bold">
-                      {birthdayContent.secretLetter.polaroid.caption}
-                    </figcaption>
-                  </figure>
-
-                  {/* Folded Love Envelope with 3D Wax Seal tucked underneath */}
-                  <div className="absolute -bottom-8 -left-4 z-20 -rotate-8 pointer-events-none drop-shadow-md">
-                    <EnvelopeWithHeartSeal className="w-36 sm:w-44" />
-                  </div>
-
-                  {/* Luggage Tag: "With All My Love ♡" tied with twine */}
-                  <div className="absolute -bottom-8 -right-4 z-30 rotate-8 drop-shadow-lg select-none pointer-events-none">
-                    <img
-                      src="/images/placeholders/panel1-tag-love.png"
-                      alt="With All My Love luggage gift tag"
-                      className="w-28 sm:w-36 h-auto object-contain"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Re-lock Button to test PIN anytime */}
-              <div className="mt-12 text-center border-t border-rose/15 pt-6">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsUnlocked(false);
-                    setPin("");
-                    setIsError(false);
-                    setErrorMessage("");
-                  }}
-                  className="btn-secondary !text-sm sm:!text-base cursor-pointer"
-                >
-                  {birthdayContent.secretLetter.reLockTestButtonText}
-                </button>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      )}
-    </section>
-  );
-}
-
-// Keep alias for compatibility
-export const LetterEnvelope = BirthdayLetter;
-
 
 /* ─────────────────────────────────────────────────────────────
    8. FINAL SURPRISE & MAKE A WISH (Cake, Fairy Angel & Magical Wish)
@@ -1051,24 +518,18 @@ export function SecretSurprise() {
   };
 
   return (
-    <section id="surprise" className="relative scroll-mt-16 bg-editorial-rose px-4 sm:px-8 md:px-12 py-20 sm:py-28 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
-      {/* Delicate floating hearts & sparkles */}
-      <div className="absolute top-10 left-8 pointer-events-none text-[#FF699E]/45 text-2xl animate-pulse">✦</div>
-      <div className="absolute top-16 right-10 pointer-events-none text-[#E68A2E]/50 text-xl animate-pulse">✨</div>
-      <div className="absolute bottom-12 left-12 pointer-events-none text-[#C43855]/40 text-3xl">♡</div>
-      <div className="absolute bottom-16 right-16 pointer-events-none text-[#FF699E]/50 text-2xl animate-pulse">✦</div>
-
-      {/* Top Corners: Pressed Cosmos Flowers & Satin Bows */}
-      <div className="absolute top-4 left-6 sm:left-10 z-20 pointer-events-none select-none">
-        <SatinRibbonBowWithJewel className="w-16 sm:w-20 h-auto -rotate-12 drop-shadow-md" />
+    <section id="surprise" className="relative scroll-mt-16 bg-editorial-rose bg-silk-paper px-4 sm:px-8 md:px-12 py-14 sm:py-18 text-center overflow-hidden select-none flex flex-col justify-center">
+      {/* Delicate floral corner sprigs (hidden on narrow phones so text breathes cleanly) */}
+      <div className="hidden sm:block absolute top-4 left-4 sm:top-6 sm:left-8 z-10 pointer-events-none select-none opacity-75">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
-      <div className="absolute top-4 right-6 sm:right-10 z-20 pointer-events-none select-none">
-        <SatinRibbonBowWithJewel className="w-16 sm:w-20 h-auto rotate-12 drop-shadow-md" />
+      <div className="hidden sm:block absolute top-4 right-4 sm:top-6 sm:right-8 z-10 pointer-events-none select-none opacity-75 -scale-x-100">
+        <PolaroidFlowerSprig className="w-16 sm:w-20 h-auto -rotate-12" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px]">
         {/* Section Header: Title matching requirement */}
-        <Reveal className="mb-10 sm:mb-14">
+        <Reveal className="mb-6 sm:mb-8">
           <div className="inline-flex items-center justify-center gap-3">
             <span className="text-[#C9A97E] text-xl">✦</span>
             <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[50px] text-[#2F2024] tracking-tight max-w-3xl mx-auto leading-tight">
@@ -1104,9 +565,8 @@ export function SecretSurprise() {
             type="button"
             onClick={() => setWished(true)}
             disabled={wished}
-            className={`btn-burgundy !px-10 !py-3.5 !text-lg sm:!text-xl shadow-lg transition-transform ${
-              wished ? "opacity-60 cursor-default" : "hover:scale-105"
-            }`}
+            className={`btn-burgundy !px-10 !py-3.5 !text-lg sm:!text-xl shadow-lg transition-transform ${wished ? "opacity-60 cursor-default" : "hover:scale-105"
+              }`}
           >
             <span>
               {wished
@@ -1364,28 +824,33 @@ export function FinalScene() {
   }, [activePhoto, stepLightbox]);
 
   return (
-    <section id="finale" className="relative scroll-mt-16 bg-editorial-champagne px-4 sm:px-8 md:px-12 py-24 sm:py-32 text-center overflow-hidden select-none min-h-screen flex flex-col justify-center">
-
-      {/* Decorative Corner Branches */}
-      <div className="absolute top-0 left-0 pointer-events-none select-none z-10">
-        <CherryBlossomBranch corner="top-left" className="w-36 sm:w-52 md:w-64 drop-shadow-sm" />
-      </div>
-      <div className="absolute top-0 right-0 pointer-events-none select-none z-10">
-        <CherryBlossomBranch corner="top-right" className="w-36 sm:w-52 md:w-64 drop-shadow-sm" />
-      </div>
+    <section
+      id="finale"
+      className="relative scroll-mt-16 px-4 sm:px-8 md:px-12 py-16 sm:py-22 text-center overflow-hidden select-none flex flex-col justify-center text-[#FFF8F1]"
+      style={{
+        background:
+          "radial-gradient(ellipse 68% 54% at 50% 42%, rgba(201,135,145,0.22) 0%, transparent 65%), radial-gradient(ellipse 52% 42% at 50% 95%, rgba(198,163,106,0.16) 0%, transparent 70%), linear-gradient(180deg, #5E2838 0%, #481B29 58%, #39131F 100%)",
+      }}
+    >
+      {/* Delicate Champagne Gold Double Hairline Border */}
+      <div className="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-[#C6A36A]/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-4.5 sm:inset-7 rounded-xl border border-[#C6A36A]/20" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-        {/* Section Header: Heading matching Reference Panel 2 */}
-        <Reveal className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center justify-center gap-3">
-            <span className="text-[#C9A97E] text-xl">✦</span>
-            <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[54px] text-[#2F2024] tracking-tight">
-              {birthdayContent.finale.heading}
-            </h2>
-            <span className="text-[#C9A97E] text-xl">✦</span>
+        {/* Section Header: Deep Burgundy & Champagne Gold Reveal */}
+        <Reveal className="mb-8 sm:mb-10">
+          <div className="inline-flex items-center justify-center gap-3 mb-3">
+            <span className="h-px w-8 bg-[#C6A36A]/65" />
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-[#E6CFA0]">
+              The Grand Reveal
+            </span>
+            <span className="h-px w-8 bg-[#C6A36A]/65" />
           </div>
-          <div className="mt-4 inline-block bg-white border border-[#E5D6CE] px-6 sm:px-9 py-2 rounded-full shadow-xs">
-            <p className="font-sans text-xs sm:text-sm text-[#654F54] tracking-wide">
+          <h2 className="font-display italic font-medium text-3xl sm:text-5xl lg:text-[54px] text-[#FFF8F1] tracking-tight">
+            Happy Birthday Once Again, {birthdayContent.home.recipientName}
+          </h2>
+          <div className="mt-4 inline-block bg-[#FFF8F1]/10 border border-[#C6A36A]/40 px-6 sm:px-9 py-2 rounded-full backdrop-blur-xs">
+            <p className="font-sans text-xs sm:text-sm text-[#F6E6DC] tracking-wide">
               {boxOpen
                 ? birthdayContent.finale.subtitleOpened
                 : birthdayContent.finale.subtitleClosed}
@@ -1394,19 +859,23 @@ export function FinalScene() {
         </Reveal>
 
         {/* ─────────────────────────────────────────────────────────────
-           MAIN ATTRACTION: INTERACTIVE SURPRISE GIFT BOX & GERMAN SHEPHERD
+           MAIN ATTRACTION: LUXURY BURGUNDY & CHAMPAGNE GIFT BOX + CAMEO
         ───────────────────────────────────────────────────────────── */}
         <div className="relative my-6 sm:my-10 flex flex-col items-center justify-center">
-          {/* Glowing Heart Fairy Lights Arch in the Background */}
-          <div className="absolute -top-16 inset-x-0 mx-auto w-80 sm:w-[420px] h-auto opacity-80 pointer-events-none">
-            <GlowingHeartArch className="w-full h-auto" />
-          </div>
+          {/* Subtle golden halo behind gift box */}
+          <div
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] sm:h-[440px] sm:w-[440px] rounded-full"
+            style={{
+              background: "radial-gradient(circle, rgba(198,163,106,0.22) 0%, transparent 68%)",
+            }}
+            aria-hidden="true"
+          />
 
-          <div className="relative z-20 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-14 w-full">
+          <div className="relative z-20 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 w-full">
             {/* Main Interactive Gift Box */}
             <div className="relative flex flex-col items-center">
               {!boxOpen ? (
-                /* CLOSED GIFT BOX: Initially closed with satin ribbon & bow */
+                /* CLOSED GIFT BOX: Warm Ivory & Blush Box wrapped in Champagne Gold Ribbon */
                 <div
                   onClick={() => setBoxOpen(true)}
                   role="button"
@@ -1417,71 +886,63 @@ export function FinalScene() {
                       setBoxOpen(true);
                     }
                   }}
-                  className="group relative cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-rose p-6"
+                  className="group relative cursor-pointer transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#C6A36A] p-4"
                   aria-label="Open your birthday surprise gift box"
                 >
-                  {/* Fluffy Satin Ribbon Bow on Top */}
-                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-                    <SatinRibbonBowWithJewel className="w-28 sm:w-36 h-auto drop-shadow-lg group-hover:scale-110 transition-transform" />
+                  {/* Satin Bow Top */}
+                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+                    <SatinRibbonBowWithJewel className="w-28 sm:w-36 h-auto drop-shadow-xl group-hover:scale-105 transition-transform" />
                   </div>
 
-                  {/* Blush-Pink Gift Box Body */}
-                  <div className="relative w-64 h-60 sm:w-76 sm:h-72 rounded-[28px] bg-gradient-to-b from-[#FFF0F4] via-[#FCDAE3] to-[#F8BAC9] border-3 border-[#F092A6] shadow-[0_20px_50px_rgba(74,21,33,0.22)] flex flex-col items-center justify-center overflow-hidden">
-                    {/* Vertical & Horizontal Golden Satin Ribbon Stripes */}
-                    <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-9 bg-gradient-to-r from-[#DDA040] via-[#F9DC7A] to-[#DDA040] shadow-sm" />
-                    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 bg-gradient-to-b from-[#DDA040] via-[#F9DC7A] to-[#DDA040] shadow-sm" />
+                  {/* Ivory-Blush Keepsake Gift Box Body */}
+                  <div className="relative w-56 h-52 sm:w-76 sm:h-72 rounded-[22px] bg-gradient-to-b from-[#FFF8F1] via-[#F4E3E1] to-[#E8C4C5] border-2 border-[#C6A36A]/70 shadow-[0_24px_60px_rgba(20,6,12,0.5)] flex flex-col items-center justify-center overflow-hidden">
+                    {/* Vertical & Horizontal Champagne Gold Satin Ribbon Stripes */}
+                    <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 bg-gradient-to-r from-[#A88246] via-[#E5C98E] to-[#A88246] shadow-sm" />
+                    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 bg-gradient-to-b from-[#A88246] via-[#E5C98E] to-[#A88246] shadow-sm" />
 
-                    {/* Glowing Heart Center Charm */}
-                    <div className="relative z-10 w-16 h-16 rounded-full bg-white/90 border-2 border-[#E5B247] shadow-md flex items-center justify-center text-3xl animate-pulse">
-                      💖
+                    {/* Monogram Medallion */}
+                    <div className="relative z-10 w-16 h-16 rounded-full bg-[#642D3D] border-2 border-[#E5C98E] shadow-lg flex items-center justify-center font-display italic text-3xl text-[#FFF8F1]">
+                      {birthdayContent.home.recipientName.charAt(0)}
                     </div>
 
-                    <div className="relative z-10 mt-4 px-3 py-1 rounded-full bg-white/85 border border-[#F0A8B8]">
-                      <span className="font-hand font-bold text-sm sm:text-base text-burgundy">
-                        tap to open 🎁
+                    <div className="relative z-10 mt-4 px-4 py-1 rounded-full bg-[#FFF8F1]/95 border border-[#C6A36A]/65 shadow-xs">
+                      <span className="font-sans text-xs uppercase tracking-[0.18em] font-semibold text-[#642D3D]">
+                        Tap to Open
                       </span>
                     </div>
                   </div>
                 </div>
               ) : (
-                /* OPENED GIFT BOX: Lid lifted with glowing interior */
-                <div className="relative flex flex-col items-center animate-in zoom-in-95 duration-500 mb-8">
-                  {/* Lifted Lid with animation */}
-                  <div className="relative -mb-16 z-20 animate-lid-open">
+                /* OPENED GIFT BOX: Lid lifted with warm champagne interior */
+                <div className="relative flex flex-col items-center animate-in zoom-in-95 duration-500 mb-6">
+                  <div className="relative -mb-14 z-20 animate-lid-open">
                     <SatinRibbonBowWithJewel className="w-28 sm:w-36 h-auto drop-shadow-xl" />
                   </div>
 
-                  {/* Open Box Base with Glowing Golden Heart light */}
-                  <div className="relative w-64 h-48 sm:w-76 sm:h-56 rounded-[28px] bg-gradient-to-b from-[#FFEBF1] via-[#FCDAE3] to-[#F8BAC9] border-3 border-[#F092A6] shadow-[0_24px_60px_rgba(255,182,193,0.5)] flex flex-col items-center justify-center overflow-hidden">
-                    {/* Glowing golden rays inside box */}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,225,120,0.85)_0%,transparent_70%)] animate-pulse" />
-                    <span className="relative z-10 text-5xl sm:text-6xl animate-bounce">💖</span>
-                    <span className="relative z-10 font-hand font-bold text-xl text-burgundy mt-2">
-                      Surprise Unlocked! ✨
+                  <div className="relative w-56 h-44 sm:w-76 sm:h-56 rounded-[22px] bg-gradient-to-b from-[#FFF8F1] via-[#F2DEDE] to-[#E8C4C5] border-2 border-[#C6A36A] shadow-[0_24px_60px_rgba(198,163,106,0.3)] flex flex-col items-center justify-center overflow-hidden">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,201,142,0.55)_0%,transparent_70%)]" />
+                    <span className="relative z-10 text-[#C6A36A] text-3xl mb-1">✦</span>
+                    <span className="relative z-10 font-display italic text-2xl text-[#642D3D]">
+                      Surprise Unlocked
                     </span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* German Shepherd with Cute Pink Bowtie (Matching Reference Top-Right) */}
+            {/* German Shepherd Cameo inside Refined Champagne-Rimmed Ivory Frame */}
             <div className="relative flex flex-col items-center">
-              <div className="relative max-w-[220px] sm:max-w-[280px]">
-                {/* Dog photo / illustration */}
-                <img
-                  src="/images/placeholders/german-shepherd-lying.png"
-                  alt="German Shepherd wearing a pink bowtie celebrating bestie's birthday"
-                  className="w-full h-auto drop-shadow-xl select-none"
-                />
-                {/* Cute Pink Bowtie on the dog */}
-                <div className="absolute top-[52%] left-[45%] -translate-x-1/2 pointer-events-none">
-                  <div className="text-xl sm:text-2xl filter drop-shadow-md">🎀</div>
+              <div className="relative bg-[#FFF8F1] p-2.5 pb-4 rounded-xl border border-[#C6A36A]/70 shadow-[0_22px_50px_rgba(18,5,10,0.45)] sm:rotate-2 max-w-[210px] sm:max-w-[260px]">
+                <div className="overflow-hidden rounded-lg">
+                  <img
+                    src="/images/placeholders/german-shepherd-lying.png"
+                    alt="German Shepherd celebrating Maya's birthday"
+                    className="w-full h-auto object-cover select-none"
+                  />
                 </div>
-                <div className="mt-2 inline-block bg-white/85 border border-[#F0A8B8] px-3 py-0.5 rounded-full shadow-2xs">
-                  <span className="font-hand text-xs sm:text-sm text-[#8A2B43] font-semibold">
-                    {birthdayContent.finale.dogTagText}
-                  </span>
-                </div>
+                <p className="mt-2.5 text-center font-hand text-xl text-[#642D3D]">
+                  {birthdayContent.finale.dogTagText}
+                </p>
               </div>
             </div>
           </div>
@@ -1491,12 +952,12 @@ export function FinalScene() {
            PHOTO MEMORIES REVEALED INSIDE THE GIFT BOX EXPERIENCE
         ───────────────────────────────────────────────────────────── */}
         {boxOpen && (
-          <div className="relative z-20 mt-12 sm:mt-16 pt-8 border-t border-[#F0B8C5]/50 animate-in fade-in slide-in-from-bottom-8 duration-700">
-            <div className="text-center mb-8 sm:mb-12">
-              <h3 className="font-display italic font-medium text-2xl sm:text-4xl text-[#2F2024]">
+          <div className="relative z-20 mt-12 sm:mt-14 pt-10 border-t border-[#C6A36A]/35 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            <div className="text-center mb-8 sm:mb-10">
+              <h3 className="font-display italic font-medium text-2xl sm:text-4xl text-[#FFF8F1]">
                 {birthdayContent.finale.treasuredMemoriesTitle}
               </h3>
-              <p className="mt-2 font-sans text-sm sm:text-base text-[#6E555B]">
+              <p className="mt-2 font-sans text-sm sm:text-base text-[#E8C4C5]">
                 {birthdayContent.finale.treasuredMemoriesSubtitle}
               </p>
             </div>
@@ -1653,40 +1114,36 @@ export function FinalScene() {
         {/* ─────────────────────────────────────────────────────────────
            HEARTFELT CLOSING MESSAGE AFTER PHOTO REVEAL
         ───────────────────────────────────────────────────────────── */}
-        <Reveal delay={200} className="mt-14 sm:mt-20">
-          <p className="font-hand text-3xl sm:text-4xl text-[#6B283A] font-medium">
+        <Reveal delay={200} className="mt-10 sm:mt-12">
+          <p className="font-hand text-3xl sm:text-4xl text-[#F4E1C1] font-medium">
             {birthdayContent.finale.closingSweetMessage}
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <button
               type="button"
               onClick={() => setHeartsTriggered((prev) => prev + 1)}
-              className="btn-burgundy shadow-md !px-8 !py-3 !text-lg"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6A36A] hover:bg-[#B89256] text-[#39131F] font-sans font-semibold px-8 py-3 text-base shadow-[0_12px_28px_rgba(18,5,10,0.4)] transition-all hover:-translate-y-0.5 cursor-pointer"
               aria-label="Send birthday love"
             >
               <span>{birthdayContent.finale.sendLoveButtonText}</span>
-              <span className="text-xl">💖</span>
             </button>
 
-            {/* NEW BUTTON: A Little More Love ♡ */}
             <button
               type="button"
               onClick={() => setIsLittleMoreLoveOpen(true)}
-              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-white hover:bg-[#F3E4E6] border border-[#B87B89] text-[#6B283A] text-base font-medium shadow-xs hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#FFF8F1] hover:bg-[#F7E8E8] border border-[#C6A36A]/70 text-[#642D3D] text-base font-medium shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
               aria-label="A Little More Love"
             >
               <span>{birthdayContent.finale.littleMoreLoveButtonText}</span>
-              <span className="text-xl text-[#D9637E] group-hover:scale-125 transition-transform duration-300 inline-block animate-pulse">
-                ♡
-              </span>
+              <span className="text-[#C98791] text-lg">♡</span>
             </button>
 
             {boxOpen && (
               <button
                 type="button"
                 onClick={() => setBoxOpen(false)}
-                className="btn-secondary !text-base !py-2.5 !px-6"
+                className="inline-flex items-center justify-center rounded-full border border-[#FFF8F1]/45 bg-transparent hover:bg-[#FFF8F1]/10 text-[#FFF8F1] font-sans text-sm font-medium px-6 py-2.5 transition cursor-pointer"
               >
                 {birthdayContent.finale.closeBoxButtonText}
               </button>
@@ -1697,7 +1154,7 @@ export function FinalScene() {
               onClick={() =>
                 document.getElementById("welcome")?.scrollIntoView({ behavior: "smooth" })
               }
-              className="btn-secondary !text-base !py-2.5 !px-6"
+              className="inline-flex items-center justify-center rounded-full border border-[#FFF8F1]/45 bg-transparent hover:bg-[#FFF8F1]/10 text-[#FFF8F1] font-sans text-sm font-medium px-6 py-2.5 transition cursor-pointer"
             >
               {birthdayContent.finale.backToTopButtonText}
             </button>
@@ -1707,7 +1164,7 @@ export function FinalScene() {
             <p
               key={heartsTriggered}
               role="status"
-              className="animate-rise mx-auto mt-6 max-w-md font-display text-xl sm:text-2xl italic text-rose font-medium"
+              className="animate-rise mx-auto mt-6 max-w-md font-display text-xl sm:text-2xl italic text-[#E8C4C5] font-medium"
             >
               {birthdayContent.finale.sendLoveFeedback}
             </p>
